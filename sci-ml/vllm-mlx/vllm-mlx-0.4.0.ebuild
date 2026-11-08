@@ -23,7 +23,6 @@ RDEPEND="
 	>=sci-ml/mlx-lm-0.31.3[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/mlx-vlm-0.6.2[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-5.0.0[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/tokenizers-0.19.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-0.23.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/mlx-embeddings-0.0.5[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchvision-0.23.0[${PYTHON_SINGLE_USEDEP}]
@@ -63,5 +62,6 @@ RDEPEND="
 			>=dev-python/cn2an-0.5.0[${PYTHON_USEDEP}]
 			>=dev-python/unidic-lite-1.0.0[${PYTHON_USEDEP}]
 		)
+		>=sci-ml/tokenizers-0.19.0[${PYTHON_USEDEP}]
 	')
 "

@@ -1,0 +1,41 @@
+Add a memcpy.inline runtime symbol so the JIT can link code which references it.
+
+When LLVM lowers the llvm.memcpy.inline intrinsic without expanding the copy it emits a
+call to a runtime symbol named "memcpy.inline", which no Linux libc provides. jank JIT
+compiles its own and user code at low optimization levels, so those calls survive and
+the JIT then fails with "Symbols not found: [ memcpy.inline ]".
+
+--- /dev/null	2026-10-11 21:39:41.968266781 -0700
++++ b/compiler+runtime/src/cpp/jank/util/memcpy_inline.cpp	2026-10-23 21:53:51.020157718 -0700
+@@ -0,0 +1,21 @@
++/* When LLVM lowers the llvm.memcpy.inline intrinsic without being able to
++ * expand the copy, it emits a call to a runtime symbol named "memcpy.inline".
++ * Nothing on Linux provides that symbol (glibc only has memcpy), so anything
++ * the JIT compiles which references it fails to link with
++ * "JIT session error: Symbols not found: [ memcpy.inline ]".  Defining it here,
++ * in the common runtime, keeps it available to the JIT, to AOT compiled code,
++ * and to anything else linking against jank.
++ */
++
++#ifdef __ELF__
++
++extern "C" void
++  jank_memcpy_inline(void *, void const *, unsigned long) noexcept __asm__("memcpy.inline");
++
++void
++jank_memcpy_inline(void *dest, void const *src, unsigned long size) noexcept
++{
++  __builtin_memcpy(dest, src, size);
++}
++
++#endif
+--- a/compiler+runtime/CMakeLists.txt	2026-10-23 21:53:51.018707167 -0700
++++ b/compiler+runtime/CMakeLists.txt	2026-10-23 21:53:51.044301821 -0700
+@@ -528,6 +528,7 @@ add_library(
+   src/cpp/jank/util/fmt.cpp
+   src/cpp/jank/util/fmt/print.cpp
+   src/cpp/jank/util/path.cpp
++  src/cpp/jank/util/memcpy_inline.cpp
+   src/cpp/jank/util/try.cpp
+   src/cpp/jank/profile/time.cpp
+   src/cpp/jank/error.cpp

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <upstream>
+    <remote-id type="github">atgreen/evergreen</remote-id>
+  </upstream>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+Evergreen Common Lisp (EGCL) is an experimental Common Lisp implementation
+written in Rust with a HotSpot-inspired tiered JIT, a moving generational
+garbage collector, and a tree shaker for standalone applications. It is not
+production-ready; the installed /usr/bin/egcl is a saved executable image
+with ASDF preloaded.
+  </longdescription>
+  <use>
+    <flag name="jvm">Build the JNI bridge (libegcl_jvm.so) and install the egcl-jvm
+      ASDF system for calling Java from Lisp; requires a JDK 17+</flag>
+    <flag name="python">Enable the PY CPython API (dlopens libpython 3.11-3.14
+      at runtime instead of linking it)</flag>
+    <flag name="docs">Build and install the offline HTML manual via mkdocs</flag>
+  </use>
+</pkgmetadata>

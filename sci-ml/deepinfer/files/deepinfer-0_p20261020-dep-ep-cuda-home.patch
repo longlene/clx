@@ -1,0 +1,19 @@
+--- a/vendor/DeepEP/setup.py
++++ b/vendor/DeepEP/setup.py
+@@ -82,8 +82,14 @@
+                'csrc/kernels/comm/context.cpp',
+                'csrc/kernels/driver/driver.cpp']
+     include_dirs = [f'{current_dir}/deep_ep/include',
+-                    f'{current_dir}/third-party/deep_jit/include',
+-                    '/usr/local/cuda/include/cccl']
++                    f'{current_dir}/third-party/deep_jit/include']
++    # Locate the CCCL headers (cuda/barrier et al) via CUDA_HOME instead of a
++    # hardcoded vendor path.
++    for _cuda_home in filter(None, [os.environ.get('CUDA_HOME'), '/usr/local/cuda', '/opt/cuda', '/usr']):
++        _cccl_dir = os.path.join(_cuda_home, 'include', 'cccl')
++        if os.path.isdir(_cccl_dir):
++            include_dirs.append(_cccl_dir)
++            break
+     library_dirs = []
+     extra_link_args = []
+ 

@@ -22,7 +22,6 @@ RESTRICT="test"
 
 RDEPEND="
 	>=sci-ml/huggingface_hub-1.1.6[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/tokenizers-0.20.3[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/pytorch-2.7.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-5.0.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
@@ -45,5 +44,6 @@ RDEPEND="
 		>=dev-python/twine-6.1.0[${PYTHON_USEDEP}]
 		>=dev-python/urllib3-2.6.0[${PYTHON_USEDEP}]
 		>=dev-python/protobuf-4.25.0[${PYTHON_USEDEP}]
+		>=sci-ml/tokenizers-0.20.3[${PYTHON_USEDEP}]
 	')
 "

@@ -27,5 +27,5 @@ RDEPEND="
 	dev-python/tqdm[${PYTHON_USEDEP}]
 	sci-ml/huggingface_hub
 	sci-libs/onnxruntime[python,${PYTHON_USEDEP}]
-	sci-ml/tokenizers
+	sci-ml/tokenizers[${PYTHON_USEDEP}]
 "

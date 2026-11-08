@@ -24,8 +24,6 @@ RDEPEND="
 	<sci-ml/pytorch-2.10[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-4.57[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/transformers-6[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/tokenizers-0.20[${PYTHON_SINGLE_USEDEP}]
-	<sci-ml/tokenizers-1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-0.26[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/huggingface_hub-2[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/sentence-transformers-5.0[${PYTHON_SINGLE_USEDEP}]
@@ -77,5 +75,7 @@ RDEPEND="
 		>=dev-python/python-multipart-0.0.20[${PYTHON_USEDEP}]
 		xformers? ( >=sci-ml/xformers-0.0.30[${PYTHON_USEDEP}] )
 		tui? ( >=dev-python/textual-3.0[${PYTHON_USEDEP}] )
+		>=sci-ml/tokenizers-0.20[${PYTHON_USEDEP}]
+		<sci-ml/tokenizers-1[${PYTHON_USEDEP}]
 	')
 "

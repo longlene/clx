@@ -27,5 +27,5 @@ RDEPEND="
 	dev-python/pydantic[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
 	dev-python/tenacity[${PYTHON_USEDEP}]
-	sci-ml/tokenizers
+	sci-ml/tokenizers[${PYTHON_USEDEP}]
 "

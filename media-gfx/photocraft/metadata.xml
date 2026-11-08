@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    PhotoCraft is an open-source, native image editor written from scratch in
+    Rust: layers, masks, adjustment layers, layer styles, type and brushes,
+    8/16/32-bit documents, and a wgpu GPU compositor. It opens and saves layered
+    PSD/PSB files and ships photocraft-cli, a headless converter, command runner
+    and MCP server.
+  </longdescription>
+  <use>
+    <flag name="heif">Decode HEIC/HEIF photos through the bundled, pure Rust
+      photocraft-heif (heic-rs) decoder</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">storytold/photocraft</remote-id>
+  </upstream>
+</pkgmetadata>

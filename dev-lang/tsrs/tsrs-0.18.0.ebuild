@@ -1,0 +1,171 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	adler2@2.0.1
+	aho-corasick@1.1.5
+	anyhow@1.0.104
+	approx@0.5.1
+	autocfg@1.5.1
+	base64@0.23.1
+	bitflags@2.13.2
+	block-buffer@0.10.4
+	bpaf@0.9.28
+	bstr@1.13.1
+	bytes@1.12.1
+	cast@0.3.0
+	cc@1.5.1
+	cfg-if@1.0.5
+	cfg_aliases@0.2.2
+	ciborium-io@0.2.2
+	ciborium-ll@0.2.2
+	ciborium@0.2.2
+	cmake@0.1.58
+	codspeed@4.7.0
+	colored@2.2.0
+	colored@3.1.1
+	cpufeatures@0.2.17
+	crc32fast@1.5.2
+	criterion2@3.0.4
+	crossbeam-deque@0.8.8
+	crossbeam-epoch@0.9.21
+	crossbeam-utils@0.8.23
+	crunchy@0.2.4
+	crypto-common@0.1.7
+	digest@0.10.7
+	displaydoc@0.2.7
+	dragonbox_ecma@0.1.12
+	either@1.18.0
+	equivalent@1.0.2
+	errno@0.3.14
+	filetime@0.2.29
+	find-msvc-tools@0.1.14
+	flate2@1.1.10
+	generic-array@0.14.7
+	getrandom@0.2.17
+	glob@0.3.3
+	half@2.7.1
+	hashbrown@0.17.1
+	http@1.5.0
+	httparse@1.10.1
+	icu_collections@2.3.0
+	icu_locale_core@2.3.0
+	icu_normalizer@2.3.0
+	icu_normalizer_data@2.3.0
+	icu_properties@2.3.0
+	icu_properties_data@2.3.0
+	icu_provider@2.3.1
+	indexmap@2.14.2
+	itoa@1.0.18
+	lazy_static@1.5.1
+	libc@0.2.191
+	libmimalloc-sys2@0.1.63
+	linux-raw-sys@0.12.1
+	litemap@0.8.3
+	log@0.4.34
+	memchr@2.8.3
+	mimalloc-safe@0.1.67
+	miniz_oxide@0.9.1
+	nix@0.31.3
+	num-bigint@0.5.1
+	num-integer@0.1.46
+	num-traits@0.2.19
+	once_cell@1.21.4
+	oorandom@11.1.5
+	percent-encoding@2.3.2
+	potential_utf@0.1.6
+	proc-macro2@1.0.107
+	quote@1.0.47
+	rayon-core@1.13.0
+	rayon@1.12.0
+	regex-automata@0.4.18
+	regex-syntax@0.8.11
+	regex@1.13.1
+	ring@0.17.14
+	rustc-hash@2.1.3
+	rustix@1.1.5
+	rustls-pki-types@1.15.1
+	rustls-webpki@0.103.15
+	rustls@0.23.46
+	serde@1.0.229
+	serde_core@1.0.229
+	serde_derive@1.0.229
+	serde_json@1.0.154
+	sha2@0.10.9
+	shlex@2.0.1
+	simd-adler32@0.3.10
+	simdutf8@0.1.5
+	similar@3.2.0
+	smallvec@1.16.3
+	stable_deref_trait@1.2.1
+	statrs@0.18.0
+	subtle@2.6.1
+	syn@2.0.119
+	syn@3.0.6
+	synstructure@0.14.0
+	tar@0.4.46
+	tinystr@0.8.4
+	tinyvec@1.13.3
+	typenum@1.20.1
+	unicode-id-start@1.1.2
+	unicode-ident@1.0.26
+	unicode-normalization@0.1.25
+	untrusted@0.9.0
+	ureq-proto@0.6.5
+	ureq@3.4.2
+	utf8-zero@0.8.1
+	utf8_iter@1.0.4
+	version_check@0.9.5
+	wasi@0.11.1+wasi-snapshot-preview1
+	webpki-roots@1.0.9
+	windows-link@0.2.1
+	windows-sys@0.52.0
+	windows-sys@0.59.0
+	windows-sys@0.61.2
+	windows-targets@0.52.6
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.52.6
+	writeable@0.6.4
+	xxhash-rust@0.8.19
+	yoke-derive@0.8.4
+	yoke@0.8.3
+	zerocopy-derive@0.8.59
+	zerocopy@0.8.59
+	zerofrom-derive@0.1.8
+	zerofrom@0.1.8
+	zeroize@1.9.1
+	zerotrie@0.2.5
+	zerovec-derive@0.11.6
+	zerovec@0.11.8
+	zlib-rs@0.6.8
+	zmij@1.0.23
+"
+
+RUST_MIN_VER="1.99"
+
+inherit cargo
+
+DESCRIPTION="Rust port of the TypeScript 7 type checker"
+HOMEPAGE="https://github.com/oxc-project/tsrs"
+SRC_URI="
+	https://github.com/oxc-project/tsrs/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+LICENSE="Apache-2.0"
+SLOT="0"
+KEYWORDS="~amd64"
+
+src_install() {
+	# Virtual workspace root; only the CLI crate ships a binary.
+	cargo_src_install --path crates/tsrs_cli
+	dodoc README.md
+}

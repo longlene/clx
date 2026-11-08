@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    SonicCross is a pure Guile 3.0 / Scheme reimplementation of PyTorch's
+    torchgen: it turns a frozen native_functions.yaml snapshot into the C++
+    operator registration, dispatch and declaration sources, byte-identical
+    to upstream torchgen output. It installs the `guild torchgen` command,
+    a required build-time dependency of dev-libs/sonicboom.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">hardenedlinux/SonicCross</remote-id>
+  </upstream>
+  <use>
+    <flag name="test">Run the unit test suite</flag>
+  </use>
+</pkgmetadata>

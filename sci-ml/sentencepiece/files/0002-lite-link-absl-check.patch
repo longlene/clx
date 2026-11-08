@@ -1,0 +1,11 @@
+diff -ruN a/lite/CMakeLists.txt b/lite/CMakeLists.txt
+--- a/lite/CMakeLists.txt	2026-11-03 22:47:28.000000000 -0800
++++ b/lite/CMakeLists.txt	2026-11-05 15:40:41.598255790 -0800
+@@ -257,6 +257,7 @@
+   absl::status
+   absl::statusor
+   absl::strings
++  absl::check
+ )
+ 
+ if (ATOMIC_LIB)

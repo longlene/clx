@@ -24,7 +24,6 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/litellm-1.53.9[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/tokenizers-0.21.4[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-0.34.3[${PYTHON_SINGLE_USEDEP}]
 	>=dev-libs/tree-sitter-c-sharp-0.23.1
 	>=dev-libs/tree-sitter-embedded-template-0.23.2
@@ -139,6 +138,7 @@ RDEPEND="
 		>=dev-python/wcwidth-0.2.13[${PYTHON_USEDEP}]
 		>=dev-python/yarl-1.20.1[${PYTHON_USEDEP}]
 		>=dev-python/zipp-3.23.0[${PYTHON_USEDEP}]
+		>=sci-ml/tokenizers-0.21.4[${PYTHON_USEDEP}]
 	')
 "
 

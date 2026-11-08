@@ -21,7 +21,6 @@ RESTRICT="test"
 
 RDEPEND="
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-	sci-ml/tokenizers[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		sci-ml/llguidance[${PYTHON_USEDEP}]
 		sci-ml/safetensors[${PYTHON_USEDEP}]
@@ -33,6 +32,7 @@ RDEPEND="
 		dev-python/rich[${PYTHON_USEDEP}]
 		dev-python/triton[${PYTHON_USEDEP}]
 		dev-python/typing-extensions[${PYTHON_USEDEP}]
+		sci-ml/tokenizers[${PYTHON_USEDEP}]
 	')
 "
 # The extension build imports torch (cpp_extension) and compiles with the CUDA toolkit

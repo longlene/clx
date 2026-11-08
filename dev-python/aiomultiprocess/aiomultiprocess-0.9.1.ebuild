@@ -1,0 +1,21 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DISTUTILS_USE_PEP517=flit
+PYTHON_COMPAT=( python3_{13..15} )
+
+inherit distutils-r1 pypi
+
+DESCRIPTION="AsyncIO version of the standard multiprocessing module"
+HOMEPAGE="https://aiomultiprocess.omnilib.dev/en/latest/"
+
+LICENSE="MIT"
+SLOT="0"
+KEYWORDS="~amd64 ~arm64"
+
+RDEPEND="
+"
+
+RESTRICT="test"

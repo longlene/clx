@@ -12,7 +12,7 @@
     API server backed by FastAPI and uvicorn.
   </longdescription>
   <use>
-    <flag name="audio">Enable audio (TTS/STT/STS) support via mlx-audio</flag>
+    <flag name="cluster">Enable mDNS peer discovery for cluster mode via zeroconf</flag>
     <flag name="grammar">Enable grammar-constrained decoding for structured output via xgrammar</flag>
     <flag name="mcp">Enable Model Context Protocol server support via mcp</flag>
     <flag name="modelscope">Enable ModelScope model hub support</flag>

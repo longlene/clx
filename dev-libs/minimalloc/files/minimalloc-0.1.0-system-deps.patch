@@ -1,0 +1,35 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2,8 +2,15 @@
+ project(MiniMalloc)
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+-add_subdirectory(external/abseil-cpp)
+-add_subdirectory(external/googletest)
++# Upstream vendors abseil-cpp and GoogleTest as submodules, which are empty
++# directories in the release archive; use the system installations instead.
++find_package(absl REQUIRED)
++
++option(BUILD_TESTING "Build the unit tests" ON)
++if(BUILD_TESTING)
++    find_package(GTest REQUIRED)
++    enable_testing()
++endif()
+ add_executable(minimalloc
+   src/converter.cc
+   src/main.cc
+@@ -17,8 +24,7 @@
+   absl::statusor
+ )
+ 
+-enable_testing()
+-
++if(BUILD_TESTING)
+ add_executable(converter_test
+   tests/converter_test.cc
+   src/converter.cc
+@@ -81,3 +87,4 @@
+ add_test(NAME validator_test COMMAND validator_test)
+ 
+ include(GoogleTest)
++endif()

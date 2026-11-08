@@ -1,0 +1,13 @@
+--- a/setup.py
++++ b/setup.py
+@@ -2,6 +2,10 @@
+ # Derived from vLLM; modified by DeepSeek.
+ 
+ import os
++import sys
++
++# gpep517 strips the CWD from sys.path; make the repo root importable
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ 
+ import setuptools
+ import torch

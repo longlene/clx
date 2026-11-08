@@ -438,7 +438,6 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# sci-ml/tokenizers is DISTUTILS_SINGLE_IMPL (no python_targets flags)
 RDEPEND="
 	>=dev-python/aiohttp-3.14.2[${PYTHON_USEDEP}]
 	>=dev-python/boto3-1.43.1[${PYTHON_USEDEP}]
@@ -453,7 +452,7 @@ RDEPEND="
 	>=dev-python/pydantic-2.10.0[${PYTHON_USEDEP}]
 	>=dev-python/python-dotenv-1.0.0[${PYTHON_USEDEP}]
 	>=dev-python/tiktoken-0.8.0[${PYTHON_USEDEP}]
-	>=sci-ml/tokenizers-0.21.0
+	>=sci-ml/tokenizers-0.21.0[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND} sys-devel/gcc"
 

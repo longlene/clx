@@ -30,7 +30,6 @@ RDEPEND="
 	>=sci-ml/pytorch-2.11.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-1.17.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/peft-0.20.0[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/tokenizers-0.23.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-5.16.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/accelerate-1.13.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/datasets-4.8.4[${PYTHON_SINGLE_USEDEP}]
@@ -96,6 +95,7 @@ RDEPEND="
 			dev-python/prometheus-client[${PYTHON_USEDEP}]
 		)
 		ray? ( >=dev-python/ray-2.52.1[${PYTHON_USEDEP}] )
+		>=sci-ml/tokenizers-0.23.1[${PYTHON_USEDEP}]
 	')
 	deepspeed? ( >=sci-ml/deepspeed-0.18.6[${PYTHON_SINGLE_USEDEP}] )
 	flash-attn? ( >=sci-ml/flash-attn-2.8.3[${PYTHON_SINGLE_USEDEP}] )

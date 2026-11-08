@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>longlene</name>
+	</maintainer>
+	<longdescription lang="en">
+		Implementation of the MiniMalloc algorithm from the ASPLOS 2023 paper
+		"MiniMalloc: A Lightweight Memory Allocator for Hardware-Accelerated
+		Machine Learning". It statically maps buffers with predefined lifespans
+		onto offsets in a hardware accelerator's global memory, reading and
+		writing CSV problem descriptions.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">google/minimalloc</remote-id>
+	</upstream>
+</pkgmetadata>

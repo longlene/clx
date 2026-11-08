@@ -1,0 +1,21 @@
+diff --git a/core/CMakeLists.txt b/core/CMakeLists.txt
+index 42d4f59..afda62e 100644
+--- a/core/CMakeLists.txt
++++ b/core/CMakeLists.txt
+@@ -153,8 +153,15 @@ if(SONICBOOM_USE_CUDA)
+   target_compile_definitions(sonicboom PRIVATE SONICBOOM_USE_CUDA=1)
+   # cuda_driver: the glue JIT (src/planner/glue_jit.cpp) loads compiler-generated
+   # PTX with cuModuleLoadData and launches it on the planner's stream.
++  # CUDA 13 removed the legacy NVTX library; its shim in include/nvtx3/ is
++  # header-only, so only CUDA <= 12 needs libnvToolsExt.so linked.
++  if(CUDAToolkit_VERSION VERSION_LESS 13.0)
++    set(SB_NVTOOLS_LIB nvToolsExt)
++  else()
++    set(SB_NVTOOLS_LIB "")
++  endif()
+   target_link_libraries(sonicboom PRIVATE CUDA::cudart CUDA::cublas
+-                                       CUDA::cuda_driver nvToolsExt)
++                                       CUDA::cuda_driver ${SB_NVTOOLS_LIB})
+   # SonicBoom-owned CUDA K-quant matvec kernel (dequantize-on-the-fly gemv).
+   # Compiled with nvcc (enable_language(CUDA) + CMAKE_CUDA_ARCHITECTURES=86 are
+   # set in the root CMakeLists), statically linked into libsonicboom.so like the

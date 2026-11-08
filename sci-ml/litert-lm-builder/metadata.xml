@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>xinglong</name>
+	</maintainer>
+	<longdescription lang="en">
+		Builder for LiteRT-LM task bundles; upstream ships only a wheel.
+	</longdescription>
+	<upstream>
+		<remote-id>https://github.com/google-ai-edge/LiteRT-LM</remote-id>
+	<remote-id>LiteRT-LM</remote-id>
+	</upstream>
+</pkgmetadata>

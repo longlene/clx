@@ -1,0 +1,109 @@
+Fix the build for a sandboxed package build (Gentoo) / CMake 4.
+
+1. execute_cmake.cmake ran every nested cmake through
+   "env -i HOME=$HOME PATH=... bash -l -c": the package build environment
+   (CC/CXX/CFLAGS/LDFLAGS) was thrown away and a login shell was started;
+   failures were also hidden by OUTPUT_QUIET. Run the command directly on unix.
+
+2. protobuf 21.12 declares cmake_minimum_required(VERSION 3.5), which CMake 4
+   refuses, so pass CMAKE_POLICY_VERSION_MINIMUM to the nested configure too.
+
+3. Install the private protoc/protobuf bootstrap build to <prefix>/lib:
+   PROTOBUF_CONFIG_DIR hardcodes "lib", while protobuf's own GNUInstallDirs use
+   resolves to "lib64" where a separate lib64 directory exists, and then
+   protobuf-config.cmake is not found and protobuf_generate_cpp stays unknown.
+
+4. Link the system Eigen instead of fetching one.
+
+5. Drop the install(CODE "execute_process(COMMAND ldconfig)") rule: the package
+   manager refreshes the linker cache, and running ldconfig during src_install
+   would touch the host /etc/ld.so.cache.
+
+diff -ruN a/hailort/cmake/execute_cmake.cmake b/hailort/cmake/execute_cmake.cmake
+--- a/hailort/cmake/execute_cmake.cmake	2026-08-16 02:17:34.000000000 -0700
++++ b/hailort/cmake/execute_cmake.cmake	2026-10-23 22:54:28.506662434 -0700
+@@ -3,8 +3,12 @@
+ function(execute_process_in_clean_env)
+     cmake_parse_arguments(execute_process_in_clean_env "" "RESULT_VARIABLE" "" ${ARGN})
+     if(CMAKE_HOST_UNIX)
+-        string(REPLACE ";" "' '" cmdline "'${execute_process_in_clean_env_UNPARSED_ARGUMENTS}'")
+-        execute_process(COMMAND env -i HOME=$ENV{HOME} PATH=/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin bash -l -c "${cmdline}" OUTPUT_QUIET RESULT_VARIABLE result)
++        # Gentoo: run the command directly instead of through "env -i ... bash -l -c".
++        # The clean environment hides the toolchain (CC/CXX/CFLAGS/LDFLAGS) from the
++        # nested build and starts a login shell, which is not available in a sandboxed
++        # package build. Errors of the nested build were also swallowed by OUTPUT_QUIET.
++        set(cmdline ${execute_process_in_clean_env_UNPARSED_ARGUMENTS})
++        execute_process(COMMAND ${cmdline} RESULT_VARIABLE result)
+     else()
+         # TODO: make it clean env for cross compile
+         set(cmdline ${execute_process_in_clean_env_UNPARSED_ARGUMENTS})
+diff -ruN a/hailort/cmake/external/eigen.cmake b/hailort/cmake/external/eigen.cmake
+--- a/hailort/cmake/external/eigen.cmake	2026-08-16 02:17:34.000000000 -0700
++++ b/hailort/cmake/external/eigen.cmake	2026-10-24 00:04:26.306810234 -0700
+@@ -1,28 +1,8 @@
+ cmake_minimum_required(VERSION 3.11.0)
+ 
+-include(FetchContent)
+-
+-FetchContent_Declare(
+-    eigen
+-    GIT_REPOSITORY https://gitlab.com/libeigen/eigen
+-    GIT_TAG 3147391d946bb4b6c68edd901f2add6ac1f31f8c # Version 3.4.0
+-    GIT_SHALLOW TRUE
+-    SOURCE_DIR ${HAILO_EXTERNAL_DIR}/eigen-src
+-    SUBBUILD_DIR ${HAILO_EXTERNAL_DIR}/eigen-subbuild
+-)
+-
+-
+-# https://stackoverflow.com/questions/65527126/disable-install-for-fetchcontent
+-FetchContent_GetProperties(eigen)
+-if(NOT eigen_POPULATED)
+-    FetchContent_Populate(eigen)
+-    option(EIGEN_BUILD_DOC OFF)
+-    option(BUILD_TESTING OFF)
+-    option(EIGEN_LEAVE_TEST_IN_ALL_TARGET OFF)
+-    option(EIGEN_BUILD_PKGCONFIG OFF)
+-    option(CMAKE_Fortran_COMPILER OFF)
+-
+-    if (NOT HAILO_EXTERNALS_EXCLUDE_TARGETS)
+-        add_subdirectory(${eigen_SOURCE_DIR} ${eigen_BINARY_DIR} EXCLUDE_FROM_ALL)
+-    endif()
++# Use the system Eigen instead of fetching a copy: every user of this script links
++# the Eigen3::Eigen imported alias, which is exactly what Eigen's own install rules
++# export (and what the FetchContent copy created), and Eigen is header only.
++if(NOT TARGET Eigen3::Eigen)
++    find_package(Eigen3 3.3 REQUIRED CONFIG)
+ endif()
+\ No newline at end of file
+diff -ruN a/hailort/cmake/external/protobuf.cmake b/hailort/cmake/external/protobuf.cmake
+--- a/hailort/cmake/external/protobuf.cmake	2026-08-16 02:17:34.000000000 -0700
++++ b/hailort/cmake/external/protobuf.cmake	2026-10-23 23:06:10.526687151 -0700
+@@ -27,6 +27,12 @@
+             CONFIGURE_ARGS
+                 -DCMAKE_BUILD_TYPE=${TOOL_BUILD_TYPE}
+                 -DCMAKE_INSTALL_PREFIX=${PROTOBUF_INSTALL_DIR}
++                # protobuf 21.12 still declares cmake_minimum_required(VERSION 3.5),
++                # which CMake 4 rejects. Inherit the minimum from the outer build.
++                -DCMAKE_POLICY_VERSION_MINIMUM=3.5
++                # PROTOBUF_CONFIG_DIR below hardcodes "lib", but GNUInstallDirs used
++                # by protobuf resolves to "lib64" on setups with a separate lib64.
++                -DCMAKE_INSTALL_LIBDIR=lib
+ 
+                 -Dprotobuf_BUILD_TESTS:BOOL=OFF
+                 -Dprotobuf_WITH_ZLIB:BOOL=OFF
+diff -ruN a/hailort/libhailort/src/CMakeLists.txt b/hailort/libhailort/src/CMakeLists.txt
+--- a/hailort/libhailort/src/CMakeLists.txt	2026-08-16 02:17:34.000000000 -0700
++++ b/hailort/libhailort/src/CMakeLists.txt	2026-10-23 23:34:40.533414024 -0700
+@@ -217,9 +217,9 @@
+     INCLUDES DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
+ )
+ 
+-if(${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
+-    install(CODE "execute_process(COMMAND ldconfig)")
+-endif()
++# Gentoo: the package manager refreshes the linker cache after merging,
++# installing an ldconfig call here only breaks staged installs.
++
+ 
+ # Export libhailort
+ set(CMAKE_SCRIPTS_DIR ${CMAKE_CURRENT_BINARY_DIR})

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>xinglong</name>
+	</maintainer>
+	<longdescription lang="en">
+		Generated low-level API client used by kagglehub to talk to Kaggle services.
+	</longdescription>
+	<upstream>
+		<remote-id>https://github.com/Kaggle/kagglehub</remote-id>
+	<remote-id>kagglehub</remote-id>
+	</upstream>
+</pkgmetadata>

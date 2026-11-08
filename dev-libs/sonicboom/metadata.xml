@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    SonicBoom is a native tensor runtime: a C++ tensor library (a PyTorch
+    derivative, native-torch) with an MLIR-based rewrite path, a stable C
+    ABI and Guile bindings, targeting LLM inference (GGUF models) without
+    Python. It statically links MLIR/LLVM 23 from llvm-core at build time.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">hardenedlinux/SonicBoom</remote-id>
+  </upstream>
+  <use>
+    <flag name="cuda">Build the CUDA kernels (native-torch CUDA backends)</flag>
+    <flag name="vulkan">Build the (stub) Vulkan backend scaffold</flag>
+    <flag name="test">Run the test suites</flag>
+  </use>
+</pkgmetadata>

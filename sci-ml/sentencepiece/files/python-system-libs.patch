@@ -1,0 +1,33 @@
+diff -ruN a/python/setup.py b/python/setup.py
+--- a/python/setup.py	2026-11-03 22:47:28.000000000 -0800
++++ b/python/setup.py	2026-11-05 15:17:42.274593618 -0800
+@@ -134,6 +134,20 @@
+       cflags.append('-fopenmp')
+     else:
+       # GNU linker
++      # With -DSPM_ABSL_PROVIDER=package / -DSPM_PROTOBUF_PROVIDER=package
++      # there are no bundled static absl libraries under the cmake build
++      # dir, so link against the system shared ones instead.
++      if not abseil_libs:
++        for abseil_libdir in ('/usr/lib64', '/usr/lib'):
++          abseil_libs.extend(
++              sorted(glob.glob(os.path.join(abseil_libdir, 'libabsl_*.so')))
++          )
++          abseil_libs.extend(
++              sorted(glob.glob(os.path.join(abseil_libdir, 'libprotobuf-lite.so*')))[:1]
++          )
++          abseil_libs.extend(
++              sorted(glob.glob(os.path.join(abseil_libdir, 'libutf8_validity.so*')))[:1]
++          )
+       libs = (
+           ['-Wl,--start-group']
+           + libs
+@@ -142,8 +156,6 @@
+       )
+       libs.append('-Wl,--gc-sections')
+       libs.append('-Wl,--version-script=exports.txt')
+-      cflags.append('-Wl,-strip-all')
+-      libs.append('-Wl,-strip-all')
+ 
+     if sys.platform == 'linux':
+       libs.append('-Wl,-Bsymbolic')

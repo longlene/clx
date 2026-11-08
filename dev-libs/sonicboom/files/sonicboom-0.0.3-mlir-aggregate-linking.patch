@@ -1,0 +1,54 @@
+diff --git a/core/CMakeLists.txt b/core/CMakeLists.txt
+index 42d4f59..0e36834 100644
+--- a/core/CMakeLists.txt
++++ b/core/CMakeLists.txt
+@@ -211,6 +211,11 @@ endif()
+ #
+ # MLIR is required (root CMakeLists.txt), so this is unconditional.
+ # S-Expr → MLIR lowering dialects (core/src/sx/lowering.cpp).
++# If per-library MLIR targets are available (in-tree build), link
++# them; packaged installs (e.g. Gentoo llvm-core/mlir) export only
++# the aggregate libMLIR.so / libLLVM.so and the tools, so fall
++# back to those.
++if(TARGET MLIRIR)
+ target_link_libraries(sonicboom PRIVATE
+   MLIRIR
+   MLIRFuncDialect
+@@ -247,6 +252,14 @@ target_link_libraries(sonicboom PRIVATE
+   # Native (x86-64) target asm parser for InitializeNativeTargetAsmParser;
+   # the X86 target/desc/info libs come transitively via MLIRExecutionEngine.
+   LLVMX86AsmParser)
++else()
++  target_link_libraries(sonicboom PRIVATE MLIR LLVM)
++  # JIT execution (core/src/sx/exec.cpp); the ExecutionEngine component is
++  # not in every packaged MLIR distribution.
++  if(TARGET MLIRExecutionEngine)
++    target_link_libraries(sonicboom PRIVATE MLIRExecutionEngine)
++  endif()
++endif()
+ target_include_directories(sonicboom PRIVATE ${MLIR_INCLUDE_DIRS})
+ 
+ # The compiler library: the Boom MLIR dialect and the Boom IR passes
+diff --git a/core/compiler/CMakeLists.txt b/core/compiler/CMakeLists.txt
+index b34182a..0562156 100644
+--- a/core/compiler/CMakeLists.txt
++++ b/core/compiler/CMakeLists.txt
+@@ -123,6 +123,11 @@ target_include_directories(sonicboom_compiler PRIVATE
+ # (PassManager, PassWrapper) the Boom IR pipeline runs its passes through
+ # (BoomPasses.cpp). All three bring MLIRSupport and LLVMSupport with them, which
+ # is where SmallVector/DenseMap/StringSwitch come from.
++# If per-library MLIR targets are available (in-tree build), link
++# them; packaged installs (e.g. Gentoo llvm-core/mlir) export only
++# the aggregate libMLIR.so / libLLVM.so and the tools, so fall
++# back to those.
++if(TARGET MLIRIR)
+ target_link_libraries(sonicboom_compiler PRIVATE
+   MLIRIR
+   MLIRSideEffectInterfaces
+@@ -168,3 +173,6 @@ target_link_libraries(sonicboom_compiler PRIVATE
+   LLVMNVPTXCodeGen
+   LLVMNVPTXDesc
+   LLVMNVPTXInfo)
++else()
++  target_link_libraries(sonicboom_compiler PRIVATE MLIR LLVM)
++endif()

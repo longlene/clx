@@ -1,0 +1,41 @@
+diff --git a/tests/core/CMakeLists.txt b/tests/core/CMakeLists.txt
+index 35a8d22..79a2a60 100644
+--- a/tests/core/CMakeLists.txt
++++ b/tests/core/CMakeLists.txt
+@@ -294,9 +294,17 @@ sb_add_cpp_test(test_capi)
+ # (sonicboom_compiler), which is always built — MLIR is a required dependency
+ # (root CMakeLists.txt) — and it is a compiler-side test: nothing here runs Boom
+ # IR through the runtime.
++# The AsmParser is a per-library target in in-tree builds; packaged MLIR
++# installs (e.g. Gentoo) carry it only inside the libMLIR.so aggregate.
++if(TARGET MLIRAsmParser)
++  set(SB_TEST_ASM_PARSER MLIRAsmParser)
++else()
++  set(SB_TEST_ASM_PARSER MLIR)
++endif()
++
+ add_executable(test_boom_dialect test_boom_dialect.cpp)
+ target_link_libraries(test_boom_dialect PRIVATE sonicboom sonicboom_compiler
+-                                             MLIRAsmParser)
++                                             ${SB_TEST_ASM_PARSER})
+ sb_add_cpp_test(test_boom_dialect)
+ 
+ # Blade -> Boom IR lowering test (design/mlir-migration.md §6.4 / §7d): the
+@@ -306,7 +314,7 @@ sb_add_cpp_test(test_boom_dialect)
+ # Compiler-side and CPU-only: nothing here runs a plan.
+ add_executable(test_blade_to_boom test_blade_to_boom.cpp)
+ target_link_libraries(test_blade_to_boom PRIVATE sonicboom sonicboom_compiler
+-                                                    MLIRAsmParser)
++                                                    ${SB_TEST_ASM_PARSER})
+ sb_add_cpp_test(test_blade_to_boom)
+ 
+ # Boom IR conversion test (design/mlir-migration.md §7a): Graph -> Boom IR ->
+@@ -317,7 +325,7 @@ sb_add_cpp_test(test_blade_to_boom)
+ # device or the model GGUFs, exactly as test_plan_record does.
+ add_executable(test_boom_conversion test_boom_conversion.cpp)
+ target_link_libraries(test_boom_conversion PRIVATE sonicboom sonicboom_compiler
+-                                                  MLIRAsmParser)
++                                                  ${SB_TEST_ASM_PARSER})
+ target_compile_definitions(test_boom_conversion PRIVATE
+   SONICBOOM_SRC_DIR="${CMAKE_SOURCE_DIR}")
+ sb_add_cpp_test(test_boom_conversion)

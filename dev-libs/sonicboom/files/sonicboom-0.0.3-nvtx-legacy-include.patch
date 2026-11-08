@@ -1,0 +1,34 @@
+diff --git a/core/src/model/gemma4_plan.cpp b/core/src/model/gemma4_plan.cpp
+index 8a34df6..2e0300a 100644
+--- a/core/src/model/gemma4_plan.cpp
++++ b/core/src/model/gemma4_plan.cpp
+@@ -35,7 +35,11 @@
+ 
+ #ifdef SONICBOOM_USE_CUDA
+ #include <cuda_runtime.h>  // cudaGetDeviceProperties (record device line)
+-#include <nvToolsExt.h>
++#if __has_include(<nvtx3/nvToolsExt.h>)
++#include <nvtx3/nvToolsExt.h>  // CUDA >= 13: legacy NVTX shim moved under nvtx3/
++#else
++#include <nvToolsExt.h>        // CUDA <= 12: header at the include root
++#endif
+ #include <sonicboom/quant/quantized_matmul_cuda.h>
+ #endif
+ 
+diff --git a/core/src/planner/sonic_cuda_backend.cpp b/core/src/planner/sonic_cuda_backend.cpp
+index 5d99609..b2f77eb 100644
+--- a/core/src/planner/sonic_cuda_backend.cpp
++++ b/core/src/planner/sonic_cuda_backend.cpp
+@@ -36,7 +36,11 @@
+ #include "device_pool.h"
+ #include "glue_jit.h"
+ 
+-#include <nvToolsExt.h>
++#if __has_include(<nvtx3/nvToolsExt.h>)
++#include <nvtx3/nvToolsExt.h>  // CUDA >= 13: legacy NVTX shim moved under nvtx3/
++#else
++#include <nvToolsExt.h>        // CUDA <= 12: header at the include root
++#endif
+ 
+ #include <algorithm>
+ #include <cmath>

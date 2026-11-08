@@ -29,13 +29,13 @@ RDEPEND="
 	${PYTHON_DEPS}
 	sci-ml/huggingface_hub[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-	sci-ml/tokenizers[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/jsonargparse-4.37[${PYTHON_USEDEP}]
 		dev-python/psutil[${PYTHON_USEDEP}]
 		dev-python/tqdm[${PYTHON_USEDEP}]
 		>=sci-ml/lightning-2.5[${PYTHON_USEDEP}]
 		sci-ml/safetensors[${PYTHON_USEDEP}]
+		sci-ml/tokenizers[${PYTHON_USEDEP}]
 	')
 	extra? (
 		sci-ml/bitsandbytes[${PYTHON_SINGLE_USEDEP}]

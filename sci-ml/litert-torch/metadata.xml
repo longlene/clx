@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>xinglong</name>
+	</maintainer>
+	<longdescription lang="en">
+		Convert PyTorch models into the LiteRT (.tflite) format and run them on-device through LiteRT.
+	</longdescription>
+	<upstream>
+		<remote-id>https://github.com/google-ai-edge/litert-torch</remote-id>
+	<remote-id>litert-torch</remote-id>
+	</upstream>
+</pkgmetadata>

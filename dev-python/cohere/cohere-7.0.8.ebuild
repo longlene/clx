@@ -23,7 +23,7 @@ RDEPEND="
 	dev-python/httpx[${PYTHON_USEDEP}]
 	dev-python/pydantic[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
-	sci-ml/tokenizers
+	sci-ml/tokenizers[${PYTHON_USEDEP}]
 	dev-python/types-requests[${PYTHON_USEDEP}]
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
 "

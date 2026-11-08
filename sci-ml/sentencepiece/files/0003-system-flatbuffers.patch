@@ -1,0 +1,21 @@
+--- a/CMakeLists.txt	2026-11-03 22:47:28.000000000 -0800
++++ b/CMakeLists.txt	2026-11-05 15:45:20.947043545 -0800
+@@ -256,8 +256,17 @@
+ endif()
+ 
+ # FlatBuffers
++include(FetchContent)
++if (NOT TARGET flatbuffers)
++  find_package(flatbuffers CONFIG QUIET)
++  if (NOT TARGET flatbuffers AND TARGET flatbuffers::flatbuffers_shared)
++    add_library(flatbuffers ALIAS flatbuffers::flatbuffers_shared)
++  endif()
++  if (NOT TARGET flatc AND TARGET flatbuffers::flatc)
++    add_executable(flatc ALIAS flatbuffers::flatc)
++  endif()
++endif()
+ if (NOT TARGET flatbuffers)
+-  include(FetchContent)
+   set(FLATBUFFERS_BUILD_TESTS OFF CACHE BOOL "Disable flatbuffers tests" FORCE)
+   set(FLATBUFFERS_BUILD_FLATLIB ON CACHE BOOL "Enable flatbuffers library" FORCE)
+   set(FLATBUFFERS_INSTALL OFF CACHE BOOL "Disable flatbuffers install" FORCE)

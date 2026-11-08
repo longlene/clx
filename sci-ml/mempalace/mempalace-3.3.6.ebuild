@@ -18,11 +18,11 @@ KEYWORDS="~amd64 ~arm64"
 
 RESTRICT="test"
 
-# huggingface_hub and tokenizers are single-impl; list at top level without
+# huggingface_hub is single-impl; list at top level without
 # Python USE constraints per the multi/single-impl boundary rule
 RDEPEND="
 	sci-ml/huggingface_hub
-	sci-ml/tokenizers
+	sci-ml/tokenizers[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep '
 		>=sci-ml/chromadb-1.5.4[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.24[${PYTHON_USEDEP}]

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://projects.gentoo.org/api/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">deepseek-ai/TileKernels</remote-id>
+		<remote-id type="pypi">tile-kernels</remote-id>
+	</upstream>
+</pkgmetadata>

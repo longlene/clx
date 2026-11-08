@@ -1,0 +1,10 @@
+#!/bin/sh
+# SonicCross guild command (torchgen backend).
+#
+# SonicBoom's CMake invokes `guild torchgen ...`; run `guild --help` for
+# the generator options.
+if [ "$1" = torchgen ]; then
+	exec guile --no-auto-compile /usr/share/soniccross/guild.scm "$@"
+fi
+echo "usage: guild torchgen [options] (see guild torchgen --help)" >&2
+exit 1

@@ -7,6 +7,6 @@
   </maintainer>
   <upstream>
     <remote-id type="github">flashinfer-ai/flashinfer</remote-id>
-    <remote-id type="pypi">flashinfer</remote-id>
+    <remote-id type="pypi">flashinfer-python</remote-id>
   </upstream>
 </pkgmetadata>

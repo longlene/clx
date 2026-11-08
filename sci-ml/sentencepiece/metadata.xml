@@ -5,7 +5,11 @@
     <email>longlene@gmail.com</email>
     <name>loong0</name>
   </maintainer>
+  <use>
+    <flag name="python">Build the Python extension module for the <pkg>sci-ml/sentencepiece</pkg> tokenizer</flag>
+  </use>
   <upstream>
     <remote-id type="github">google/sentencepiece</remote-id>
+    <remote-id type="pypi">sentencepiece</remote-id>
   </upstream>
 </pkgmetadata>

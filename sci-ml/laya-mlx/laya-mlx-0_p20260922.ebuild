@@ -23,9 +23,9 @@ RESTRICT="test"
 
 RDEPEND="
 	>=sci-ml/huggingface_hub-0.34[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/tokenizers-0.21[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=sci-ml/mlx-0.32.2[python,${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
+		>=sci-ml/tokenizers-0.21[${PYTHON_USEDEP}]
 	')
 "

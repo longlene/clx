@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Reef runs agents whose own improvement loop is under their control: it
+    records agent sessions, turns them into training or evaluation recipes and
+    drives the training backends (Cordis by default) over the recorded tree.
+  </longdescription>
+  <use>
+    <flag name="e2b">Play evaluation episodes and run the agent proposer in
+      E2B cloud sandboxes</flag>
+    <flag name="opentelemetry">Export agent traces over OTLP/HTTP</flag>
+    <flag name="postgres">Support PostgreSQL as the Reef service backend</flag>
+    <flag name="sglang">Enable the Python-side SGLang inference adapters</flag>
+    <flag name="tinker">Enable the Tinker (Thinking Machines) inference and
+      checkpoint adapters</flag>
+    <flag name="vllm">Enable the Python-side vLLM inference adapters</flag>
+    <flag name="wandb">Report experiments to Weights &amp; Biases</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">Human-Agent-Society/reef</remote-id>
+    <remote-id type="pypi">reef-infra</remote-id>
+  </upstream>
+</pkgmetadata>

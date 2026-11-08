@@ -1,0 +1,15 @@
+Use the CUTLASS headers installed by dev-libs/cutlass instead of letting
+FetchContent clone nvidia/cutlass at CUTLASS_REVISION during the build.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -536,7 +536,8 @@
+           GIT_SHALLOW TRUE
+       )
+     endif()
+-    FetchContent_MakeAvailable(cutlass)
++    find_package(NvidiaCutlass REQUIRED)
++    set(CUTLASS_DIR /usr/include/cutlass)
+ 
+     list(APPEND VLLM_STABLE_EXT_SRC
+       "csrc/quantization/w8a8/cutlass/scaled_mm_entry.cu"

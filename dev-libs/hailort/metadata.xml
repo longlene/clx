@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>longlene</name>
+	</maintainer>
+	<use>
+		<flag name="gstreamer">Build the GStreamer source element (gst-hailo)</flag>
+	</use>
+	<longdescription lang="en">
+		HailoRT is the runtime library, C++ API and command line tool for Hailo
+		AI accelerators (Hailo-8, Hailo-8L, Hailo-10H and the PCIe/M.2, USB and
+		PCIe-mini-card form factors). It provides device discovery, HEF parsing
+		and loading, inference scheduling and multi-device networking, together
+		with hailortcli for scanning, benchmarking and monitoring devices.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">hailo-ai/hailort</remote-id>
+	</upstream>
+</pkgmetadata>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>xinglong</name>
+	</maintainer>
+	<longdescription lang="en">
+		Triton fork shipped by Tokenspeed; adds tokenspeed_triton.experimental.gluon on top of the plain triton API and is distributed as prebuilt wheels.
+	</longdescription>
+	<upstream>
+		<remote-id>https://github.com/triton-lang/triton</remote-id>
+	<remote-id>triton</remote-id>
+	</upstream>
+</pkgmetadata>

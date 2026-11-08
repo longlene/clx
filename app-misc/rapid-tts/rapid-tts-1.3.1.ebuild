@@ -21,7 +21,6 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	sci-ml/tokenizers[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/sentencepiece[python(+),${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		dev-python/numpy[${PYTHON_USEDEP}]
@@ -36,6 +35,7 @@ RDEPEND="
 		dev-python/jieba[${PYTHON_USEDEP}]
 		dev-python/librosa[${PYTHON_USEDEP}]
 		dev-python/pypinyin[${PYTHON_USEDEP}]
+		sci-ml/tokenizers[${PYTHON_USEDEP}]
 	')
 "
 

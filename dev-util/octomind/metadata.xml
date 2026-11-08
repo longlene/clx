@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Terminal AI coding agent: talks to any model provider, exposes and consumes
+    MCP servers, runs as an interactive session, a one-shot CLI command, or a
+    supervised daemon with a Landlock sandbox on Linux.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Muvon/octomind</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>xinglong</name>
+	</maintainer>
+	<longdescription lang="en">
+		TransferQueue: an asynchronous streaming data management module used to decouple data production from consumption in distributed RL training.
+	</longdescription>
+	<upstream>
+		<remote-id>https://github.com/Ascend/TransferQueue</remote-id>
+	<remote-id>TransferQueue</remote-id>
+	</upstream>
+</pkgmetadata>

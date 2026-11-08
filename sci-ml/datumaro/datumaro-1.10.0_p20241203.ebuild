@@ -82,7 +82,6 @@ S="${WORKDIR}"/${PN}-${EGIT_COMMIT}
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="${DEPEND}
-	sci-ml/tokenizers[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/openvino-2023.2.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/openvino-telemetry-2022.1.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/openvino-dev-2023.2.0[${PYTHON_SINGLE_USEDEP}]
@@ -121,6 +120,7 @@ RDEPEND="${DEPEND}
 		dev-python/portalocker[${PYTHON_USEDEP}]
 		>=dev-python/dvc-3.49.0[${PYTHON_USEDEP}]
 		>=dev-python/gitpython-3.1.18[${PYTHON_USEDEP}]
+		sci-ml/tokenizers[${PYTHON_USEDEP}]
 	')
 "
 BDEPEND="

@@ -62,7 +62,9 @@ RDEPEND="
 	torch? ( sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}] )
 	transformer? (
 		sci-ml/sentence-transformers[${PYTHON_SINGLE_USEDEP}]
-		sci-ml/tokenizers[${PYTHON_SINGLE_USEDEP}]
+		$(python_gen_cond_dep '
+			sci-ml/tokenizers[${PYTHON_USEDEP}]
+		')
 		sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 	)
 "

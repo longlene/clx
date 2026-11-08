@@ -660,7 +660,6 @@ REQUIRED_USE="|| ( cuda rocm )"
 
 RDEPEND="
 	>=sci-ml/transformers-5.5.3[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/tokenizers-0.21.1[${PYTHON_SINGLE_USEDEP}]
 	~sci-ml/pytorch-2.13.0[cuda?,rocm?,${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/xgrammar-0.2.1[${PYTHON_SINGLE_USEDEP}]
 	~dev-python/compressed-tensors-0.17.0[${PYTHON_SINGLE_USEDEP}]
@@ -738,6 +737,7 @@ RDEPEND="
 		>=dev-python/opentelemetry-api-1.27.0[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-exporter-otlp-1.27.0[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-semantic-conventions-ai-0.4.1[${PYTHON_USEDEP}]
+		>=sci-ml/tokenizers-0.21.1[${PYTHON_USEDEP}]
 	')
 "
 BDEPEND="

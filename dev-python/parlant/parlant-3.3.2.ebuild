@@ -18,7 +18,7 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="azure gemini mongo ollama qdrant"
 
 RDEPEND="
-	sci-ml/tokenizers
+	sci-ml/tokenizers[${PYTHON_USEDEP}]
 	$(python_gen_cond_dep '
 		dev-python/aiofiles[${PYTHON_USEDEP}]
 		dev-python/aiopenapi3[${PYTHON_USEDEP}]

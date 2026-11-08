@@ -5,7 +5,19 @@
     <email>longlene@gmail.com</email>
     <name>loong0</name>
   </maintainer>
+  <use>
+    <flag name="deepspeed">Train with the DeepSpeedZeRO optimizers</flag>
+    <flag name="harbor">Run agent rollouts as Harbor tasks</flag>
+    <flag name="liger">Fuse the training hot spots with liger-kernel</flag>
+    <flag name="math-verify">Score maths rewards with math-verify</flag>
+    <flag name="openreward">Score rewards with the OpenReward service client</flag>
+    <flag name="peft">Support LoRA and the other PEFT adapters</flag>
+    <flag name="quantization">Load quantized models through bitsandbytes</flag>
+    <flag name="vllm">Generate rollouts with vLLM</flag>
+    <flag name="vlm">Vision-language model support (Pillow, torchvision)</flag>
+  </use>
   <upstream>
     <remote-id type="github">huggingface/trl</remote-id>
+    <remote-id type="pypi">trl</remote-id>
   </upstream>
 </pkgmetadata>
