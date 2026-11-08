@@ -1,0 +1,10 @@
+--- a/lib/fizzy/capi.cpp	2026-11-07 23:31:04.613307652 -0800
++++ b/lib/fizzy/capi.cpp	2026-11-07 23:31:30.288856184 -0800
+@@ -8,6 +8,7 @@
+ #include "instantiate.hpp"
+ #include "parser.hpp"
+ #include <fizzy/fizzy.h>
++#include <algorithm>
+ #include <cstring>
+ #include <memory>
+ 

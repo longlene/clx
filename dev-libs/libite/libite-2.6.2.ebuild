@@ -12,10 +12,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="static-libs"
 
-PATCHES=(
-	"${FILESDIR}"/${P}-fix-which-path.patch
-	"${FILESDIR}"/${P}-fix-path.patch
-)
+# the tests/which.c PATH and /usr/bin/which fixes from earlier releases are
+# upstream now (and the tests moved from tests/ to test/)
 
 src_configure(){
 	econf --enable-static=$(usex static-libs)

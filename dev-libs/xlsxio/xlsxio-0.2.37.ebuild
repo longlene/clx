@@ -14,6 +14,10 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 IUSE="doc example static-libs tools"
 
+PATCHES=(
+	"${FILESDIR}/${P}-libdir.patch"
+)
+
 DEPEND="
 	dev-libs/libzip
 	dev-libs/expat
@@ -26,6 +30,8 @@ src_configure() {
 	-DBUILD_STATIC=$(usex static-libs)
 	-DBUILD_TOOLS=$(usex tools)
 	-DBUILD_EXAMPLES=$(usex example)
+	-DBUILD_DOCUMENTATION=$(usex doc)
+	-DWITH_LIBZIP=ON
 	)
 	cmake_src_configure
 }

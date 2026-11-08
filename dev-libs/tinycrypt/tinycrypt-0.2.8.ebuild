@@ -7,7 +7,7 @@ DESCRIPTION="TinyCrypt Cryptographic Library"
 HOMEPAGE="https://github.com/01org/tinycrypt"
 SRC_URI="https://github.com/01org/tinycrypt/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="BSD-3"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 

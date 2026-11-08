@@ -5,13 +5,13 @@ EAPI=8
 
 inherit cmake
 
-ZYCORE_COMMIT="1401fb85ac313f6605ec795c52bf99ea3f292a69"
+ZYCORE_PV="1.5.2"
 
 DESCRIPTION="Fast and lightweight x86/x86-64 disassembler and code generation library"
 HOMEPAGE="https://zydis.re/"
 SRC_URI="
 	https://github.com/zyantific/zydis/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
-	https://github.com/zyantific/zycore-c/archive/${ZYCORE_COMMIT}.tar.gz -> zycore-c-${ZYCORE_COMMIT}.tar.gz
+	https://github.com/zyantific/zycore-c/archive/refs/tags/v${ZYCORE_PV}.tar.gz -> zycore-c-${ZYCORE_PV}.tar.gz
 "
 
 LICENSE="MIT"
@@ -22,7 +22,7 @@ RDEPEND="${DEPEND}"
 
 src_prepare() {
 	default
-	rmdir dependencies/zycore && ln -sv "${WORKDIR}"/zycore-c-${ZYCORE_COMMIT} dependencies/zycore
+	rmdir dependencies/zycore && ln -sv "${WORKDIR}"/zycore-c-${ZYCORE_PV} dependencies/zycore
 	cmake_src_prepare
 }
 

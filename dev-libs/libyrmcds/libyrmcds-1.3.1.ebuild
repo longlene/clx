@@ -8,7 +8,7 @@ DESCRIPTION="A memcached client library for C/C++"
 HOMEPAGE="https://github.com/cybozu/libyrmcds"
 SRC_URI="https://github.com/cybozu/libyrmcds/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="as-is"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 

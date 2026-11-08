@@ -13,4 +13,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
+PATCHES=(
+	"${FILESDIR}/${P}-libdir.patch"
+)
+
 RDEPEND="${DEPEND}"

@@ -3,13 +3,13 @@
 
 EAPI=8
 
-inherit toolchain-funcs vcs-snapshot
+inherit toolchain-funcs
 
 DESCRIPTION="An Embedded Computer Vision & Machine Learning Library"
 HOMEPAGE="https://sod.pixlab.io/"
 SRC_URI="https://github.com/symisc/sod/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="GPL-3.0"
+LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 

@@ -1,0 +1,18 @@
+--- a/CMakeLists.txt	2026-11-07 22:45:51.822488466 -0800
++++ b/CMakeLists.txt	2026-11-07 22:45:51.832709872 -0800
+@@ -10,10 +10,11 @@
+ set_target_properties(xxtea_static PROPERTIES CLEAN_DIRECT_OUTPUT 1)
+ set_target_properties(xxtea PROPERTIES INSTALL_RPATH "@loader_path/../lib")
+ set_target_properties(xxtea_static PROPERTIES INSTALL_RPATH "@loader_path/../lib")
++include(GNUInstallDirs)
+ install(TARGETS xxtea
+-        LIBRARY DESTINATION lib
+-        ARCHIVE DESTINATION lib)
++        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
++        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+ install(TARGETS xxtea_static
+-        LIBRARY DESTINATION lib
+-        ARCHIVE DESTINATION lib)
++        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
++        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+ install(FILES xxtea.h DESTINATION include)

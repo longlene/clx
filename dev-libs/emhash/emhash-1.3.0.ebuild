@@ -14,7 +14,8 @@ KEYWORDS="~amd64 ~arm64"
 RDEPEND="${DEPEND}"
 
 src_install() {
+	# headers moved from the top level to include/emhash/ in 1.1
 	insinto /usr/include/emhash
-	doins hash_*.hpp
+	doins include/emhash/*.hpp
 	einstalldocs
 }
