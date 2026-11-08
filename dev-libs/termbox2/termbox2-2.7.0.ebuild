@@ -19,6 +19,7 @@ src_compile() {
 
 src_install() {
 	insinto /usr/include
-	doins termbox.h
+	# upstream renamed termbox.h to termbox2.h in 2.7.0
+	doins termbox2.h
 	dodoc README.md
 }
