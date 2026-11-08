@@ -9,7 +9,7 @@ DESCRIPTION="FastRPC library"
 HOMEPAGE="https://github.com/seznam/fastrpc"
 SRC_URI="https://github.com/seznam/fastrpc/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="LGPL-2.0"
+LICENSE="LGPL-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
