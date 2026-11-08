@@ -1,0 +1,15 @@
+--- a/CMakeLists.txt	2026-11-08 02:04:39.761751053 -0800
++++ b/CMakeLists.txt	2026-11-08 02:04:39.771123658 -0800
+@@ -30,7 +30,11 @@
+ 
+ add_subdirectory(decNumber)
+ add_subdirectory(ionc)
+-add_subdirectory(test)
++option(BUILD_TESTING "Build the unit tests" OFF)
++if(BUILD_TESTING)
++	# test/ needs the googletest submodule, which is not in the release archive
++	add_subdirectory(test)
++endif()
+ add_subdirectory(tools)
+ 
+ export(PACKAGE IonC)

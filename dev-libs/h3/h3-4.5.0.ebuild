@@ -26,6 +26,11 @@ src_configure() {
 	local mycmakeargs=(
 		-DBUILD_BENCHMARKS=OFF
 		-DBUILD_FUZZERS=OFF
+		# both default to ON whenever clang-format / clang-tidy are present:
+		# the build would rewrite its own sources and then run clang-tidy over
+		# them, which fails on the .clang-tidy keys this clang does not know
+		-DENABLE_FORMAT=OFF
+		-DENABLE_LINTING=OFF
 	)
 	cmake_src_configure
 }

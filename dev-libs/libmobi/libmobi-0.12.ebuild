@@ -9,7 +9,7 @@ DESCRIPTION="C library for handling Kindle (MOBI) formats of ebook documents"
 HOMEPAGE="https://github.com/bfabiszewski/libmobi"
 SRC_URI="https://github.com/bfabiszewski/libmobi/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="LGPL-3.0"
+LICENSE="LGPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
