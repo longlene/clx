@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt	2026-11-08 00:32:59.602667854 -0800
++++ b/CMakeLists.txt	2026-11-08 00:33:32.139801526 -0800
+@@ -34,7 +34,7 @@
+ 
+ # Install directories
+ SET(HEADER_DIR "include/libsocket")
+-SET(LIB_DIR "lib")
++SET(LIB_DIR "${CMAKE_INSTALL_LIBDIR}")
+ 
+ ADD_SUBDIRECTORY(C/)
+ ADD_SUBDIRECTORY(headers/)

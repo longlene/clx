@@ -33,8 +33,8 @@ src_install() {
 	local libdir
 	libdir=$(get_libdir)
 	dolib.a o/libpicomemo.a
-	dolib.so o/libpicomemo.so.1.2.1
-	dosym libpicomemo.so.1.2.1 usr/${libdir}/libpicomemo.so.1
+	dolib.so o/libpicomemo.so.${PV}
+	dosym libpicomemo.so.${PV} usr/${libdir}/libpicomemo.so.1
 	dosym libpicomemo.so.1 usr/${libdir}/libpicomemo.so
 	doheader gen/omemo0.h gen/omemo2.h
 	dodoc README.md

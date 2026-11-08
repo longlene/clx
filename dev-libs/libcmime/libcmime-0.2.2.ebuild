@@ -11,6 +11,12 @@ HOMEPAGE="http://libcmime.org"
 SRC_URI="https://github.com/spmfilter/libcmime/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"
+
+PATCHES=(
+	"${FILESDIR}/${P}-yylex-prototype.patch"
+	"${FILESDIR}/${P}-asprintf-const.patch"
+)
+
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 

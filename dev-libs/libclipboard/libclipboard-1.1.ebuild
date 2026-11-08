@@ -10,6 +10,10 @@ HOMEPAGE="https://github.com/jtanx/libclipboard"
 SRC_URI="https://github.com/jtanx/libclipboard/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"
+
+PATCHES=(
+	"${FILESDIR}/${P}-libdir.patch"
+)
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 

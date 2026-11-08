@@ -1,0 +1,11 @@
+--- a/src/cmime_flbi.h	2026-11-08 00:52:46.958592109 -0800
++++ b/src/cmime_flbi.h	2026-11-08 00:52:46.970438728 -0800
+@@ -35,7 +35,7 @@
+ #include "cmime_parser.tab.h"
+ 
+ int yyparse (void *scanner, CMimeMessage_T *msg); 
+-extern int yylex();
++extern int yylex(YYSTYPE * yylval_param, YYLTYPE * yylloc_param, void * yyscanner);
+ void yyerror(YYLTYPE *yyllocp, void *scanner, CMimeMessage_T *msg, const char *s, ...);
+ int cmime_scanner_scan_buffer(CMimeMessage_T **message, char *buffer);
+ 

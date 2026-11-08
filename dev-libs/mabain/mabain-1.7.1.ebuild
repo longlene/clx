@@ -1,7 +1,9 @@
-# Copyright 1999-2018 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
+
+inherit cmake
 
 DESCRIPTION="a fast and light-weighted key-value store library"
 HOMEPAGE="https://github.com/chxdeng/mabain"
@@ -11,12 +13,25 @@ LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
+PATCHES=(
+	"${FILESDIR}/${P}-install-destinations.patch"
+)
+
+DEPEND="
+	dev-libs/jemalloc
+	sys-libs/readline:=
+"
 RDEPEND="${DEPEND}"
 
+src_configure() {
+	local mycmakeargs=(
+		-DENABLE_DEBUG=OFF
+		-DMB_WERROR=OFF
+	)
+	cmake_src_configure
+}
+
 src_install() {
-	insinto /usr/include/mabain
-	doins src/{db,mb_data,mabain_consts,lock,error}.h
-	dolib.so src/libmabain.so
-	dobin binaries/mbc
-	dodoc README.md
+	cmake_src_install
+	einstalldocs
 }

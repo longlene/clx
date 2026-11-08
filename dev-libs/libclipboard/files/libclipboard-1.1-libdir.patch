@@ -1,0 +1,27 @@
+--- a/CMakeLists.txt	2026-11-08 00:32:59.604299303 -0800
++++ b/CMakeLists.txt	2026-11-08 00:34:23.202218834 -0800
+@@ -126,20 +126,21 @@
+ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/samples)
+ 
+ # Pkgconfig
++set(LIB_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}")
+ include(FindPkgConfig QUIET)
+ if (PKGCONFIG_FOUND)
+     string(REPLACE "-l" "" LIBCLIPBOARD_PRIVATE_LIBS_LIST "${LIBCLIPBOARD_PRIVATE_LIBS}")
+     string(REPLACE ";" " -l" LIBCLIPBOARD_PRIVATE_LIBS_LIST "${LIBCLIPBOARD_PRIVATE_LIBS_LIST}")
+     string(STRIP "${LIBCLIPBOARD_PRIVATE_LIBS_LIST}" LIBCLIPBOARD_PRIVATE_LIBS_LIST)
+     configure_file("libclipboard.pc.in" "${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}/pkgconfig/libclipboard.pc" @ONLY)
+-    install(FILES "${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}/pkgconfig/libclipboard.pc" DESTINATION "lib/pkgconfig")
++    install(FILES "${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}/pkgconfig/libclipboard.pc" DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
+ endif()
+ 
+ # Install options
+ install(TARGETS clipboard
+         RUNTIME DESTINATION bin
+-        LIBRARY DESTINATION lib
+-        ARCHIVE DESTINATION lib)
++        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
++        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+ install(FILES ${HEADERS} DESTINATION include)
+ 
+ # Uninstall target

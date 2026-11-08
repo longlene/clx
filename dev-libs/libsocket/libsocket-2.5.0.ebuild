@@ -11,6 +11,10 @@ HOMEPAGE="https://github.com/dermesser/libsocket"
 SRC_URI="https://github.com/dermesser/libsocket/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="BSD-2"
+
+PATCHES=(
+	"${FILESDIR}/${P}-libdir.patch"
+)
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 

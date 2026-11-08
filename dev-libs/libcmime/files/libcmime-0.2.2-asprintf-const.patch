@@ -1,0 +1,14 @@
+--- a/src/cmime_message.c	2026-11-08 00:56:58.491077497 -0800
++++ b/src/cmime_message.c	2026-11-08 00:56:58.503652840 -0800
+@@ -457,7 +457,10 @@
+     assert(message);
+     // fallback if sender is empty
+     if (sender == NULL) {
+-        asprintf(&sender, "");
++        /* asprintf(&sender, ...) would drop the const qualifier from sender,
++         * which is an error since GCC 14; an empty literal does the job.
++         */
++        sender = "";
+     } 
+ 
+     ca = cmime_address_parse_string(sender);
