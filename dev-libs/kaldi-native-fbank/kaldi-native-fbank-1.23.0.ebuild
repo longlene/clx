@@ -13,10 +13,17 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-DEPEND="sci-libs/kissfft"
+DEPEND="
+	dev-cpp/eigen
+	sci-libs/kissfft
+"
 RDEPEND="${DEPEND}"
 
-PATCHES=( "${FILESDIR}/${P}-system-kissfft.patch" )
+PATCHES=(
+	# use the system kissfft and eigen instead of FetchContent downloads, and
+	# install the cmake package config that sci-ml/fairseq2n looks for
+	"${FILESDIR}/${P}-system-deps.patch"
+)
 
 src_configure() {
 	local mycmakeargs=(

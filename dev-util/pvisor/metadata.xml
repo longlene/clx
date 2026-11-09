@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="project">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<longdescription lang="en">
+		pVisor runs a coding agent against a staged copy of a workspace: file
+		changes land in a snapshot that can be reviewed with diffs and only the
+		accepted paths are applied back.  Sessions use either a FUSE stagebox
+		with user namespaces, or a KVM microVM for Docker-style sandboxing.
+	</longdescription>
+	<use>
+		<flag name="gateway">
+			Build the optional pvisor-gateway HTTP gateway into the CLI
+		</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">DeepLink-org/pvisor</remote-id>
+	</upstream>
+</pkgmetadata>

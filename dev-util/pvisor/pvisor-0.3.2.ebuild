@@ -1,0 +1,548 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	adler2@2.0.1
+	aho-corasick@1.1.4
+	allocator-api2@0.2.21
+	android_system_properties@0.1.5
+	anstream@0.6.21
+	anstream@1.0.0
+	anstyle-parse@0.2.7
+	anstyle-parse@1.0.0
+	anstyle-query@1.1.5
+	anstyle-wincon@3.0.11
+	anstyle@1.0.14
+	anyhow@1.0.102
+	arrayref@0.3.9
+	arrayvec@0.7.6
+	async-broadcast@0.7.2
+	async-channel@2.5.0
+	async-compression@0.4.48
+	async-executor@1.14.0
+	async-io@2.6.0
+	async-lock@3.4.2
+	async-process@2.5.0
+	async-recursion@1.1.1
+	async-signal@0.2.14
+	async-stream-impl@0.3.6
+	async-stream@0.3.6
+	async-task@4.7.1
+	async-trait@0.1.89
+	atomic-waker@1.1.2
+	autocfg@1.5.0
+	axum-core@0.5.6
+	axum@0.8.9
+	base64@0.22.1
+	bincode@2.0.1
+	bincode_derive@2.0.1
+	bit-set@0.8.0
+	bit-vec@0.6.3
+	bit-vec@0.8.0
+	bitfield-macros@0.19.5
+	bitfield@0.19.5
+	bitflags@1.3.2
+	bitflags@2.11.1
+	blake3@1.8.5
+	block-buffer@0.10.4
+	block-buffer@0.12.0
+	blocking@1.7.0
+	bstr@1.12.1
+	bumpalo@3.20.3
+	byteorder@1.5.0
+	bytes@1.11.1
+	bzip2-sys@0.1.13+1.0.8
+	bzip2@0.5.2
+	caps@0.5.6
+	cc@1.2.61
+	cfg-if@0.1.10
+	cfg-if@1.0.4
+	cfg_aliases@0.2.1
+	cgroups-rs@0.5.1
+	chacha20@0.10.0
+	chrono@0.4.44
+	clap@4.5.60
+	clap_builder@4.5.60
+	clap_derive@4.5.55
+	clap_lex@1.1.0
+	colorchoice@1.0.5
+	compression-codecs@0.4.43
+	compression-core@0.4.33
+	concurrent-queue@2.5.0
+	const-oid@0.10.2
+	const_format@0.2.36
+	const_format_proc_macros@0.2.34
+	constant_time_eq@0.4.2
+	containerd-shim-protos@0.11.0
+	containerd-shim@0.11.0
+	core-foundation-sys@0.8.7
+	core-foundation@0.10.1
+	core_detect@1.0.0
+	cpufeatures@0.2.17
+	cpufeatures@0.3.0
+	crc32fast@1.5.0
+	crossbeam-channel@0.5.15
+	crossbeam-deque@0.8.8
+	crossbeam-epoch@0.9.21
+	crossbeam-queue@0.3.14
+	crossbeam-utils@0.8.21
+	crossbeam@0.8.5
+	crypto-common@0.1.7
+	crypto-common@0.2.1
+	darling@0.20.11
+	darling_core@0.20.11
+	darling_macro@0.20.11
+	dashmap@6.1.0
+	defmt-macros@1.1.1
+	defmt-parser@1.0.0
+	defmt@0.3.100
+	defmt@1.1.1
+	deranged@0.5.8
+	derive-new@0.5.9
+	derive_builder@0.20.2
+	derive_builder_core@0.20.2
+	derive_builder_macro@0.20.2
+	digest@0.10.7
+	digest@0.11.3
+	dirs-sys@0.5.0
+	dirs@6.0.0
+	displaydoc@0.2.5
+	either@1.18.0
+	encoding_rs@0.8.42
+	endi@1.1.1
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
+	env_filter@2.0.0
+	env_logger@0.11.11
+	equivalent@1.0.2
+	errno@0.3.14
+	event-listener-strategy@0.5.4
+	event-listener@5.4.2
+	fastrand@2.4.1
+	filetime@0.2.29
+	find-msvc-tools@0.1.9
+	fixedbitset@0.2.0
+	flate2@1.1.9
+	fnv@1.0.7
+	foldhash@0.1.5
+	form_urlencoded@1.2.2
+	fs2@0.4.3
+	futures-channel@0.3.32
+	futures-core@0.3.32
+	futures-executor@0.3.32
+	futures-io@0.3.32
+	futures-lite@2.6.1
+	futures-macro@0.3.32
+	futures-sink@0.3.32
+	futures-task@0.3.32
+	futures-util@0.3.32
+	futures@0.3.32
+	generic-array@0.14.7
+	getrandom@0.2.17
+	getrandom@0.3.4
+	getrandom@0.4.2
+	getset@0.1.7
+	globset@0.4.19
+	go-flag@0.1.0
+	h2@0.4.13
+	hash32@0.3.1
+	hashbrown@0.12.3
+	hashbrown@0.14.5
+	hashbrown@0.15.5
+	hashbrown@0.17.1
+	heapless@0.9.3
+	heck@0.3.3
+	heck@0.5.0
+	hermit-abi@0.5.3
+	hex@0.4.3
+	home@0.5.12
+	hostname@0.4.2
+	http-body-util@0.1.3
+	http-body@1.0.1
+	http@1.4.0
+	httparse@1.10.1
+	httpdate@1.0.3
+	humantime@2.3.0
+	hybrid-array@0.4.11
+	hyper-rustls@0.27.9
+	hyper-util@0.1.20
+	iana-time-zone-haiku@0.1.2
+	iana-time-zone@0.1.65
+	icu_collections@2.2.0
+	icu_locale_core@2.2.0
+	icu_normalizer@2.2.0
+	icu_normalizer_data@2.2.0
+	icu_properties@2.2.0
+	icu_properties_data@2.2.0
+	icu_provider@2.2.0
+	id-arena@2.3.0
+	ident_case@1.0.1
+	idna@1.1.0
+	idna_adapter@1.2.2
+	imago@0.2.4
+	indexmap@1.9.3
+	indexmap@2.14.0
+	iocuddle@0.1.1
+	ipnet@2.12.0
+	iri-string@0.7.12
+	is_terminal_polyfill@1.70.2
+	itertools@0.10.5
+	itertools@0.14.0
+	itoa@1.0.18
+	jiff-core@0.1.0
+	jiff-static@0.2.35
+	jiff@0.2.35
+	jobserver@0.1.34
+	js-sys@0.3.104
+	kbs-types@0.13.0
+	konst@0.2.20
+	konst_macro_rules@0.2.19
+	kvm-bindings@0.12.1
+	kvm-bindings@0.14.1
+	kvm-ioctls@0.22.1
+	kvm-ioctls@0.25.0
+	leb128fmt@0.1.0
+	libc@0.2.186
+	libloading@0.8.9
+	libredox@0.1.16
+	linux-loader@0.13.2
+	linux-raw-sys@0.12.1
+	linux-raw-sys@0.4.15
+	litemap@0.8.2
+	lock_api@0.4.14
+	log@0.4.34
+	lru-slab@0.1.2
+	lru@0.12.5
+	managed@0.8.0
+	matchit@0.8.4
+	maybe-async@0.2.11
+	md-5@0.10.6
+	memchr@2.8.0
+	memoffset@0.7.1
+	memoffset@0.9.1
+	mime@0.3.17
+	miniz_oxide@0.8.9
+	mio@1.2.0
+	multer@3.1.0
+	multimap@0.8.3
+	multiversion_no_op@1.0.0
+	nix@0.25.1
+	nix@0.26.4
+	nix@0.29.0
+	nix@0.30.1
+	nix@0.31.3
+	num-conv@0.2.2
+	num-traits@0.2.19
+	object_store@0.13.2
+	oci-spec@0.10.0
+	oci-spec@0.9.0
+	once_cell@1.21.4
+	once_cell_polyfill@1.70.2
+	openssl-probe@0.2.1
+	option-ext@0.2.0
+	ordered-stream@0.2.0
+	page_size@0.6.0
+	parking@2.2.1
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	percent-encoding@2.3.2
+	petgraph@0.5.1
+	pin-project-lite@0.2.17
+	pin-utils@0.1.0
+	piper@0.2.5
+	pkg-config@0.3.33
+	polling@3.11.0
+	portable-atomic-util@0.2.7
+	portable-atomic@1.13.1
+	potential_utf@0.1.5
+	powerfmt@0.2.0
+	ppv-lite86@0.2.21
+	prettyplease@0.2.37
+	proc-macro-crate@3.5.0
+	proc-macro2@1.0.106
+	proptest@1.11.0
+	prost-build@0.8.0
+	prost-derive@0.8.0
+	prost-types@0.8.0
+	prost@0.8.0
+	protobuf-codegen@3.7.2
+	protobuf-parse@3.7.2
+	protobuf-support@3.7.2
+	protobuf@3.7.2
+	quick-error@1.2.3
+	quick-xml@0.39.4
+	quinn-proto@0.11.14
+	quinn-udp@0.5.14
+	quinn@0.11.9
+	quote@1.0.47
+	r-efi@5.3.0
+	r-efi@6.0.0
+	rand@0.10.1
+	rand@0.9.4
+	rand_chacha@0.9.0
+	rand_core@0.10.1
+	rand_core@0.9.5
+	rand_xorshift@0.4.0
+	redox_syscall@0.5.18
+	redox_users@0.5.2
+	regex-automata@0.4.14
+	regex-syntax@0.8.10
+	regex@1.12.3
+	reqwest@0.12.28
+	ring@0.17.14
+	rustc-hash@2.1.2
+	rustc_version@0.4.1
+	rustix@0.38.44
+	rustix@1.1.4
+	rustls-native-certs@0.8.3
+	rustls-pki-types@1.14.1
+	rustls-webpki@0.103.13
+	rustls@0.23.40
+	rustversion@1.0.22
+	rusty-fork@0.3.1
+	ryu@1.0.23
+	schannel@0.1.29
+	scopeguard@1.2.0
+	security-framework-sys@2.17.0
+	security-framework@3.7.0
+	semver@1.0.28
+	serde@1.0.228
+	serde_core@1.0.228
+	serde_derive@1.0.228
+	serde_json@1.0.149
+	serde_path_to_error@0.1.20
+	serde_repr@0.1.21
+	serde_spanned@0.6.9
+	serde_urlencoded@0.7.1
+	serde_yaml@0.9.34+deprecated
+	sha2@0.10.9
+	sha2@0.11.0
+	shlex@1.3.0
+	signal-hook-registry@1.4.8
+	signal-hook@0.3.18
+	simd-adler32@0.3.9
+	simdutf8@0.1.5
+	slab@0.4.12
+	sm3@0.4.2
+	smallvec@1.15.1
+	smoltcp@0.13.1
+	socket2@0.6.3
+	spin@0.9.9
+	stable_deref_trait@1.2.1
+	strsim@0.11.1
+	strum@0.27.2
+	strum_macros@0.27.2
+	subtle@2.6.1
+	syn@1.0.109
+	syn@2.0.117
+	syn@3.0.6
+	sync_wrapper@1.0.2
+	synstructure@0.13.2
+	tar@0.4.46
+	tdx@0.1.2
+	tempfile@3.27.0
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.18
+	thiserror@1.0.69
+	thiserror@2.0.18
+	time-core@0.1.9
+	time-macros@0.2.32
+	time@0.3.55
+	tinystr@0.8.3
+	tinyvec@1.11.0
+	tinyvec_macros@0.1.1
+	tokio-macros@2.7.0
+	tokio-rustls@0.26.4
+	tokio-stream@0.1.18
+	tokio-util@0.7.18
+	tokio-vsock@0.7.2
+	tokio@1.52.1
+	toml@0.8.23
+	toml_datetime@0.6.11
+	toml_datetime@1.1.1+spec-1.1.0
+	toml_edit@0.22.27
+	toml_edit@0.25.15+spec-1.1.0
+	toml_parser@1.1.3+spec-1.1.0
+	toml_write@0.1.2
+	tower-http@0.6.8
+	tower-layer@0.3.3
+	tower-service@0.3.3
+	tower@0.5.3
+	tracing-attributes@0.1.31
+	tracing-core@0.1.36
+	tracing@0.1.44
+	try-lock@0.2.5
+	ttrpc-codegen@0.6.0
+	ttrpc-compiler@0.8.0
+	ttrpc@0.9.0
+	typenum@1.20.0
+	uds_windows@1.2.1
+	unarray@0.1.4
+	unicode-ident@1.0.24
+	unicode-segmentation@1.13.3
+	unicode-xid@0.2.6
+	unsafe-libyaml@0.2.11
+	untrusted@0.9.0
+	unty@0.0.4
+	url@2.5.8
+	utf8_iter@1.0.4
+	utf8parse@0.2.2
+	uuid@1.23.1
+	value-bag@1.14.1
+	version_check@0.9.5
+	virtio-bindings@0.2.7
+	virtue@0.0.18
+	vm-fdt@0.3.0
+	vm-memory@0.17.1
+	vmm-sys-util@0.14.0
+	vmm-sys-util@0.15.0
+	vsock@0.5.4
+	wait-timeout@0.2.1
+	want@0.3.1
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.3+wasi-0.2.9
+	wasip3@0.4.0+wasi-0.3.0-rc-2026-01-06
+	wasm-bindgen-futures@0.4.77
+	wasm-bindgen-macro-support@0.2.127
+	wasm-bindgen-macro@0.2.127
+	wasm-bindgen-shared@0.2.127
+	wasm-bindgen@0.2.127
+	wasm-encoder@0.244.0
+	wasm-metadata@0.244.0
+	wasm-streams@0.4.2
+	wasmparser@0.244.0
+	web-sys@0.3.104
+	web-time@1.1.0
+	webpki-roots@1.0.7
+	which@4.4.2
+	which@8.0.6
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	winapi@0.3.9
+	windows-core@0.62.2
+	windows-implement@0.60.2
+	windows-interface@0.59.3
+	windows-link@0.2.1
+	windows-result@0.4.1
+	windows-strings@0.5.1
+	windows-sys@0.48.0
+	windows-sys@0.52.0
+	windows-sys@0.61.2
+	windows-targets@0.48.5
+	windows-targets@0.52.6
+	windows_aarch64_gnullvm@0.48.5
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.48.5
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.48.5
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.48.5
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.48.5
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.48.5
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.48.5
+	windows_x86_64_msvc@0.52.6
+	winnow@0.7.15
+	winnow@1.0.4
+	wit-bindgen-core@0.51.0
+	wit-bindgen-rust-macro@0.51.0
+	wit-bindgen-rust@0.51.0
+	wit-bindgen@0.51.0
+	wit-bindgen@0.57.1
+	wit-component@0.244.0
+	wit-parser@0.244.0
+	writeable@0.6.3
+	xattr@1.6.1
+	xxhash-rust@0.8.15
+	yoke-derive@0.8.2
+	yoke@0.8.2
+	zbus@5.19.0
+	zbus_macros@5.19.0
+	zbus_names@4.3.4
+	zcheapstr@1.1.0
+	zerocopy-derive@0.8.48
+	zerocopy@0.8.48
+	zerofrom-derive@0.1.7
+	zerofrom@0.1.7
+	zeroize@1.8.2
+	zerotrie@0.2.4
+	zerovec-derive@0.11.3
+	zerovec@0.11.6
+	zmij@1.0.21
+	zstd-safe@7.2.4
+	zstd-sys@2.0.16+zstd.1.5.7
+	zstd@0.13.3
+	zvariant@5.15.0
+	zvariant_derive@5.15.0
+	zvariant_utils@4.2.0
+"
+
+inherit cargo
+
+DESCRIPTION="Stage coding-agent changes in a sandbox and apply only what you keep"
+HOMEPAGE="https://deeplink-org.github.io/pvisor/"
+SRC_URI="https://github.com/DeepLink-org/pvisor/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+LICENSE="Apache-2.0"
+# Dependent crate licenses
+LICENSE+="
+	0BSD Apache-2.0 BSD-2 BSD Boost-1.0 CDLA-Permissive-2.0 ISC MIT
+	MPL-2.0 Unicode-3.0 ZLIB
+"
+SLOT="0"
+KEYWORDS="~amd64 ~arm64"
+IUSE="gateway"
+
+PATCHES=(
+	# without this the build cross-compiles the guest init for musl and dies
+	# on the missing x86_64-unknown-linux-musl Rust std
+	"${FILESDIR}/${P}-no-default-init-blob.patch"
+)
+
+RDEPEND="sys-fs/fuse:3"
+DEPEND="${RDEPEND}"
+BDEPEND="virtual/pkgconfig"
+
+# Members that ship a binary: pvisor and pvisor-replay come from pvisor-cli.
+# pvisor-shim is built without its "vm" feature, which would link pvisor-vm
+# against a libkrunfw kernel image and need the VM toolchain (see
+# crates/pvisor-shim/Cargo.toml).
+#
+# pvisor-daemon is not built: its build.rs unconditionally runs
+#   rustc src/sandbox_init.rs --target ${arch}-unknown-linux-musl
+# for the guest vsock adapter, and this tree's dev-lang/rust ships only the
+# x86_64-unknown-linux-gnu std (no rust_targets_* USE flags), so the daemon
+# dies with E0463 "can't find crate for `std`".  The CLI only needs the daemon
+# for the optional memory pool and cache service ("pvisor-daemon serve
+# --cache"), and says so: crates/pvisor-cli/src/cli/daemon.rs.
+src_compile() {
+	local args=(
+		-p pvisor-cli
+		-p pvisor-guest
+		-p pvisor-shim
+	)
+	use gateway && args+=( --features pvisor-cli/gateway )
+	cargo_src_compile "${args[@]}"
+}
+
+src_install() {
+	local member
+	for member in pvisor-guest pvisor-shim; do
+		cargo_src_install --path "crates/${member}"
+	done
+
+	if use gateway; then
+		cargo_src_install --path crates/pvisor-cli --features gateway
+	else
+		cargo_src_install --path crates/pvisor-cli
+	fi
+
+	einstalldocs
+}

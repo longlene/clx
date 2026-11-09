@@ -9,7 +9,7 @@ DESCRIPTION="Cross-platform thread/mutex/tss/atomic operations in C"
 HOMEPAGE="https://github.com/mulle-concurrent/mulle-thread"
 SRC_URI="https://github.com/mulle-concurrent/mulle-thread/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="BSD-3"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 

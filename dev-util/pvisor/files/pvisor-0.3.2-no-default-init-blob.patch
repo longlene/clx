@@ -1,0 +1,20 @@
+The default "init-blob" feature makes crates/pvisor-vm/build.rs shell out a
+second cargo build for {arch}-unknown-linux-musl (-C target-feature=+crt-static)
+to embed the guest init binary.  That needs the x86_64-unknown-linux-musl Rust
+std, which a glibc toolchain does not ship, so the build dies with
+
+    error[E0463]: can't find crate for `std`
+
+Drop it from the defaults; the FUSE stagebox paths do not use the blob.
+
+--- a/crates/pvisor-vm/Cargo.toml
++++ b/crates/pvisor-vm/Cargo.toml
+@@ -9,7 +9,7 @@
+ amd-sev = ["tee", "blk", "bitfield", "dep:bitflags2", "iocuddle", "kbs-types", "serde"]
+ aws-nitro = []
+ blk = []
+-default = ["init-blob"]
++default = []
+ efi = ["blk", "net"]
+ init-blob = []
+ net = []

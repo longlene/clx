@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="project">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<longdescription lang="en">
+		Chipformer is the software half of the qwenputer project: a transformer
+		whose weights are written by hand rather than trained, so that running
+		the network forward steps a CHIP-8 CPU one instruction at a time.  The
+		package ships the emulator/graph builder and its CHIP-8 disassembler;
+		model weights and the CHIP-8 ROM collection are fetched separately.
+	</longdescription>
+	<use>
+		<flag name="play">
+			Install the runtime dependency of chipformer.ref.play, the SDL
+			window that runs a ROM on the reference emulator
+		</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">divagr18/qwenputer</remote-id>
+	</upstream>
+</pkgmetadata>

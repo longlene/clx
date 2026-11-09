@@ -10,18 +10,12 @@ if [[ "${PV}" == "9999" ]]; then
 
 	EGIT_REPO_URI="https://github.com/nemtrif/utfcpp"
 	EGIT_SUBMODULES=()
-else
-	FTEST_GIT_REVISION="1e14b77c2ab8489386fc7046a8bced696c0fc4d6"
-	FTEST_DATE="20211106174116"
 fi
 
 DESCRIPTION="UTF-8 C++ library"
 HOMEPAGE="https://github.com/nemtrif/utfcpp"
-if [[ "${PV}" == "9999" ]]; then
-	SRC_URI=""
-else
-	SRC_URI="https://github.com/nemtrif/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz
-		test? ( https://github.com/nemtrif/ftest/archive/${FTEST_GIT_REVISION}.tar.gz -> ftest-${FTEST_DATE}.tar.gz )"
+if [[ "${PV}" != "9999" ]]; then
+	SRC_URI="https://github.com/nemtrif/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 fi
 
 LICENSE="Boost-1.0"
@@ -31,19 +25,19 @@ IUSE="test"
 RESTRICT="!test? ( test )"
 
 src_unpack() {
-	if [[ "${PV}" == "9999" ]]; then
-		git-r3_src_unpack
-
-		if use test; then
-			git-r3_fetch https://github.com/nemtrif/ftest refs/heads/master
-			git-r3_checkout https://github.com/nemtrif/ftest "${WORKDIR}/ftest"
-		fi
-	else
+	if [[ "${PV}" != "9999" ]]; then
 		default
+		return
+	fi
 
-		if use test; then
-			mv ftest-${FTEST_GIT_REVISION} ftest || die
-		fi
+	# Only the live ebuild still needs the ftest framework as an external
+	# submodule: since 4.2.1 the release tarballs ship tests/ftest.h, and the
+	# extern/ftest directory the symlink below points at is gone.
+	git-r3_src_unpack
+
+	if use test; then
+		git-r3_fetch https://github.com/nemtrif/ftest refs/heads/master
+		git-r3_checkout https://github.com/nemtrif/ftest "${WORKDIR}/ftest"
 	fi
 
 	rmdir "${S}/extern/ftest" || die

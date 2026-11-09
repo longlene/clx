@@ -13,4 +13,10 @@ LICENSE="LGPL-2.1"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
+PATCHES=(
+	# upstream forces -Werror; 2.3.3 has a handful of const-qualified pointer
+	# assignments in src/orcania.c that would turn into hard errors
+	"${FILESDIR}/${P}-no-werror.patch"
+)
+
 RDEPEND="${DEPEND}"

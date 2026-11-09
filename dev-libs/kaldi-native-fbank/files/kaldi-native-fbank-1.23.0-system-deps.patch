@@ -1,0 +1,198 @@
+--- a/cmake/kissfft.cmake
++++ b/cmake/kissfft.cmake
+@@ -1,101 +1,2 @@
+-function(download_kissfft)
+-  if(CMAKE_VERSION VERSION_LESS 3.11)
+-    list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/../cmake/Modules)
+-  endif()
+-
+-  include(FetchContent)
+-
+-  # the latest commit as of 2025.05.28
+-  set(kissfft_URL  "https://github.com/mborgerding/kissfft/archive/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip")
+-  set(kissfft_HASH "SHA256=497103e664168ebe39580b757adbe616f6cf85a16572af581ca7bc42d0ab13fd")
+-
+-  # If you don't have access to the Internet,
+-  # please pre-download kissfft
+-  set(possible_file_locations
+-    $ENV{HOME}/Downloads/kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
+-    ${CMAKE_SOURCE_DIR}/kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
+-    ${CMAKE_BINARY_DIR}/kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
+-    /tmp/kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
+-    /star-fj/fangjun/download/github/kissfft-febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip
+-  )
+-
+-  foreach(f IN LISTS possible_file_locations)
+-    if(EXISTS ${f})
+-      set(kissfft_URL  "${f}")
+-      file(TO_CMAKE_PATH "${kissfft_URL}" kissfft_URL)
+-      break()
+-    endif()
+-  endforeach()
+-
+-  set(KISSFFT_PKGCONFIG OFF CACHE BOOL "" FORCE)
+-  set(KISSFFT_STATIC ON CACHE BOOL "" FORCE)
+-  set(KISSFFT_TEST OFF CACHE BOOL "" FORCE)
+-  set(KISSFFT_TOOLS OFF CACHE BOOL "" FORCE)
+-
+-  FetchContent_Declare(kissfft
+-    URL
+-      ${kissfft_URL}
+-    URL_HASH          ${kissfft_HASH}
+-  )
+-
+-  FetchContent_GetProperties(kissfft)
+-  if(NOT kissfft_POPULATED)
+-    message(STATUS "Downloading kissfft from ${kissfft_URL}")
+-    FetchContent_Populate(kissfft)
+-  endif()
+-  message(STATUS "kissfft is downloaded to ${kissfft_SOURCE_DIR}")
+-  message(STATUS "kissfft's binary dir is ${kissfft_BINARY_DIR}")
+-
+-  if(BUILD_SHARED_LIBS)
+-    set(_build_shared_libs_bak ${BUILD_SHARED_LIBS})
+-    set(BUILD_SHARED_LIBS OFF)
+-  endif()
+-
+-  add_subdirectory(${kissfft_SOURCE_DIR} ${kissfft_BINARY_DIR} EXCLUDE_FROM_ALL)
+-
+-  # kissfft exports very generic C symbol names (kiss_fft, kiss_fftr_alloc, ...).
+-  # If the final application also links its own copy of kissfft (e.g. Unity's
+-  # libiPhone-lib.a), the linker may bind our calls to the foreign copy, whose
+-  # kiss_fft_state layout differs from ours -> memory corruption at runtime.
+-  # Rename every public C symbol of kissfft with a knf_ prefix so our copy can
+-  # never clash with another one. PUBLIC is required so kaldi-native-fbank-core
+-  # (which calls these functions) sees the renamed declarations.
+-  # See https://github.com/k2-fsa/sherpa-onnx/issues/2588
+-  target_compile_definitions(kissfft PUBLIC
+-    kiss_fft=knf_kiss_fft
+-    kiss_fft_alloc=knf_kiss_fft_alloc
+-    kiss_fft_cleanup=knf_kiss_fft_cleanup
+-    kiss_fft_next_fast_size=knf_kiss_fft_next_fast_size
+-    kiss_fft_stride=knf_kiss_fft_stride
+-    kiss_fftnd=knf_kiss_fftnd
+-    kiss_fftnd_alloc=knf_kiss_fftnd_alloc
+-    kiss_fftndr=knf_kiss_fftndr
+-    kiss_fftndr_alloc=knf_kiss_fftndr_alloc
+-    kiss_fftndri=knf_kiss_fftndri
+-    kiss_fftr=knf_kiss_fftr
+-    kiss_fftr_alloc=knf_kiss_fftr_alloc
+-    kiss_fftri=knf_kiss_fftri
+-    kfc_fft=knf_kfc_fft
+-    kfc_ifft=knf_kfc_ifft
+-    kfc_cleanup=knf_kfc_cleanup
+-  )
+-
+-  if(_build_shared_libs_bak)
+-    set_target_properties(kissfft
+-      PROPERTIES
+-        POSITION_INDEPENDENT_CODE ON
+-        C_VISIBILITY_PRESET hidden
+-        CXX_VISIBILITY_PRESET hidden
+-    )
+-    set(BUILD_SHARED_LIBS ON)
+-  endif()
+-
+-  set(kissfft_SOURCE_DIR ${kissfft_SOURCE_DIR} PARENT_SCOPE)
+-
+-  include_directories(kissfft
+-      ${kissfft_SOURCE_DIR}
+-  )
+-
+-endfunction()
+-
+-download_kissfft()
++find_package(kissfft CONFIG REQUIRED COMPONENTS float)
++add_library(kissfft ALIAS kissfft::kissfft)
+--- a/cmake/eigen.cmake
++++ b/cmake/eigen.cmake
+@@ -1,46 +1,7 @@
+-function(download_eigen)
+-  include(FetchContent)
+-
+-  set(eigen_URL  "https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz")
+-  set(eigen_HASH "SHA256=e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec")
+-
+-  # If you don't have access to the Internet,
+-  # please pre-download eigen
+-  set(possible_file_locations
+-    $ENV{HOME}/Downloads/eigen-5.0.1.tar.gz
+-    ${CMAKE_SOURCE_DIR}/eigen-5.0.1.tar.gz
+-    ${CMAKE_BINARY_DIR}/eigen-5.0.1.tar.gz
+-    /tmp/eigen-5.0.1.tar.gz
+-    /star-fj/fangjun/download/github/eigen-5.0.1.tar.gz
+-  )
+-
+-  foreach(f IN LISTS possible_file_locations)
+-    if(EXISTS ${f})
+-      set(eigen_URL  "${f}")
+-      file(TO_CMAKE_PATH "${eigen_URL}" eigen_URL)
+-      message(STATUS "Found local downloaded eigen: ${eigen_URL}")
+-      break()
+-    endif()
+-  endforeach()
+-
+-  set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+-  set(EIGEN_BUILD_DOC OFF CACHE BOOL "" FORCE)
+-
+-  FetchContent_Declare(eigen
+-    URL               ${eigen_URL}
+-    URL_HASH          ${eigen_HASH}
+-  )
+-
+-  FetchContent_GetProperties(eigen)
+-  if(NOT eigen_POPULATED)
+-    message(STATUS "Downloading eigen from ${eigen_URL}")
+-    FetchContent_Populate(eigen)
+-  endif()
+-  message(STATUS "eigen is downloaded to ${eigen_SOURCE_DIR}")
+-  message(STATUS "eigen's binary dir is ${eigen_BINARY_DIR}")
+-
+-  add_subdirectory(${eigen_SOURCE_DIR} ${eigen_BINARY_DIR} EXCLUDE_FROM_ALL)
+-endfunction()
+-
+-download_eigen()
+-
++# Gentoo: use the headers from dev-cpp/eigen instead of fetching a copy, and
++# expose them through a plain include directory so the exported target does not
++# gain a dependency on a target that is not part of any export set.
++find_path(KNF_EIGEN_INCLUDE_DIR NAMES Eigen/Dense PATH_SUFFIXES eigen3 REQUIRED)
++add_library(knf-eigen INTERFACE)
++target_include_directories(knf-eigen INTERFACE "${KNF_EIGEN_INCLUDE_DIR}")
++add_library(Eigen3::Eigen ALIAS knf-eigen)
+--- a/kaldi-native-fbank/csrc/CMakeLists.txt
++++ b/kaldi-native-fbank/csrc/CMakeLists.txt
+@@ -28,7 +28,7 @@
+ set_target_properties(kaldi-native-fbank-core PROPERTIES
+   POSITION_INDEPENDENT_CODE ON)
+ target_link_libraries(kaldi-native-fbank-core kissfft)
+-target_link_libraries(kaldi-native-fbank-core Eigen3::Eigen)
++target_include_directories(kaldi-native-fbank-core PRIVATE "${KNF_EIGEN_INCLUDE_DIR}")
+ 
+ if(ANDROID)
+   # macros.h logs via __android_log_print (android/log.h) on Android,
+@@ -84,7 +84,23 @@
+        "Install the core static library (for the C++ SDK)" ON)
+ if(KALDI_NATIVE_FBANK_INSTALL_CORE_LIB)
+   install(TARGETS kaldi-native-fbank-core
+-    DESTINATION lib
++    EXPORT kaldi-native-fbank-targets
++    DESTINATION ${CMAKE_INSTALL_LIBDIR}
++  )
++
++  install(EXPORT kaldi-native-fbank-targets
++    NAMESPACE kaldi-native-fbank::
++    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/kaldi-native-fbank
++  )
++
++  file(WRITE "${CMAKE_BINARY_DIR}/kaldi-native-fbank-config.cmake"
++    "include(CMakeFindDependencyMacro)\n"
++    "find_dependency(kissfft CONFIG)\n"
++    "include(\"${CMAKE_CURRENT_LIST_DIR}/kaldi-native-fbank-targets.cmake\")\n"
++  )
++
++  install(FILES "${CMAKE_BINARY_DIR}/kaldi-native-fbank-config.cmake"
++    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/kaldi-native-fbank
+   )
+ endif()
+ 

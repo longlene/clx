@@ -1,0 +1,23 @@
+--- a/bin/CMakeLists.txt
++++ b/bin/CMakeLists.txt
+@@ -21,6 +21,9 @@
+ lsqpack_add_executable(interop-encode)
+ lsqpack_add_executable(interop-decode)
+ lsqpack_add_executable(encode-int)
+-lsqpack_add_executable(fuzz-decode)
++option(LSQPACK_FUZZ_BIN "Build the AFL fuzzing harness" OFF)
++if(LSQPACK_FUZZ_BIN)
++    lsqpack_add_executable(fuzz-decode)
++endif()
+ 
+ target_include_directories(interop-decode PRIVATE ../test)
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -150,7 +150,6 @@
+ if(LSQPACK_BIN)
+     install(TARGETS
+             encode-int
+-            fuzz-decode
+             interop-decode
+             interop-encode
+             RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

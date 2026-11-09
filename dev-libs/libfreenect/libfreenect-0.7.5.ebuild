@@ -20,7 +20,8 @@ DEPEND="
 RDEPEND="${DEPEND}"
 
 src_prepare() {
-	eapply_user
+	default
+	cmake_src_prepare
 	sed -i "/PROJECT_LIBRARY_INSTALL_DIR/{s#lib#$(get_libdir)#}" cmake_modules/SetupDirectories.cmake
 }
 

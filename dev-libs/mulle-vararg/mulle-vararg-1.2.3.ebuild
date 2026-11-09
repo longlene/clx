@@ -9,7 +9,7 @@ DESCRIPTION="Access variable arguments in struct layout fashion in C"
 HOMEPAGE="https://github.com/mulle-c/mulle-vararg"
 SRC_URI="https://github.com/mulle-c/mulle-vararg/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="BSD-3"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 

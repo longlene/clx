@@ -9,7 +9,7 @@ DESCRIPTION="Cross-platform C compiler glue"
 HOMEPAGE="https://github.com/mulle-c/mulle-c11"
 SRC_URI="https://github.com/mulle-c/mulle-c11/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="BSD-3"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 

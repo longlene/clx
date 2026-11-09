@@ -9,7 +9,7 @@ DESCRIPTION="A lock-free, cross-platform solution to the ABA problem, written in
 HOMEPAGE="https://github.com/mulle-concurrent/mulle-aba"
 SRC_URI="https://github.com/mulle-concurrent/mulle-aba/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="BSD-3"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 

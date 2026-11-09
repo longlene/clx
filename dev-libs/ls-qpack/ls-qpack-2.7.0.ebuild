@@ -14,18 +14,17 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="static-libs"
 
+PATCHES=(
+	# bin/fuzz-decode.c does not compile with _FORTIFY_SOURCE enabled (this
+	# toolchain turns it on by default): glibc's fortified open() wrapper trips
+	# __open_too_many_args over the two-argument calls at lines 240 and 250.
+	# It is an AFL harness, so it is simply not built any more.
+	"${FILESDIR}/${P}-dont-build-fuzz-harness.patch"
+)
+
 src_configure() {
 	local mycmakeargs=(
 		-DBUILD_SHARED_LIBS=$(usex !static-libs)
 	)
 	cmake_src_configure
-}
-
-src_install() {
-	mkdir -p "${D}"/usr/include/
-	mkdir -p "${D}"/usr/lib64/
-	cp ${S}_build/libls* "${D}"/usr/lib64/
-	cp "${S}"/lsxpack_header.h "${D}"/usr/include/
-	cp "${S}"/lsqpack.h "${D}"/usr/include/
-	einstalldocs
 }

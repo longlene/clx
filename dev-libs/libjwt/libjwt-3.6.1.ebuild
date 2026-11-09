@@ -9,7 +9,7 @@ DESCRIPTION="JWT C Library"
 HOMEPAGE="https://github.com/benmcollins/libjwt"
 SRC_URI="https://github.com/benmcollins/libjwt/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="LGPL-3.0"
+LICENSE="LGPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
