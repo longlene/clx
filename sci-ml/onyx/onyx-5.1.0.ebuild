@@ -3,6 +3,12 @@
 
 EAPI=8
 
+# Upstream tags both v5.1.0 and v5.1.0-cloud.1; the -cloud.N build carries
+# fixes the plain tag does not, and "5.1.0-cloud.1" is not a valid Portage PV
+# (portage.pkgsplit rejects it), so the release name lives here and PV stays
+# 5.1.0.  Bumping this means picking a tag upstream actually names well.
+MY_PV="5.1.0-cloud.1"
+
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..15} )
 
@@ -10,7 +16,9 @@ inherit distutils-r1
 
 DESCRIPTION="Open Source AI Platform - AI Chat backed by any LLM"
 HOMEPAGE="https://onyx.app https://github.com/onyx-dot-app/onyx"
-SRC_URI="https://github.com/onyx-dot-app/onyx/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
+SRC_URI="https://github.com/onyx-dot-app/onyx/archive/refs/tags/v${MY_PV}.tar.gz -> ${PN}-${MY_PV}.gh.tar.gz"
+
+S="${WORKDIR}/onyx-${MY_PV}"
 
 LICENSE="MIT"
 SLOT="0"
@@ -23,7 +31,9 @@ RESTRICT="test"
 
 src_prepare() {
 	# Upstream hardcodes version = "0.0.0" in pyproject.toml; fix to actual release.
-	sed -i 's/^version = "0\.0\.0"/version = "'"${PV}"'"/' pyproject.toml || die
+	# "5.1.0-cloud.1" is not a valid PEP 440 version, so the channel marker goes
+	# in the local version segment instead: 5.1.0+cloud.1.
+	sed -i 's/^version = "0\.0\.0"/version = "'"${MY_PV/-cloud/+cloud}"'"/' pyproject.toml || die
 
 	# Upstream dropped [build-system] and [tool.setuptools.packages.find]
 	# since the project is no longer meant to be installed as a package
