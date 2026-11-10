@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		MatLivre is a live script editor and runtime for MATLAB code.  It opens,
+		edits and runs MATLAB live scripts (.mlx) and plain scripts (.m) with
+		results, tables and figures inline.  The language engine is an
+		independent, clean-room implementation of MATLAB written in Rust, so no
+		MATLAB installation, license or Java runtime is required.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">campuslivre/matlivre</remote-id>
+	</upstream>
+</pkgmetadata>
