@@ -9,7 +9,7 @@ DESCRIPTION="C++ CSV parser library"
 HOMEPAGE="https://github.com/d99kris/rapidcsv"
 SRC_URI="https://github.com/d99kris/rapidcsv/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="BSD-3"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 

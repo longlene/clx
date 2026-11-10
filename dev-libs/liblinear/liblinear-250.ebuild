@@ -2,15 +2,16 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-inherit multilib toolchain-funcs
+inherit toolchain-funcs
 
 DESCRIPTION="A Library for Large Linear Classification"
 HOMEPAGE="http://www.csie.ntu.edu.tw/~cjlin/liblinear/ https://github.com/cjlin1/liblinear"
 SRC_URI="https://github.com/cjlin1/${PN}/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="BSD"
-SLOT="0/3"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~ia64 ~mips ~ppc ~ppc64 ~s390 ~sh ~sparc ~x86"
+# 250 bumped the library version to 6
+SLOT="0/6"
+KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~mips ~ppc ~ppc64 ~s390 ~sparc ~x86"
 IUSE="blas"
 
 RDEPEND="
@@ -24,9 +25,11 @@ DEPEND="
 src_prepare() {
 	default
 
+	# 250 spells these "??=", which this make rejects with "missing separator"
+	# (and the previous s|=|?=|g turned them into "????=").  Dropping them is
+	# fine because emake passes AR/RANLIB on the command line.
 	sed -i \
-		-e '/^AR/s|=|?=|g' \
-		-e '/^RANLIB/s|=|?=|g' \
+		-e '/^AR/d;/^RANLIB/d' \
 		-e '/^CFLAGS/d;/^CXXFLAGS/d' \
 		blas/Makefile || die
 	sed -i \
@@ -46,15 +49,15 @@ src_compile() {
 		CXX="$(tc-getCXX)" \
 		CFLAGS="${CFLAGS} -fPIC" \
 		CXXFLAGS="${CXXFLAGS} -fPIC" \
-		AR="$(tc-getAR) rcv" \
+		AR="$(tc-getAR)" \
 		RANLIB="$(tc-getRANLIB)" \
 		LIBS="$(usex blas "$( $(tc-getPKG_CONFIG) --libs blas )" blas/blas.a)" \
 		lib all
 }
 
 src_install() {
-	dolib ${PN}.so.3
-	dosym ${PN}.so.3 /usr/$(get_libdir)/${PN}.so
+	dolib.so ${PN}.so.6
+	dosym ${PN}.so.6 /usr/$(get_libdir)/${PN}.so
 
 	newbin predict ${PN}-predict
 	newbin train ${PN}-train
