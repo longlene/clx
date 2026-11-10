@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		Viser is a Python visualization library that serves a browser-based 3D scene (Three.js via React) from a websockets server, used by mjlab and nerfstudio tooling for interactive plotting and teleoperation.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">viser</remote-id>
+		<remote-id type="github">nerfstudio-project/viser</remote-id>
+	</upstream>
+</pkgmetadata>

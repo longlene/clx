@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		BAM (Better Actuator Models) models the non-linear behaviour of robot actuators - friction, backlash, current-torque curves - and provides the mjlab/MuJoCo integration used to train policies that transfer to real motors.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">Rhoban/bam</remote-id>
+	</upstream>
+</pkgmetadata>

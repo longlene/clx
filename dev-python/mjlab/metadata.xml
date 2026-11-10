@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		mjlab is a GPU-accelerated framework for robot learning: MuJoCo Warp simulation, PPO through rsl_rl, task definitions with config dataclasses, and play/train/record scripts.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">mjlab</remote-id>
+		<remote-id type="github">mujocolab/mjlab</remote-id>
+	</upstream>
+</pkgmetadata>

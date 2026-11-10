@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		torchrunx launches multi-node, multi-process PyTorch jobs from a single command, with automatic rendezvous, log forwarding and node provisioning over SSH.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">torchrunx</remote-id>
+		<remote-id type="github">apoorvkh/torchrunx</remote-id>
+	</upstream>
+</pkgmetadata>

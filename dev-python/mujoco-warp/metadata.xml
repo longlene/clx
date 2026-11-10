@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		mujoco_warp is a GPU-optimised version of the MuJoCo simulator written with NVIDIA Warp, aimed at massively parallel reinforcement learning workloads.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">mujoco-warp</remote-id>
+		<remote-id type="github">google-deepmind/mujoco_warp</remote-id>
+	</upstream>
+</pkgmetadata>

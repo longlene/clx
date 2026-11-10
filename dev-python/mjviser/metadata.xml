@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		mjviser renders MuJoCo models and simulation state in the browser through the viser web client, and is the viewer mjlab uses for play and teleoperation.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">mjviser</remote-id>
+		<remote-id type="github">mujocolab/mjviser</remote-id>
+	</upstream>
+</pkgmetadata>

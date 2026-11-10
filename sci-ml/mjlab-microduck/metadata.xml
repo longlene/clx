@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		Reinforcement learning environments for Microduck, an ~800 g, ~25 cm
+		bipedal robot.  The tasks are built on mjlab (MuJoCo Warp) and trained
+		with PPO; policies are exported to ONNX and run on the real robot by the
+		runtime in pollen-robotics/microduck.  The package registers itself with
+		mjlab through the mjlab.tasks entry point, and ships the BAM actuator
+		models, backlash simulation and domain randomisation the sim2real recipe
+		depends on, plus the duck-body simulator that serves a simulated body to
+		the real robotd.  The 3D model files under src/mjlab_microduck/robot are
+		CC BY-NC-SA 4.0, which is why LICENSE covers both Apache-2.0 and that
+		licence.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">pollen-robotics/microduck_rl</remote-id>
+	</upstream>
+</pkgmetadata>
