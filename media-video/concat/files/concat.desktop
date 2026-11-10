@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Concat
+GenericName=Video Editor
+Comment=Free, open-source, cross-platform video editor
+Exec=concat
+Icon=concat
+Terminal=false
+Categories=AudioVideo;Video;AudioVideoEditing;
+Keywords=editor;video;timeline;mlx;
+StartupNotify=true
