@@ -1,0 +1,677 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	adler2@2.0.1
+	aho-corasick@1.1.4
+	ahrs@0.8.0
+	allocator-api2@0.2.21
+	alsa-sys@0.4.0
+	alsa@0.11.0
+	anstream@1.0.0
+	anstyle-parse@1.0.0
+	anstyle-query@1.1.5
+	anstyle-wincon@3.0.11
+	anstyle@1.0.14
+	anyhow@1.0.104
+	approx@0.5.1
+	arc-swap@1.9.2
+	async-broadcast@0.7.2
+	async-channel@2.5.0
+	async-executor@1.14.0
+	async-io@2.6.0
+	async-lock@3.4.2
+	async-process@2.5.0
+	async-recursion@1.1.1
+	async-signal@0.2.14
+	async-stream-impl@0.3.6
+	async-stream@0.3.6
+	async-task@4.7.1
+	async-trait@0.1.92
+	atomic-waker@1.1.2
+	atomic_refcell@0.1.14
+	autocfg@1.5.1
+	aws-lc-rs@1.18.1
+	aws-lc-sys@0.45.0
+	axum-core@0.5.6
+	axum@0.8.9
+	base64@0.22.1
+	bitflags@1.3.2
+	bitflags@2.13.1
+	bitvec@1.1.1
+	block-buffer@0.10.4
+	block-buffer@0.12.1
+	block2@0.6.2
+	blocking@1.6.2
+	bluer@0.17.4
+	bluez-async@0.8.2
+	bluez-generated@0.4.0
+	btleplug@0.13.0
+	bumpalo@3.20.3
+	by_address@1.2.1
+	bytemuck@1.25.2
+	byteorder-lite@0.1.0
+	byteorder@1.5.0
+	bytes@1.12.1
+	cast@0.3.0
+	castaway@0.2.4
+	cc@1.4.0
+	cfg-expr@0.20.9
+	cfg-if@1.0.4
+	cfg_aliases@0.2.2
+	chacha20@0.10.1
+	cipher@0.4.4
+	clap@4.6.4
+	clap_builder@4.6.2
+	clap_complete@4.6.8
+	clap_derive@4.6.4
+	clap_lex@1.1.0
+	cmake@0.1.58
+	colorchoice@1.0.5
+	combine@4.6.7
+	compact_str@0.9.1
+	concurrent-queue@2.5.0
+	const-oid@0.10.2
+	convert_case@0.10.0
+	core-foundation-sys@0.8.7
+	core-foundation@0.10.1
+	coreaudio-rs@0.14.2
+	cpal@0.18.2
+	cpufeatures@0.2.17
+	cpufeatures@0.3.0
+	crc32fast@1.5.1
+	critical-section@1.2.0
+	crossbeam-utils@0.8.22
+	crossterm@0.29.0
+	crossterm_winapi@0.9.1
+	crypto-common@0.1.7
+	crypto-common@0.2.2
+	ct-codecs@1.1.7
+	custom_debug@0.6.2
+	custom_debug_derive@0.6.2
+	darling@0.20.11
+	darling@0.24.0
+	darling_core@0.20.11
+	darling_core@0.24.0
+	darling_macro@0.20.11
+	darling_macro@0.24.0
+	dashmap@6.2.1
+	dasp_sample@0.11.0
+	data-encoding@2.11.1
+	dbus-crossroads@0.5.3
+	dbus-tokio@0.7.6
+	dbus@0.9.12
+	deranged@0.5.8
+	derive_more-impl@2.1.1
+	derive_more@2.1.1
+	digest@0.10.7
+	digest@0.11.3
+	dispatch2@0.3.1
+	displaydoc@0.2.6
+	document-features@0.2.12
+	dunce@1.0.5
+	either@1.17.0
+	embedded-hal-nb@1.0.0
+	embedded-hal@1.0.0
+	encoding_rs@0.8.35
+	endi@1.1.1
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
+	env_logger@0.10.2
+	equivalent@1.0.2
+	errno@0.3.14
+	evdev@0.13.2
+	event-listener-strategy@0.5.4
+	event-listener@5.4.2
+	eventsource-stream@0.2.3
+	fastrand@2.5.0
+	fdeflate@0.3.7
+	filetime@0.2.29
+	find-msvc-tools@0.1.9
+	flate2@1.1.10
+	fnv@1.0.7
+	foldhash@0.2.0
+	form_urlencoded@1.2.2
+	fs4@1.1.0
+	fs_extra@1.3.0
+	funty@2.0.0
+	futures-channel@0.3.34
+	futures-core@0.3.34
+	futures-executor@0.3.34
+	futures-io@0.3.34
+	futures-lite@2.6.1
+	futures-macro@0.3.34
+	futures-sink@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	futures@0.3.34
+	generic-array@0.14.7
+	getrandom@0.2.17
+	getrandom@0.3.4
+	getrandom@0.4.3
+	gilrs-core@0.6.8
+	gilrs@0.11.2
+	gio-sys@0.21.5
+	glam@0.14.0
+	glam@0.15.2
+	glam@0.16.0
+	glam@0.17.3
+	glam@0.18.0
+	glam@0.19.0
+	glam@0.20.5
+	glam@0.21.3
+	glam@0.22.0
+	glam@0.23.0
+	glam@0.24.2
+	glam@0.25.0
+	glam@0.27.0
+	glam@0.28.0
+	glam@0.29.3
+	glam@0.30.10
+	glam@0.31.1
+	glam@0.32.1
+	glib-macros@0.21.5
+	glib-sys@0.21.5
+	glib@0.21.5
+	gobject-sys@0.21.5
+	gpio-cdev@0.6.0
+	gstreamer-app-sys@0.24.5
+	gstreamer-app@0.24.5
+	gstreamer-base-sys@0.24.5
+	gstreamer-base@0.24.5
+	gstreamer-sdp-sys@0.24.5
+	gstreamer-sdp@0.24.5
+	gstreamer-sys@0.24.5
+	gstreamer-video-sys@0.24.5
+	gstreamer-video@0.24.5
+	gstreamer-webrtc-sys@0.24.5
+	gstreamer-webrtc@0.24.5
+	gstreamer@0.24.5
+	h2@0.4.15
+	hashbrown@0.14.5
+	hashbrown@0.16.1
+	hashbrown@0.17.1
+	heck@0.5.0
+	hermit-abi@0.5.2
+	hex@0.4.3
+	hf-robot-account@0.1.0
+	hmac@0.12.1
+	hound@3.5.1
+	http-body-util@0.1.4
+	http-body@1.1.0
+	http@1.4.2
+	httparse@1.10.1
+	httpdate@1.0.3
+	humantime-serde@1.1.1
+	humantime@2.4.0
+	hybrid-array@0.4.13
+	hyper-rustls@0.27.9
+	hyper-util@0.1.20
+	hyper@1.11.0
+	i2cdev@0.6.2
+	icu_collections@2.2.0
+	icu_locale_core@2.2.0
+	icu_normalizer@2.2.0
+	icu_normalizer_data@2.2.0
+	icu_properties@2.2.0
+	icu_properties_data@2.2.0
+	icu_provider@2.2.0
+	ident_case@1.0.1
+	idna@1.1.0
+	idna_adapter@1.2.2
+	image@0.25.10
+	indexmap@2.14.0
+	indoc@2.0.7
+	inotify-sys@0.1.8
+	inotify@0.11.4
+	inout@0.1.4
+	instability@0.3.13
+	io-kit-sys@0.4.1
+	ipnet@2.12.0
+	is-terminal@0.4.17
+	is_terminal_polyfill@1.70.2
+	itertools@0.14.0
+	itoa@1.0.18
+	jni-macros@0.22.4
+	jni-sys-macros@0.4.1
+	jni-sys@0.3.1
+	jni-sys@0.4.1
+	jni@0.22.4
+	jobserver@0.1.35
+	js-sys@0.3.103
+	kasuari@0.4.12
+	kstring@2.0.2
+	lazy_static@1.5.0
+	libc@0.2.189
+	libdbus-sys@0.2.7
+	libloading@0.8.9
+	libloading@0.9.0
+	libm@0.2.16
+	libudev-sys@0.1.4
+	line-clipping@0.3.8
+	linux-embedded-hal@0.4.1
+	linux-raw-sys@0.12.1
+	litemap@0.8.2
+	litrs@1.0.0
+	lock_api@0.4.14
+	log@0.4.34
+	lru-slab@0.1.2
+	lru@0.18.2
+	macaddr@1.0.1
+	mach2@0.4.3
+	mach2@0.6.0
+	matchers@0.2.0
+	matchit@0.8.4
+	matrixmultiply@0.3.11
+	memchr@2.8.3
+	memoffset@0.6.5
+	memoffset@0.7.1
+	memoffset@0.9.1
+	mime@0.3.17
+	minimal-lexical@0.2.1
+	minisign-verify@0.2.5
+	minisign@0.9.1
+	miniz_oxide@0.8.9
+	miniz_oxide@0.9.1
+	mio@1.2.2
+	moxcms@0.8.1
+	muldiv@1.0.1
+	nalgebra-macros@0.3.0
+	nalgebra@0.34.2
+	nb@1.1.0
+	ndarray@0.17.2
+	ndk-context@0.1.1
+	ndk-sys@0.6.0+11769913
+	ndk@0.9.0
+	nix@0.23.2
+	nix@0.26.4
+	nix@0.27.1
+	nix@0.29.0
+	nix@0.31.3
+	nom@7.1.3
+	nu-ansi-term@0.50.3
+	num-bigint@0.4.8
+	num-complex@0.4.6
+	num-conv@0.2.2
+	num-derive@0.4.2
+	num-integer@0.1.46
+	num-rational@0.4.2
+	num-traits@0.2.19
+	num_enum@0.7.6
+	num_enum_derive@0.7.6
+	num_threads@0.1.7
+	objc2-app-kit@0.3.2
+	objc2-audio-toolbox@0.3.2
+	objc2-avf-audio@0.3.2
+	objc2-core-audio-types@0.3.2
+	objc2-core-audio@0.3.2
+	objc2-core-bluetooth@0.3.2
+	objc2-core-foundation@0.3.2
+	objc2-encode@4.1.0
+	objc2-foundation@0.3.2
+	objc2-io-kit@0.3.2
+	objc2@0.6.4
+	once_cell@1.21.4
+	once_cell_polyfill@1.70.2
+	openssl-probe@0.2.1
+	option-operations@0.6.1
+	ordered-stream@0.2.0
+	ort-sys@2.0.0-rc.11
+	ort@2.0.0-rc.11
+	palette@0.7.7
+	palette_derive@0.7.7
+	palette_math@0.7.7
+	parking@2.2.1
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	paste@1.0.15
+	pastey@0.2.3
+	pbkdf2@0.12.2
+	percent-encoding@2.3.2
+	pin-project-internal@1.1.13
+	pin-project-lite@0.2.17
+	pin-project@1.1.13
+	pin-utils@0.1.0
+	piper@0.2.5
+	pkg-config@0.3.33
+	png@0.18.1
+	polling@3.11.0
+	portable-atomic-util@0.2.7
+	portable-atomic@1.14.0
+	potential_utf@0.1.5
+	powerfmt@0.2.0
+	ppv-lite86@0.2.21
+	primal-check@0.3.4
+	proc-macro-crate@3.5.0
+	proc-macro2@1.0.107
+	pxfm@0.1.30
+	qrcode@0.14.1
+	quinn-proto@0.11.16
+	quinn-udp@0.5.15
+	quinn@0.11.11
+	quote@1.0.47
+	r-efi@5.3.0
+	r-efi@6.0.0
+	radium@0.7.0
+	rand@0.10.2
+	rand@0.9.5
+	rand_chacha@0.9.0
+	rand_core@0.10.1
+	rand_core@0.9.5
+	rand_pcg@0.10.2
+	ratatui-core@0.1.2
+	ratatui-crossterm@0.1.2
+	ratatui-widgets@0.3.2
+	ratatui@0.30.2
+	rawpointer@0.2.1
+	redox_syscall@0.5.18
+	regex-automata@0.4.16
+	regex-syntax@0.8.11
+	regex@1.13.1
+	reqwest@0.13.4
+	ring@0.17.14
+	roxmltree@0.21.1
+	rpassword@7.5.4
+	rtoolbox@0.0.5
+	rustc-hash@2.1.3
+	rustc_version@0.4.1
+	rustfft@6.4.1
+	rustix@1.1.4
+	rustls-native-certs@0.8.4
+	rustls-pki-types@1.15.1
+	rustls-platform-verifier-android@0.1.1
+	rustls-platform-verifier@0.7.0
+	rustls-webpki@0.103.15
+	rustls@0.23.46
+	rustversion@1.0.23
+	rustypot@1.8.0
+	ryu@1.0.23
+	safe_arch@0.7.4
+	salsa20@0.10.2
+	same-file@1.0.6
+	schannel@0.1.29
+	scopeguard@1.2.0
+	scrypt@0.11.0
+	security-framework-sys@2.17.0
+	security-framework@3.7.0
+	semver@1.0.28
+	serde-xml-rs@0.8.2
+	serde@1.0.229
+	serde_core@1.0.229
+	serde_derive@1.0.229
+	serde_json@1.0.151
+	serde_path_to_error@0.1.20
+	serde_repr@0.1.21
+	serde_spanned@1.1.1
+	serde_urlencoded@0.7.1
+	serialport@4.9.0
+	sha1@0.10.7
+	sha1@0.11.0
+	sha2@0.10.9
+	sha2@0.11.0
+	sharded-slab@0.1.7
+	shlex@2.0.1
+	signal-hook-mio@0.2.5
+	signal-hook-registry@1.4.8
+	signal-hook@0.3.18
+	simba@0.9.1
+	simd-adler32@0.3.10
+	simd_cesu8@1.2.0
+	simdutf8@0.1.5
+	slab@0.4.12
+	smallvec@1.15.2
+	socket2@0.6.5
+	spidev@0.6.1
+	stable_deref_trait@1.2.1
+	static_assertions@1.1.0
+	strength_reduce@0.2.4
+	strsim@0.11.1
+	strum@0.26.3
+	strum@0.28.0
+	strum_macros@0.26.4
+	strum_macros@0.28.0
+	subtle@2.6.1
+	syn@2.0.119
+	syn@3.0.3
+	sync_wrapper@1.0.2
+	synstructure@0.13.2
+	sysfs_gpio@0.6.2
+	system-deps@7.0.8
+	tap@1.0.1
+	tar@0.4.46
+	target-lexicon@0.13.5
+	tempfile@3.27.0
+	termcolor@1.4.1
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.20
+	thiserror@1.0.69
+	thiserror@2.0.20
+	thread_local@1.1.10
+	time-core@0.1.9
+	time@0.3.55
+	tinystr@0.8.3
+	tinyvec@1.12.0
+	tinyvec_macros@0.1.1
+	tokio-macros@2.7.1
+	tokio-rustls@0.26.4
+	tokio-stream@0.1.19
+	tokio-tungstenite@0.29.0
+	tokio-tungstenite@0.30.0
+	tokio-util@0.7.19
+	tokio@1.53.1
+	toml@0.9.12+spec-1.1.0
+	toml@1.1.3+spec-1.1.0
+	toml_datetime@0.7.5+spec-1.1.0
+	toml_datetime@1.1.1+spec-1.1.0
+	toml_edit@0.23.10+spec-1.0.0
+	toml_edit@0.25.13+spec-1.1.0
+	toml_parser@1.1.2+spec-1.1.0
+	toml_writer@1.1.2+spec-1.1.0
+	tower-http@0.6.11
+	tower-layer@0.3.3
+	tower-service@0.3.3
+	tower@0.5.3
+	tracing-attributes@0.1.31
+	tracing-core@0.1.36
+	tracing-log@0.2.0
+	tracing-subscriber@0.3.23
+	tracing@0.1.44
+	transpose@0.2.3
+	try-lock@0.2.5
+	tungstenite@0.29.0
+	tungstenite@0.30.0
+	typenum@1.20.1
+	uds_windows@1.2.1
+	unescaper@0.1.10
+	unicode-ident@1.0.24
+	unicode-segmentation@1.13.3
+	unicode-truncate@2.0.1
+	unicode-width@0.2.2
+	untrusted@0.9.0
+	url@2.5.8
+	utf8_iter@1.0.4
+	utf8parse@0.2.2
+	uuid@1.26.1
+	valuable@0.1.1
+	vec_map@0.8.2
+	version-compare@0.2.1
+	version_check@0.9.5
+	walkdir@2.5.0
+	want@0.3.1
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.4+wasi-0.2.12
+	wasm-bindgen-futures@0.4.76
+	wasm-bindgen-macro-support@0.2.126
+	wasm-bindgen-macro@0.2.126
+	wasm-bindgen-shared@0.2.126
+	wasm-bindgen@0.2.126
+	wasm-streams@0.5.0
+	web-sys@0.3.103
+	web-time@1.1.0
+	webbrowser@1.2.4
+	webpki-root-certs@1.0.9
+	webpki-roots@0.26.11
+	webpki-roots@1.0.8
+	wide@0.7.33
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	winapi@0.3.9
+	windows-collections@0.3.2
+	windows-core@0.62.2
+	windows-future@0.3.2
+	windows-implement@0.60.2
+	windows-interface@0.59.3
+	windows-link@0.2.1
+	windows-numerics@0.3.1
+	windows-result@0.4.1
+	windows-strings@0.5.1
+	windows-sys@0.52.0
+	windows-sys@0.59.0
+	windows-sys@0.61.2
+	windows-targets@0.52.6
+	windows-threading@0.2.1
+	windows@0.62.2
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.52.6
+	winnow@0.7.15
+	winnow@1.0.4
+	wit-bindgen@0.57.1
+	writeable@0.6.3
+	wyz@0.5.1
+	xattr@1.6.1
+	xml@1.3.0
+	yoke-derive@0.8.2
+	yoke@0.8.3
+	zbus@5.18.0
+	zbus_macros@5.18.0
+	zbus_names@4.3.4
+	zerocopy-derive@0.8.56
+	zerocopy@0.8.56
+	zerofrom-derive@0.1.7
+	zerofrom@0.1.8
+	zeroize@1.9.0
+	zerotrie@0.2.4
+	zerovec-derive@0.11.3
+	zerovec@0.11.6
+	zlib-rs@0.6.7
+	zmij@1.0.23
+	zstd-safe@7.2.4
+	zstd-sys@2.0.16+zstd.1.5.7
+	zstd@0.13.3
+	zune-core@0.5.3
+	zune-jpeg@0.5.15
+	zvariant@5.13.1
+	zvariant_derive@5.13.1
+	zvariant_utils@3.5.0
+"
+
+declare -A GIT_CRATES=(
+	[bmi088]='https://github.com/pollen-robotics/bmi088-rs;bd113f317b14923f50f9a12a06678fe162b7fe06;bmi088-rs-%commit%'
+)
+
+inherit cargo
+
+DESCRIPTION="On-board daemon suite for the Microduck bipedal robot"
+HOMEPAGE="https://pollen-robotics.com/microduck https://github.com/pollen-robotics/microduck"
+SRC_URI="https://github.com/pollen-robotics/microduck/archive/refs/tags/daemon-v${PV}.tar.gz -> ${P}.gh.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+# The release tag is prefixed (daemon-v0.18.8) and GitHub keeps the v here
+# because it is not at the start of the ref, so the archive root is neither ${P}
+# nor a vcs-snapshot name.
+S="${WORKDIR}/microduck-daemon-v${PV}"
+
+LICENSE="Apache-2.0"
+# Dependent crate licenses
+LICENSE+="
+	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD
+	CDLA-Permissive-2.0 ISC MIT MPL-2.0 Unicode-3.0 ZLIB
+"
+SLOT="0"
+KEYWORDS="~amd64 ~arm64"
+
+RUST_MIN_VER="1.89.0"
+
+# Which -sys crates actually probe: gstreamer-1.0 (mediad), gstreamer-app-1.0
+# and gstreamer-video-1.0 (gst-plugins-base), gstreamer-webrtc-1.0 and
+# gstreamer-sdp-1.0 (upstream's own docs say the webrtc .pc lives in
+# plugins-bad), alsa, libdbus-1 and libudev.  libv4l for the capture path.
+#
+# Not depended on: gstreamer-rockchip / librockchip-mpp-dev, which are the
+# RK3566 hardware codecs the board image installs.  Without them mediad still
+# works, just without MPP-accelerated H.264 -- they are a plugin, not headers.
+DEPEND="
+	media-libs/alsa-lib
+	media-libs/gst-plugins-bad
+	media-libs/gst-plugins-base
+	media-libs/gst-plugins-good
+	media-libs/gstreamer
+	media-libs/libv4l
+	sys-apps/dbus
+	virtual/libudev
+"
+RDEPEND="
+	${DEPEND}
+	media-plugins/gst-plugins-v4l2
+	media-plugins/gst-plugins-webrtc
+	sci-libs/onnxruntime
+"
+BDEPEND="
+	virtual/pkgconfig
+"
+
+# src_compile without --workspace builds exactly the workspace's
+# default-members, which upstream defines as "everything the board runs" -- the
+# duckctl client is deliberately not in that list (see the comment in
+# Cargo.toml), so it does not get cross-built here either.  xtask and
+# test-support are dev tooling and are dropped explicitly.
+src_compile() {
+	cargo_src_compile --workspace \
+		--exclude duckctl --exclude xtask --exclude test-support
+}
+
+src_install() {
+	# Each member installs its own binaries; bin names are not always the crate
+	# name (nfc -> nfcd, tof -> tofd, updater -> updaterd, duck-detect ->
+	# duck-bench, pet-detect -> pet-detect + pet-features), which is why this
+	# walks the member directories instead of listing binaries.
+	local members=(
+		btd
+		configd
+		duck-detect
+		duck-ether
+		mediad
+		nfc
+		padd
+		pet-detect
+		robotctl
+		robotd
+		sounds
+		tof
+		updater
+	)
+	local m
+	for m in "${members[@]}"; do
+		cargo_src_install --path "${m}" || die "installing ${m} failed"
+	done
+
+	# Upstream's board image writes /etc/robot/robotd.toml and
+	# /etc/robot/updater.toml during bring-up, and updater treats whatever is
+	# there as authoritative.  Shipping them as live config from an ebuild would
+	# overwrite a real robot's settings, so they land as examples.
+	insinto "/usr/share/doc/${PF}/examples"
+	newins deploy/robotd.toml robotd.toml.example
+	newins deploy/updater.toml updater.toml.example
+
+	einstalldocs
+}

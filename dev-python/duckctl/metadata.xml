@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		Command line client for driving a Microduck from a laptop: it talks to the
+		robot over Bluetooth LE with no network in between, can forward a
+		gamepad plugged into the laptop to the robot's netpadd, and reads back
+		telemetry.  Upstream publishes it on PyPI through maturin's bin
+		bindings so that `uvx duckctl` works without a toolchain.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">pollen-robotics/microduck</remote-id>
+	</upstream>
+</pkgmetadata>

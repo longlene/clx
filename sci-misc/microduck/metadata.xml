@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+		The software that runs on a Microduck's own computer (a Rockchip RK3566):
+		robotd closes the 50 Hz control loop that drives fifteen servos from ONNX
+		policies, mediad serves camera and microphone frames over WebRTC, btd and
+		netpadd carry the pad and teleop radios, and updater performs signed A/B
+		updates that can roll themselves back if the new build does not boot.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">pollen-robotics/microduck</remote-id>
+	</upstream>
+</pkgmetadata>
