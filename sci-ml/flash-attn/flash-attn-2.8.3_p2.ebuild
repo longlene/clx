@@ -12,7 +12,14 @@ inherit distutils-r1
 
 DESCRIPTION="Fast and memory-efficient exact attention"
 HOMEPAGE="https://github.com/Dao-AILab/flash-attention"
-SRC_URI="https://github.com/Dao-AILab/flash-attention/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
+# PyPI's 2.8.3.post2 is tagged v2.8.3.post2 upstream; the archive root is
+# flash-attention-<version>, i.e. neither ${PN} nor ${P}, so S needs MY_P.
+MY_PV="${PV/_p/.post}"
+MY_PN="flash-attention"
+MY_P="${MY_PN}-${MY_PV}"
+
+SRC_URI="https://github.com/Dao-AILab/flash-attention/archive/refs/tags/v${MY_PV}.tar.gz -> ${P}.gh.tar.gz"
+S="${WORKDIR}/${MY_P}"
 
 LICENSE="BSD"
 SLOT="0"

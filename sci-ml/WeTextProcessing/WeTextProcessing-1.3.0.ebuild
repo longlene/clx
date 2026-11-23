@@ -13,7 +13,9 @@ HOMEPAGE="
 	https://github.com/wenet-e2e/WeTextProcessing
 	https://pypi.org/project/WeTextProcessing/
 "
-SRC_URI="https://github.com/wenet-e2e/WeTextProcessing/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
+# Upstream tags are v-prefixed (the 1.0.4 ebuild had the bare form because
+# that release predates the v prefix).
+SRC_URI="https://github.com/wenet-e2e/WeTextProcessing/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"
@@ -23,13 +25,17 @@ RDEPEND="
 	>=dev-python/pynini-2.1.6[${PYTHON_USEDEP}]
 	dev-python/importlib-resources[${PYTHON_USEDEP}]
 "
-#BDEPEND="
-#	test? (
-#	)
-#"
+BDEPEND="
+	>=dev-python/setuptools-scm-6.2[${PYTHON_USEDEP}]
+"
 
 distutils_enable_tests pytest
 
-PATCHES=(
-	"${FILESDIR}"/version-fix.patch
-)
+src_prepare() {
+	default
+
+	# 1.3.0 dropped setup.py (the old files/version-fix.patch hacked the
+	# version out of argv) and derives its version with setuptools_scm, which
+	# cannot see a tag in this archive.
+	export SETUPTOOLS_SCM_PRETEND_VERSION="${PV}"
+}

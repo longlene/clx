@@ -6,13 +6,13 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..15} )
 
-inherit distutils-r1
+inherit distutils-r1 pypi
 
 DESCRIPTION="RL environments for LLMs implemented with the Gymnasium API"
 HOMEPAGE="https://github.com/NovaSky-AI/SkyRL"
-SRC_URI="https://github.com/NovaSky-AI/SkyRL/archive/refs/tags/skyrl_gym-v${PV}.tar.gz -> ${P}.gh.tar.gz"
-
-S="${WORKDIR}/SkyRL-skyrl_gym-v${PV}/skyrl-gym"
+# Upstream renamed its monorepo tags for the 0.4.x releases (skyrl-v0.4.0,
+# skyrl_train-v0.4.0 -- there is no skyrl_gym-v0.4.0 any more), so this is
+# taken from the PyPI sdist, which ships the skyrl_gym package on its own.
 
 LICENSE="Apache-2.0"
 SLOT="0"

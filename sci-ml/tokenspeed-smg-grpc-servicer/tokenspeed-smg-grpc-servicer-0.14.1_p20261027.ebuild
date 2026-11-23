@@ -10,7 +10,7 @@ inherit distutils-r1
 
 DESCRIPTION="SMG gRPC servicer implementations for LLM inference engines"
 HOMEPAGE="https://github.com/lightseekorg/smg https://pypi.org/project/tokenspeed-smg-grpc-servicer/"
-SRC_URI="https://files.pythonhosted.org/packages/3d/29/8a889cc33014026e6dd4d4d4ee99814d05d404323c00d1c4b7d5e1a7822c/tokenspeed_smg_grpc_servicer-0.5.3.post20260527.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://files.pythonhosted.org/packages/6d/51/59b971138311a8ffd81b1d745a9412c64aae07df5689fe7573b5c0708c61/tokenspeed_smg_grpc_servicer-0.14.1.post20261027.tar.gz -> ${P}.tar.gz"
 
 S="${WORKDIR}/tokenspeed_smg_grpc_servicer-${PV/_p/.post}"
 

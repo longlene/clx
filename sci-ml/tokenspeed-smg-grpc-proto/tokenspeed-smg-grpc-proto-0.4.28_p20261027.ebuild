@@ -10,7 +10,7 @@ inherit distutils-r1
 
 DESCRIPTION="SMG gRPC proto definitions for SGLang, vLLM, TRT-LLM, and MLX"
 HOMEPAGE="https://github.com/lightseekorg/smg https://pypi.org/project/tokenspeed-smg-grpc-proto/"
-SRC_URI="https://files.pythonhosted.org/packages/33/a2/7512a816cbfda4cae3ce157cb533261596d7885869cc3ea671c74828dddd/tokenspeed_smg_grpc_proto-0.4.8.post20260527.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://files.pythonhosted.org/packages/04/65/2b88ad7b08a73580dc83f8d3825dde1b823c53a947905e9fd6104bef5c16/tokenspeed_smg_grpc_proto-0.4.28.post20261027.tar.gz -> ${P}.tar.gz"
 
 S="${WORKDIR}/tokenspeed_smg_grpc_proto-${PV/_p/.post}"
 
