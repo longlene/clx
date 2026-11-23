@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    OpenVINO Model API: high level wrappers and ready to use pipelines
+    (detection, segmentation, classification, action recognition) that load,
+    preprocess, run and post-process models on Intel hardware through the
+    OpenVINO runtime. Dependency of sci-ml/openvino-training-extensions.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">openvinotoolkit/model_api</remote-id>
+    <remote-id type="pypi">openvino-model-api</remote-id>
+  </upstream>
+</pkgmetadata>

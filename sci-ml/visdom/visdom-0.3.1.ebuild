@@ -3,20 +3,29 @@
 
 EAPI=8
 
-LUA_COMPAT=( luajit )
+# EAPI 8 requires the backend to be named explicitly; this release builds
+# through setup.py.
+DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..15} )
-inherit distutils-r1 lua vcs-snapshot
+
+inherit distutils-r1
 
 DESCRIPTION="Creating, organizing & sharing visualizations of live, rich data"
-HOMEPAGE="https://github.com/facebookresearch/visdom"
-SRC_URI="https://github.com/fossasia/visdom/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+HOMEPAGE="
+	https://github.com/fossasia/visdom
+	https://github.com/facebookresearch/visdom
+"
+SRC_URI="https://github.com/fossasia/visdom/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
-IUSE="lua"
 
-RDEPEND="${DEPEND}
+# The Lua/Torch7 side of visdom is not packaged any more (sci-ml/torch7,
+# sci-ml/torchnet, sci-ml/torch-image, dev-lua/{luaffi,torch-paths} do not
+# exist in any configured repo), so the lua USE and its dependencies are gone;
+# the Python server and client are all that is buildable.
+RDEPEND="
 	>=dev-python/numpy-1.8[${PYTHON_USEDEP}]
 	dev-python/pillow[${PYTHON_USEDEP}]
 	dev-python/pyglet[${PYTHON_USEDEP}]
@@ -27,23 +36,5 @@ RDEPEND="${DEPEND}
 	dev-python/torchfile[${PYTHON_USEDEP}]
 	dev-python/websocket-client[${PYTHON_USEDEP}]
 	dev-python/scipy[${PYTHON_USEDEP}]
-	lua? (
-		sci-ml/torch7
-		dev-lua/argcheck
-		dev-lua/luafilesystem
-		sci-ml/torchnet
-		sci-ml/torch-image
-		dev-lua/luasocket
-		dev-lua/lua-cjson
-		dev-lua/luaffi
-		dev-lua/torch-paths
-	)
+	dev-python/torchfile[${PYTHON_USEDEP}]
 "
-
-src_install() {
-	distutils-r1_src_install
-	if use lua ; then
-		insinto $(lua_get_sharedir)/visdom
-		doins th/init.lua
-	fi
-}

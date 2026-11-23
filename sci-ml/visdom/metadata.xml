@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    A little display server for presenting and sharing live visualisations
+    over the network: send images, plots, videos and text to a browser based
+    client from Python or Lua, organise them into environments and share them
+    through URLs. The original project at facebookresearch/visdom is archived;
+    releases are taken from the maintained fossasia fork.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">fossasia/visdom</remote-id>
+    <remote-id type="pypi">visdom</remote-id>
+  </upstream>
+</pkgmetadata>

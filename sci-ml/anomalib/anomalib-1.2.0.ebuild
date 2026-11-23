@@ -19,9 +19,13 @@ KEYWORDS="~amd64 ~arm64"
 
 RESTRICT="test"
 
+# lightning-utilities is a normal multi-implementation package, so it has to go
+# through python_gen_cond_dep with PYTHON_USEDEP; asking for it with
+# PYTHON_SINGLE_USEDEP demanded python_single_target_* flags it does not have,
+# which made this ebuild unsatisfiable.
 RDEPEND="
-	sci-ml/lightning-utilities[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
+		sci-ml/lightning-utilities[${PYTHON_USEDEP}]
 		>=dev-python/omegaconf-2.1.1[${PYTHON_USEDEP}]
 		>=dev-python/rich-13.5.2[${PYTHON_USEDEP}]
 		>=dev-python/jsonargparse-4.27.7[${PYTHON_USEDEP}]

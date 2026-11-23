@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    ctypes wrapper around libjpeg-turbo's TurboJPEG API for fast JPEG
+    encode/decode with numpy arrays, including cropping and scaling. The
+    distribution is named pyturbojpeg while the importable module is
+    turbojpeg.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">lilohuang/PyTurboJPEG</remote-id>
+    <remote-id type="pypi">pyturbojpeg</remote-id>
+  </upstream>
+</pkgmetadata>
