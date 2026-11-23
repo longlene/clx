@@ -5,7 +5,12 @@
     <email>longlene@gmail.com</email>
     <name>loong0</name>
   </maintainer>
+  <use>
+    <flag name="wayland">Build the Wayland window provider</flag>
+    <flag name="X">Build the X11 window provider</flag>
+  </use>
   <upstream>
     <remote-id type="github">kivy/kivy</remote-id>
+    <remote-id type="pypi">Kivy</remote-id>
   </upstream>
 </pkgmetadata>
