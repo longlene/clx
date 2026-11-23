@@ -21,10 +21,12 @@ SLOT="0"
 EPYTEST_PLUGINS=( pytest-asyncio )
 KEYWORDS="~amd64 ~arm64"
 
+# certifi became a requirement between 1.3.3 and 1.8.5.
 RDEPEND="
 	>=sci-ml/langchain-core-1.4.7[${PYTHON_USEDEP}]
 	>=dev-python/openai-2.26.0[${PYTHON_USEDEP}]
 	>=dev-python/tiktoken-0.7.0[${PYTHON_USEDEP}]
+	>=dev-python/certifi-2024.6.2[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	test? (

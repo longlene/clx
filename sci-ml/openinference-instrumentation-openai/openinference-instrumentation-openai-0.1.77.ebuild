@@ -28,6 +28,7 @@ RDEPEND="
 	>=sci-ml/openinference-semantic-conventions-0.1.25[${PYTHON_USEDEP}]
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
 	dev-python/wrapt[${PYTHON_USEDEP}]
+	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
 "
 #BDEPEND="
 #	test? (

@@ -54,14 +54,20 @@ RDEPEND="
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
-PATCHES=(
-	"${FILESDIR}"/build-fix.patch
-)
-
 src_prepare() {
 	rmdir "${WORKDIR}/${MY_P}/third_party/llama.cpp" || die
 	ln -sv "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" \
 		"${WORKDIR}/${MY_P}/third_party/llama.cpp" || die
+
+	# third_party/pybind11 is an empty submodule directory in a GitHub archive,
+	# so build against the system dev-python/pybind11 instead. Upstream moves
+	# this call between releases (line 398 in 0.6.3, 491 in 0.7.2), which is why
+	# this is a sed and not the context patch files/build-fix.patch that 0.6.3
+	# carried.
+	sed -e 's|add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../third_party/pybind11 ${CMAKE_CURRENT_BINARY_DIR}/third_party/pybind11)|find_package(pybind11 REQUIRED)|' \
+		-i CMakeLists.txt || die
+	grep -q 'find_package(pybind11 REQUIRED)' CMakeLists.txt || die
+
 	distutils-r1_src_prepare
 }
 

@@ -22,6 +22,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 RESTRICT="test"
 
+# certifi and httpx became requirements between 1.4.8 and 1.8.4.
 RDEPEND="
 	>=dev-python/langsmith-0.3.45[${PYTHON_USEDEP}]
 	>=dev-python/tenacity-8.1.0[${PYTHON_USEDEP}]
@@ -32,4 +33,6 @@ RDEPEND="
 	>=dev-python/pydantic-2.7.4[${PYTHON_USEDEP}]
 	>=dev-python/uuid-utils-0.12.0[${PYTHON_USEDEP}]
 	>=sci-ml/langchain-protocol-0.0.17[${PYTHON_USEDEP}]
+	>=dev-python/certifi-2026.10.19[${PYTHON_USEDEP}]
+	>=dev-python/httpx-0.23.0[${PYTHON_USEDEP}]
 "

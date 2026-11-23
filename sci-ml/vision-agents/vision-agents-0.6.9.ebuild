@@ -12,7 +12,10 @@ DESCRIPTION="Build low latency voice and vision agents on any realtime edge netw
 HOMEPAGE="https://github.com/GetStream/Vision-Agents https://visionagents.ai"
 SRC_URI="https://github.com/getstream/vision-agents/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 
-S="${WORKDIR}/Vision-Agents-${PV}/agents-core"
+# The repository was renamed upstream: tags up to 0.6.2 unpack to
+# Vision-Agents-<PV>, from 0.6.9 the archive root is Agents-<PV>. The python
+# distribution lives in the agents-core subproject.
+S="${WORKDIR}/Agents-${PV}/agents-core"
 
 LICENSE="Apache-2.0"
 SLOT="0"

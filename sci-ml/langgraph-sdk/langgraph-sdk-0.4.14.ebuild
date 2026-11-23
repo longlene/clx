@@ -22,9 +22,15 @@ SLOT="0"
 S="${WORKDIR}"/${P}/libs/${MY_PN}-py
 KEYWORDS="~amd64 ~arm64"
 
+# langchain-core, langchain-protocol and websockets are required by the
+# 0.4.x client; upstream caps langchain-core at <2, which is dropped because it
+# only pins against a release older than this tree carries.
 RDEPEND="
 	>=dev-python/httpx-0.25.2[${PYTHON_USEDEP}]
 	>=dev-python/orjson-3.10.1[${PYTHON_USEDEP}]
+	>=sci-ml/langchain-core-1.4.0[${PYTHON_USEDEP}]
+	>=sci-ml/langchain-protocol-0.0.15[${PYTHON_USEDEP}]
+	>=dev-python/websockets-14[${PYTHON_USEDEP}]
 "
 #BDEPEND="
 #	test? (
