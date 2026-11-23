@@ -6,6 +6,6 @@
     <name>loong0</name>
   </maintainer>
   <upstream>
-    <remote-id type="github">Shirakumo/trial</remote-id>
+    <remote-id type="codeberg">shirakumo/trial</remote-id>
   </upstream>
 </pkgmetadata>

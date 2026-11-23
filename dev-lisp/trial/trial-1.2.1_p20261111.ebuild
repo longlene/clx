@@ -1,15 +1,20 @@
-# Copyright 2025 Gentoo Foundation
+# Copyright 2025-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-inherit common-lisp-3 vcs-snapshot
+EGIT_COMMIT="6aee1683262f53890e7a182f59ffb29c3c78fb6b"
 
-EGIT_COMMIT="899e77fc5c8178579545d0d6578b0007bae713ba"
+inherit common-lisp-3
 
 DESCRIPTION="A flexible and extensible video game engine"
-HOMEPAGE="https://github.com/Shirakumo/trial"
-SRC_URI="https://github.com/Shirakumo/trial/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
+HOMEPAGE="
+	https://shirakumo.org/docs/trial/
+	https://codeberg.org/shirakumo/trial
+"
+SRC_URI="https://codeberg.org/shirakumo/trial/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
+
+S="${WORKDIR}"/${PN}
 
 LICENSE="ZLIB"
 SLOT="0"
@@ -18,6 +23,7 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 RDEPEND="${DEPEND}
 	dev-lisp/trivial-features
 	dev-lisp/3d-math
+	dev-lisp/3d-spaces
 	dev-lisp/alexandria
 	dev-lisp/atomics
 	dev-lisp/bordeaux-threads
@@ -37,6 +43,7 @@ RDEPEND="${DEPEND}
 	dev-lisp/form-fiddle
 	dev-lisp/glsl-toolkit
 	dev-lisp/ieee-floats
+	dev-lisp/imagine
 	dev-lisp/lambda-fiddle
 	dev-lisp/language-codes
 	dev-lisp/lquery
@@ -45,6 +52,7 @@ RDEPEND="${DEPEND}
 	dev-lisp/manifolds
 	dev-lisp/memory-regions
 	dev-lisp/messagebox
+	dev-lisp/native-repl
 	dev-lisp/nibbles
 	dev-lisp/open-with
 	dev-lisp/pathname-utils
