@@ -25,7 +25,7 @@ RDEPEND="
 	>=dev-python/requests-2.25[${PYTHON_USEDEP}]
 	>=dev-python/tqdm-4.64.0[${PYTHON_USEDEP}]
 	>=dev-python/urllib3-1.26[${PYTHON_USEDEP}]
-	>=sci-ml/modelscope-hub-0.2.0[${PYTHON_USEDEP}]
+	>=sci-ml/modelscope-hub-0.7.0[${PYTHON_USEDEP}]
 "
 
 distutils_enable_tests pytest

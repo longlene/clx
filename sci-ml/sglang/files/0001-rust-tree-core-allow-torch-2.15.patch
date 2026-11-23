@@ -1,0 +1,11 @@
+--- a/python/sglang/srt/rust_extensions/torch_build.py
++++ b/python/sglang/srt/rust_extensions/torch_build.py
+@@ -13,7 +13,7 @@
+ from typing import Mapping
+ 
+ _MIN_SUPPORTED_TORCH = (2, 11)
+-_MAX_SUPPORTED_TORCH = (2, 14)
++_MAX_SUPPORTED_TORCH = (2, 15)  # clx: allow building against system PyTorch 2.15
+ 
+ 
+ @dataclass(frozen=True)

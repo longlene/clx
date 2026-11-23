@@ -24,4 +24,5 @@ RDEPEND="
 	>=dev-python/tqdm-4.64.0[${PYTHON_USEDEP}]
 	>=dev-python/filelock-3.9[${PYTHON_USEDEP}]
 	>=dev-python/urllib3-1.26[${PYTHON_USEDEP}]
+	>=dev-python/cryptography-41[${PYTHON_USEDEP}]
 "

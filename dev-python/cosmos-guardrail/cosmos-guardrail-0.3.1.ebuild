@@ -19,12 +19,16 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+# dev-python/retinaface-py is python-single-r1 itself, so it is listed below
+# with ${PYTHON_SINGLE_USEDEP}; in the python_gen_cond_dep block portage would
+# ask for python_targets_* flags that package does not have.
 RDEPEND="
 	>=sci-ml/pytorch-2.6.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchvision-0.21.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-5.0.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-0.29.2[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/peft-0.14.0[${PYTHON_SINGLE_USEDEP}]
+	dev-python/retinaface-py[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=sci-ml/safetensors-0.5.3[${PYTHON_USEDEP}]
 		sci-ml/sentencepiece[python(+),${PYTHON_USEDEP}]
@@ -40,6 +44,5 @@ RDEPEND="
 		>=dev-python/requests-2.28.0[${PYTHON_USEDEP}]
 		>=dev-python/imageio-2.37.0[${PYTHON_USEDEP}]
 		>=dev-python/imageio-ffmpeg-0.4.5[${PYTHON_USEDEP}]
-		dev-python/retinaface-py[${PYTHON_USEDEP}]
 	')
 "

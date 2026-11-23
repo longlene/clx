@@ -14,10 +14,12 @@ MY_PN="sglang"
 MY_P="${MY_PN}-${PV}"
 
 # The sgl_kernel/sglang-kernel component carries its OWN version
-# (python/sglang/kernels/aot/pyproject.toml: "0.4.7" as of this bump),
-# fully decoupled from the surrounding sglang monorepo tag we fetch it from
-# — ${PV} here tracks that monorepo tag (v${PV}), not sgl-kernel's own
-# version, to keep a stable/sortable upgrade path in this overlay.
+# (python/sglang/kernels/aot/pyproject.toml: "0.4.10" at the v0.5.23 tag,
+# which is exactly what the matching sci-ml/sglang release pins as
+# sglang-kernel==0.4.10), fully decoupled from the surrounding sglang monorepo
+# tag we fetch it from — ${PV} here tracks that monorepo tag (v${PV}), not
+# sgl-kernel's own version, to keep a stable/sortable upgrade path in this
+# overlay.
 #
 # Formerly at sgl-kernel/ (through sglang v0.5.16); moved to
 # python/sglang/kernels/aot/ upstream (still builds the same "sgl_kernel"

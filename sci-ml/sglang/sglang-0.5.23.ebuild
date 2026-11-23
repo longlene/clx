@@ -4,12 +4,12 @@
 EAPI=8
 
 CRATES="
-
 	adler2@2.0.1
 	ahash@0.8.12
 	aho-corasick@1.1.4
 	aligned-vec@0.6.4
 	aligned@0.4.3
+	allocator-api2@0.2.21
 	android_system_properties@0.1.5
 	anstream@1.0.0
 	anstyle-parse@1.0.0
@@ -23,7 +23,7 @@ CRATES="
 	arrayref@0.3.9
 	arrayvec@0.7.8
 	as-slice@0.2.1
-	async-openai@0.41.3
+	async-openai@0.42.1
 	async-stream-impl@0.3.6
 	async-stream@0.3.6
 	async-trait@0.1.91
@@ -34,9 +34,7 @@ CRATES="
 	av-scenechange@0.14.1
 	av1-grain@0.2.5
 	avif-serialize@0.8.9
-	axum-core@0.4.5
 	axum-core@0.5.6
-	axum@0.7.9
 	axum@0.8.9
 	base64@0.13.1
 	base64@0.22.1
@@ -50,10 +48,12 @@ CRATES="
 	bitstream-io@4.10.0
 	blake3@1.8.5
 	block-buffer@0.10.4
+	borrow-or-share@0.2.4
 	bs58@0.5.1
 	bstr@1.13.0
 	built@0.8.1
 	bumpalo@3.20.3
+	bytecount@0.6.9
 	bytemuck@1.25.2
 	byteorder-lite@0.1.0
 	byteorder@1.5.0
@@ -73,6 +73,7 @@ CRATES="
 	colorchoice@1.0.5
 	compact_str@0.9.1
 	console@0.15.11
+	console@0.16.6
 	constant_time_eq@0.4.2
 	core-foundation-sys@0.8.7
 	core_affinity@0.8.3
@@ -86,6 +87,7 @@ CRATES="
 	crunchy@0.2.4
 	crypto-common@0.1.7
 	daachorse@1.0.1
+	daachorse@3.0.3
 	darling@0.20.11
 	darling@0.23.0
 	darling_core@0.20.11
@@ -93,6 +95,12 @@ CRATES="
 	darling_macro@0.20.11
 	darling_macro@0.23.0
 	dary_heap@0.3.9
+	data-encoding@2.11.1
+	data-url@0.3.2
+	deepseek-recipe-core@0.2.0
+	deepseek-recipe-encoding@0.2.0
+	deepseek-recipe-macros@0.2.0
+	deepseek-recipe@0.2.0
 	deranged@0.5.8
 	derive-where@1.6.1
 	derive_builder@0.20.2
@@ -103,11 +111,12 @@ CRATES="
 	dirs@6.0.0
 	displaydoc@0.2.7
 	dyn-clone@1.0.20
-	dynamo-parsers@7.1.1
-	dynamo-protocols@5.4.3
-	dynamo-renderer@5.1.2
-	dynamo-tokenizers@1.8.1
+	dynamo-parsers@9.2.8
+	dynamo-protocols@7.0.0
+	dynamo-renderer@7.1.1
+	dynamo-tokenizers@3.1.0
 	either@1.17.0
+	email_address@0.2.9
 	encode_unicode@1.0.0
 	equator-macro@0.4.2
 	equator@0.4.2
@@ -117,6 +126,7 @@ CRATES="
 	exr@1.74.2
 	fancy-regex@0.13.0
 	fancy-regex@0.17.0
+	fancy-regex@0.19.2
 	fastokens@0.3.1
 	fastrand@2.5.0
 	fax@0.2.7
@@ -124,9 +134,13 @@ CRATES="
 	find-msvc-tools@0.1.9
 	fixedbitset@0.5.7
 	flate2@1.1.9
+	fluent-uri@0.4.1
 	flume@0.12.0
 	fnv@1.0.7
+	foldhash@0.1.5
+	foldhash@0.2.0
 	form_urlencoded@1.2.2
+	fraction@0.17.0
 	futures-channel@0.3.33
 	futures-core@0.3.33
 	futures-executor@0.3.33
@@ -147,6 +161,7 @@ CRATES="
 	h2@0.4.15
 	half@2.7.1
 	hashbrown@0.12.3
+	hashbrown@0.15.5
 	hashbrown@0.16.1
 	hashbrown@0.17.1
 	heck@0.5.0
@@ -161,7 +176,7 @@ CRATES="
 	hyper-rustls@0.27.9
 	hyper-timeout@0.5.2
 	hyper-util@0.1.20
-	hyper@1.11.0
+	hyper@1.12.0
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
 	icu_collections@2.2.0
@@ -178,8 +193,9 @@ CRATES="
 	image@0.25.10
 	imgref@1.12.2
 	indexmap@1.9.3
-	indexmap@2.14.0
+	indexmap@2.14.2
 	indicatif@0.17.11
+	indicatif@0.18.6
 	interpolate_name@0.2.4
 	interpolator@0.5.0
 	ipnet@2.12.0
@@ -189,6 +205,9 @@ CRATES="
 	itoa@1.0.18
 	jobserver@0.1.35
 	js-sys@0.3.103
+	jsonschema-regex@0.58.6
+	jsonschema-value@0.58.6
+	jsonschema@0.58.6
 	lazy_static@1.5.0
 	lebe@0.5.3
 	libc@0.2.189
@@ -206,12 +225,12 @@ CRATES="
 	manyhow-macros@0.11.4
 	manyhow@0.11.4
 	matchers@0.2.0
-	matchit@0.7.3
 	matchit@0.8.4
 	matrixmultiply@0.3.11
 	maybe-rayon@0.1.1
 	memchr@2.8.3
 	memo-map@0.3.3
+	micromap@0.3.0
 	mime@0.3.17
 	mime_guess@2.0.5
 	minijinja-contrib@2.24.0
@@ -232,12 +251,15 @@ CRATES="
 	noop_proc_macro@0.3.0
 	nu-ansi-term@0.50.3
 	num-bigint@0.4.8
+	num-cmp@0.1.0
 	num-complex@0.4.6
 	num-conv@0.2.2
 	num-derive@0.4.2
 	num-integer@0.1.46
+	num-iter@0.1.46
 	num-rational@0.4.2
 	num-traits@0.2.19
+	num@0.4.3
 	num_cpus@1.17.0
 	number_prefix@0.4.0
 	numpy@0.29.0
@@ -248,6 +270,7 @@ CRATES="
 	openai-harmony@0.0.8
 	option-ext@0.2.0
 	ordermap@1.2.0
+	outref@0.5.2
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
 	paste@1.0.15
@@ -256,7 +279,7 @@ CRATES="
 	pcre2-sys@0.2.10
 	pcre2@0.2.11
 	percent-encoding@2.3.2
-	petgraph@0.7.1
+	petgraph@0.8.3
 	phf@0.11.3
 	phf_codegen@0.11.3
 	phf_generator@0.11.3
@@ -276,10 +299,11 @@ CRATES="
 	proc-macro2@1.0.107
 	profiling-procmacros@1.0.18
 	profiling@1.0.18
-	prost-build@0.13.5
-	prost-derive@0.13.5
-	prost-types@0.13.5
-	prost@0.13.5
+	prost-build@0.14.4
+	prost-derive@0.14.4
+	prost-reflect@0.16.5
+	prost-types@0.14.4
+	prost@0.14.4
 	protoc-bin-vendored-linux-aarch_64@3.2.0
 	protoc-bin-vendored-linux-ppcle_64@3.2.0
 	protoc-bin-vendored-linux-s390_64@3.2.0
@@ -289,6 +313,8 @@ CRATES="
 	protoc-bin-vendored-macos-x86_64@3.2.0
 	protoc-bin-vendored-win32@3.2.0
 	protoc-bin-vendored@3.2.0
+	pulldown-cmark-to-cmark@22.0.3
+	pulldown-cmark@0.13.4
 	pulp-wasm-simd-flag@0.1.1
 	pulp@0.22.3
 	pxfm@0.1.30
@@ -328,6 +354,7 @@ CRATES="
 	redox_users@0.5.2
 	ref-cast-impl@1.0.26
 	ref-cast@1.0.26
+	referencing@0.58.6
 	regex-automata@0.4.16
 	regex-syntax@0.8.11
 	regex@1.13.1
@@ -372,7 +399,6 @@ CRATES="
 	siphasher@1.0.3
 	slab@0.4.12
 	smallvec@1.15.2
-	socket2@0.5.10
 	socket2@0.6.5
 	socks@0.3.4
 	spin@0.9.9
@@ -381,7 +407,9 @@ CRATES="
 	static_assertions@1.1.0
 	strsim@0.11.1
 	strum@0.27.2
+	strum@0.28.0
 	strum_macros@0.27.2
+	strum_macros@0.28.0
 	subtle@2.6.1
 	symlink@0.1.0
 	syn@2.0.119
@@ -403,17 +431,19 @@ CRATES="
 	tinyvec@1.12.0
 	tinyvec_macros@0.1.1
 	tokenizers@0.21.4
+	tokenizers@0.23.2
 	tokio-macros@2.7.2
 	tokio-rustls@0.26.4
 	tokio-stream@0.1.19
 	tokio-util@0.7.19
 	tokio@1.53.1
-	tonic-build@0.12.3
-	tonic@0.12.3
+	tonic-build@0.14.6
+	tonic-prost-build@0.14.6
+	tonic-prost@0.14.6
+	tonic@0.14.6
 	tower-http@0.6.11
 	tower-layer@0.3.3
 	tower-service@0.3.3
-	tower@0.4.13
 	tower@0.5.3
 	tracing-appender@0.2.5
 	tracing-attributes@0.1.31
@@ -424,6 +454,7 @@ CRATES="
 	try-lock@0.2.5
 	typenum@1.20.1
 	unicase@2.9.0
+	unicode-general-category@1.1.0
 	unicode-ident@1.0.24
 	unicode-normalization-alignments@0.1.12
 	unicode-normalization@0.1.25
@@ -432,17 +463,20 @@ CRATES="
 	unicode_categories@0.1.1
 	unicode_names2@1.3.0
 	unicode_names2_generator@1.3.0
+	unit-prefix@0.5.2
 	untrusted@0.9.0
 	ureq@2.12.1
 	url@2.5.8
 	utf16_iter@1.0.5
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
+	uuid-simd@0.8.0
 	uuid@1.24.0
 	v_frame@0.3.9
 	valuable@0.1.1
 	version_check@0.9.5
-	want@0.3.1
+	vsimd@0.8.0
+	want@0.3.2
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasip2@1.0.4+wasi-0.2.12
 	wasm-bindgen-futures@0.4.76
@@ -490,6 +524,7 @@ CRATES="
 	wit-bindgen@0.57.1
 	write16@1.0.0
 	writeable@0.6.3
+	xxhash-rust@0.8.19
 	y4m@0.8.0
 	yoke-derive@0.8.2
 	yoke@0.8.3
@@ -505,8 +540,8 @@ CRATES="
 	zune-core@0.5.1
 	zune-inflate@0.2.54
 	zune-jpeg@0.5.15
+
 	aes@0.8.4
-	allocator-api2@0.2.21
 	base64ct@1.8.3
 	bzip2-sys@0.1.13+1.0.8
 	bzip2@0.4.4
@@ -516,11 +551,8 @@ CRATES="
 	crc32fast@1.5.1
 	find-msvc-tools@0.1.11
 	flate2@1.1.10
-	foldhash@0.2.0
 	hmac@0.12.1
-	indoc@2.0.7
 	inout@0.1.4
-	memoffset@0.9.1
 	miniz_oxide@0.9.1
 	ndarray@0.16.1
 	num-integer@0.1.47
@@ -528,28 +560,27 @@ CRATES="
 	pbkdf2@0.11.0
 	pkg-config@0.3.34
 	portable-atomic@1.15.0
-	pyo3-build-config@0.22.6
-	pyo3-ffi@0.22.6
-	pyo3-macros-backend@0.22.6
-	pyo3-macros@0.22.6
-	pyo3@0.22.6
+	pyo3-build-config@0.29.2
+	pyo3-ffi@0.29.2
+	pyo3-macros-backend@0.29.2
+	pyo3-macros@0.29.2
+	pyo3@0.29.2
 	rand@0.8.8
 	safetensors@0.3.3
 	sha2-asm@0.6.4
 	syn@3.0.4
-	target-lexicon@0.12.16
 	tch@0.26.0
 	thiserror-impl@1.0.69
 	thiserror@1.0.69
 	time@0.3.55
 	torch-sys@0.26.0
-	unindent@0.2.4
 	zerocopy-derive@0.8.56
 	zerocopy@0.8.56
 	zip@0.6.6
 	zstd-safe@5.0.2+zstd.1.5.2
 	zstd-sys@2.0.16+zstd.1.5.7
-	zstd@0.11.2+zstd.1.5.2"
+	zstd@0.11.2+zstd.1.5.2
+"
 
 RUST_MIN_VER="1.92"
 
@@ -574,10 +605,10 @@ S="${WORKDIR}"/${P}/python
 
 src_prepare() {
 	distutils-r1_src_prepare
-	# TreeCore (rust radix tree) links against libtorch; upstream only
-	# supports building against 2.11-2.13, but tch's own gate is already
-	# bypassed via LIBTORCH_BYPASS_VERSION_CHECK, so allow 2.14.
-	eapply --directory "${WORKDIR}"/${P} -- "${FILESDIR}"/0001-rust-tree-core-allow-torch-2.14.patch
+	# TreeCore (rust radix tree) links against libtorch; upstream supports
+	# building against 2.11-2.14, but tch's own gate is already bypassed via
+	# LIBTORCH_BYPASS_VERSION_CHECK, so allow the system PyTorch 2.15 too.
+	eapply --directory "${WORKDIR}"/${P} -- "${FILESDIR}"/0001-rust-tree-core-allow-torch-2.15.patch
 	# tch <=0.26 still generates the pre-2.14 C++ API (torch::cholesky,
 	# torch::qr, ...), which PyTorch 2.14 renamed to torch::linalg_*. Bump
 	# tch/torch-sys to 0.26 (last release) and patch the vendored crate to
@@ -589,7 +620,7 @@ src_prepare() {
 }
 
 src_compile() {
-		# torch-sys 0.26 expects a libtorch root with include/ and lib/;
+	# torch-sys 0.26 expects a libtorch root with include/ and lib/;
 	# system PyTorch keeps headers in /usr/include and libs in
 	# /usr/$(get_libdir), so hand it a stub joining the two (the python
 	# package's own include/ and lib/ dirs are incomplete).
@@ -610,20 +641,53 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+# Upstream declares its dependencies in python/pyproject.toml with exact pins
+# (torch==2.14.1, transformers==5.19.0, flashinfer_python[cu13]==0.7.2,
+# nvidia-cutlass-dsl[cu13]==4.8.0, compressed-tensors==0.18.0, numba==0.65.1,
+# sentencepiece==0.2.1 -- "0.2.2 rejects null pieces in InternVL tokenizers",
+# sgl-deep-gemm==0.2.3.post2, sgl-deep-ep==0.1.2.post1, sgl-flash-mla==1.0.0,
+# humming-kernels[cu13]==0.1.12, tilelang==0.1.12, timm==1.0.25,
+# xgrammar==0.2.7, tokenizers==0.23.2, openai==2.8.0, quack-kernels==0.6.5,
+# apache-tvm-ffi==0.1.11); as in previous versions those become lower bounds,
+# and upstream's kernels>=0.14.1,<0.15 range is dropped because the tree only
+# carries kernels 0.18.x (vllm-omni needs kernels>=0.16.1, so the two cannot be
+# merged against the same kernels anyway).  av and decord2 are only needed on
+# Linux ARM -- x86 uses torchcodec there, which upstream excludes on Linux ARM.
 RDEPEND="
-	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-	sci-ml/datasets[${PYTHON_SINGLE_USEDEP}]
-	dev-python/compressed-tensors[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/flashinfer-0.6.12[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-2.14.1[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torchaudio-2.11.0[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/torchvision[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torch-memory-saver-0.0.9_p1[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/sglang-kernel-0.4.10[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/flashinfer-0.7.2[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/flash-attention4-4.0.0_beta18[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/quack-kernels-0.6.5[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/humming-kernels-0.1.12[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/kernels-0.14.1[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/sgl-deep-ep-0.1.2_p1[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/sgl-deep-gemm-0.2.3_p2[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/sgl-flash-mla-1.0.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/transformers-5.19.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/tokenizers-0.23.2[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/outlines-0.1.11[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/xgrammar-0.2.7[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/timm-1.0.25[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/datasets-2.0.0[${PYTHON_SINGLE_USEDEP}]
+	>=dev-python/compressed-tensors-0.18.0[${PYTHON_SINGLE_USEDEP}]
+	>=dev-python/tilelang-0.1.12[${PYTHON_SINGLE_USEDEP}]
 	dev-util/py-spy
-	>=sci-ml/quack-kernels-0.4.1[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/sglang-kernel-0.4.7[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/transformers-5.8.1[${PYTHON_SINGLE_USEDEP}]
+	arm64? (
+		$(python_gen_cond_dep '
+			>=dev-python/av-16.1.0[${PYTHON_USEDEP}]
+			sci-ml/decord2[${PYTHON_USEDEP}]
+		')
+	)
+	amd64? (
+		>=sci-ml/torchcodec-0.17.0[${PYTHON_SINGLE_USEDEP}]
+	)
 	$(python_gen_cond_dep '
-		dev-python/ipython[${PYTHON_USEDEP}]
 		dev-python/aiohttp[${PYTHON_USEDEP}]
-		>=sci-ml/tvm-ffi-0.1.9[${PYTHON_USEDEP}]
+		>=sci-ml/tvm-ffi-0.1.11[${PYTHON_USEDEP}]
 		>=dev-python/anthropic-0.20.0[${PYTHON_USEDEP}]
 		>=dev-python/blobfile-3.0.0[${PYTHON_USEDEP}]
 		dev-python/build[${PYTHON_USEDEP}]
@@ -632,21 +696,22 @@ RDEPEND="
 		dev-python/easydict[${PYTHON_USEDEP}]
 		dev-python/einops[${PYTHON_USEDEP}]
 		dev-python/fastapi[${PYTHON_USEDEP}]
-		sci-ml/flash-attention4[${PYTHON_USEDEP}]
 		dev-python/gguf[${PYTHON_USEDEP}]
 		dev-python/interegular[${PYTHON_USEDEP}]
-		>=sci-ml/kernels-0.14.1[${PYTHON_USEDEP}]
-		>=sci-ml/llguidance-0.7.11[${PYTHON_USEDEP}]
-		>=dev-python/mistral-common-1.11.0[${PYTHON_USEDEP}]
+		dev-python/ipython[${PYTHON_USEDEP}]
+		>=sci-ml/llguidance-1.7.6[${PYTHON_USEDEP}] <sci-ml/llguidance-2.0.0[${PYTHON_USEDEP}]
+		>=dev-python/mistral-common-1.11.5[${PYTHON_USEDEP}]
 		sci-ml/modelscope[${PYTHON_USEDEP}]
 		dev-python/msgspec[${PYTHON_USEDEP}]
 		dev-python/ninja[${PYTHON_USEDEP}]
+		>=dev-python/numba-0.65.1[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
-		>=dev-python/nvidia-cutlass-dsl-4.5.2[${PYTHON_USEDEP}]
+		>=dev-python/nvidia-cutlass-dsl-4.8.0[${PYTHON_USEDEP}]
+		>=dev-python/nvidia-mathdx-25.6.0[${PYTHON_USEDEP}]
 		dev-python/nvidia-ml-py[${PYTHON_USEDEP}]
-		dev-python/nvshmem4py-cu13[${PYTHON_USEDEP}]
+		dev-libs/nvshmem[python,${PYTHON_USEDEP}]
 		>=dev-python/openai-harmony-0.0.4[${PYTHON_USEDEP}]
-		>=dev-python/openai-2.6.1[${PYTHON_USEDEP}]
+		>=dev-python/openai-2.8.0[${PYTHON_USEDEP}]
 		dev-python/orjson[${PYTHON_USEDEP}]
 		dev-python/packaging[${PYTHON_USEDEP}]
 		dev-python/partial-json-parser[${PYTHON_USEDEP}]
@@ -655,30 +720,24 @@ RDEPEND="
 		dev-python/psutil[${PYTHON_USEDEP}]
 		dev-python/pybase64[${PYTHON_USEDEP}]
 		dev-python/pydantic[${PYTHON_USEDEP}]
+		dev-python/python-dateutil[${PYTHON_USEDEP}] <dev-python/python-dateutil-3.0.0[${PYTHON_USEDEP}]
 		dev-python/python-multipart[${PYTHON_USEDEP}]
 		>=dev-python/pyzmq-25.1.2[${PYTHON_USEDEP}]
+		dev-python/regex[${PYTHON_USEDEP}]
 		dev-python/requests[${PYTHON_USEDEP}]
 		dev-python/scipy[${PYTHON_USEDEP}]
-		sci-ml/sentencepiece[${PYTHON_USEDEP}]
+		>=sci-ml/sentencepiece-0.2.1[${PYTHON_USEDEP}]
 		dev-python/setproctitle[${PYTHON_USEDEP}]
-		>=sci-ml/sgl-deep-gemm-0.2.0[${PYTHON_USEDEP}]
 		>=sci-ml/tokenspeed-smg-grpc-servicer-0.9.0[${PYTHON_USEDEP}]
 		>=dev-python/soundfile-0.13.1[${PYTHON_USEDEP}]
+		sci-ml/tml-renderers[${PYTHON_USEDEP}]
 		dev-python/tiktoken[${PYTHON_USEDEP}]
-		>=dev-python/tilelang-0.1.8[${PYTHON_USEDEP}]
-		>=sci-ml/timm-1.0.16[${PYTHON_USEDEP}]
-		>=sci-ml/tokenspeed-mla-0.1.7[${PYTHON_USEDEP}]
-		>=sci-ml/torch-memory-saver-0.0.9[${PYTHON_USEDEP}]
-		>=sci-ml/pytorch-2.11.0[${PYTHON_USEDEP}]
-		>=sci-ml/torchao-0.17.0[${PYTHON_USEDEP}]
-		>=sci-ml/torchaudio-2.11.0[${PYTHON_USEDEP}]
-		>=sci-ml/torchcodec-0.11.1[${PYTHON_USEDEP}]
-		sci-ml/torchvision[${PYTHON_USEDEP}]
 		dev-python/tqdm[${PYTHON_USEDEP}]
-		dev-python/uvicorn[${PYTHON_USEDEP}]
+		>=dev-python/uvicorn-0.51[${PYTHON_USEDEP}]
 		dev-python/uvloop[${PYTHON_USEDEP}]
 		dev-python/watchfiles[${PYTHON_USEDEP}]
-		>=sci-ml/xgrammar-0.2.1[${PYTHON_USEDEP}]
+		dev-python/xxhash[${PYTHON_USEDEP}]
+		dev-python/zstandard[${PYTHON_USEDEP}]
 	')
 "
 #BDEPEND="
