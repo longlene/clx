@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Heretic modifies a language model without any training: it analyses the
+    model's own behaviour, finds the directions in activation space that carry
+    a given trait, and removes them. Censorship is the usual target, but the
+    same procedure suppresses slop and reduces sycophancy. It works on
+    quantised models on a single consumer GPU and evaluates the result with
+    lm-evaluation-harness, so the trade-off in general capability is measured
+    rather than assumed.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">p-e-w/heretic</remote-id>
+  </upstream>
+</pkgmetadata>

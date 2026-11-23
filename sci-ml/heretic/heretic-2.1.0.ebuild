@@ -9,7 +9,7 @@ PYTHON_COMPAT=( python3_{13..15} )
 
 inherit distutils-r1
 
-DESCRIPTION="Fully automatic censorship removal for language models"
+DESCRIPTION="Training-free language model modification: censorship, slop, sycophancy"
 HOMEPAGE="https://github.com/p-e-w/heretic"
 SRC_URI="https://github.com/p-e-w/heretic/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 
@@ -25,6 +25,8 @@ RDEPEND="
 	sci-ml/huggingface_hub[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/lm-eval[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/peft[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/torchvision[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		dev-python/immutabledict[${PYTHON_USEDEP}]
