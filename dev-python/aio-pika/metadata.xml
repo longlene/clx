@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Asynchronous AMQP 0.9 client for asyncio that wraps aiormq into exchanges,
+    queues, consumers and publishers, with reconnection and URL based
+    configuration.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">mosquito/aio-pika</remote-id>
+  </upstream>
+</pkgmetadata>

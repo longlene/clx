@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Endpoint resolution helpers used by the generated Alibaba Cloud SDK clients to
+    pick regional or accelerate endpoints for a product.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">aliyun/endpoint-util</remote-id>
+    <remote-id type="pypi">alibabacloud-endpoint-util</remote-id>
+  </upstream>
+</pkgmetadata>

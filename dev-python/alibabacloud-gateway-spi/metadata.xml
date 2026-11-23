@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Service provider interfaces that Alibaba Cloud gateway implementations
+    implement, so generated SDK clients can delegate signing, endpoint selection
+    and response handling to a gateway.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">aliyun/alibabacloud-gateway</remote-id>
+    <remote-id type="pypi">alibabacloud-gateway-spi</remote-id>
+  </upstream>
+</pkgmetadata>

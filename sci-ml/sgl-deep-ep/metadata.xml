@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    DeepEP implements the all-to-all dispatch and combine kernels used by
+    Mixture-of-Experts inference and training: low-latency and high-throughput
+    communication over NVLink, NVSHMEM and InfiniBand, including the
+    quantised (FP8) dispatch path. This is the SGLang fork; the distribution is
+    named sgl-deep-ep while the module it installs is still called deep_ep.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">sgl-project/DeepEP</remote-id>
+    <remote-id type="pypi">sgl-deep-ep</remote-id>
+  </upstream>
+</pkgmetadata>

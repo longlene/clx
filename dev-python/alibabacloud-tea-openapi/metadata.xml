@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    OpenAPI client core used by the generated Alibaba Cloud Python SDKs: request
+    assembly, credential injection, signing and retries for RPC and ROA style
+    APIs.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">aliyun/darabonba-openapi</remote-id>
+    <remote-id type="pypi">alibabacloud-tea-openapi</remote-id>
+  </upstream>
+</pkgmetadata>

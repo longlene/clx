@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    FlashMLA provides the multi-head latent attention kernels used by DeepSeek
+    style models: sparse prefill and decode with split-KV, plus the fused
+    norm/rope kernels, written against CUTLASS for Blackwell GPUs (sm_100a and
+    sm_103a). This is the SGLang fork, which keeps the pre-2026.09.30 kernels
+    around as a second ABI-compatible extension. The upstream project is
+    flash-mla; the distribution published for sglang is called sgl-flash-mla and
+    installs the flash_mla module.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">sgl-project/FlashMLA</remote-id>
+    <remote-id type="pypi">sgl-flash-mla</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    The SGLang fork of DeepGEMM: JIT-compiled FP8 and FP4 GEMM kernels with
+    per-block (fine-grained) scaling, aimed at the Mixture-of-Experts shapes
+    used in inference. The kernels are generated and compiled on first use
+    through the bundled deep_jit and CUTLASS headers, so the CUDA toolkit has
+    to be installed. The distribution is called sgl-deep-gemm but the module it
+    installs is named deep_gemm, so that sglang's existing import sites keep
+    working.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">sgl-project/DeepGEMM</remote-id>
+    <remote-id type="pypi">sgl-deep-gemm</remote-id>
+  </upstream>
+</pkgmetadata>

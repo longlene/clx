@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Comfy-Kitchen is the kernel library ComfyUI uses to speed up diffusion
+    inference: fused and quantised GEMMs, attention and normalisation kernels
+    with backends for CUDA (built here) and ROCm/HIP (opt-in), selected at run
+    time together with the supported quantisation formats such as FP8 and NF4.
+    It has no Python dependencies of its own beyond PyTorch.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Comfy-Org/comfy-kitchen</remote-id>
+    <remote-id type="pypi">comfy-kitchen</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    General purpose helpers for the Alibaba Cloud Python SDKs: runtime options,
+    string, map and stream utilities used by the generated API clients.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">aliyun/tea-util</remote-id>
+    <remote-id type="pypi">alibabacloud-tea-util</remote-id>
+  </upstream>
+</pkgmetadata>

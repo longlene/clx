@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    A light SQLite client written in C++ with Qt 6 QML: an SQL editor with
+    syntax highlighting and completion that knows the tables and columns of the
+    open database, a schema browser, a results grid and a row inspector. It is
+    driven from the keyboard, follows the desktop theme, and picks files through
+    the XDG desktop portal. Parts of the theme, translator and file picker
+    follow Omacut and Monologue by David Heinemeier Hansson (MIT).
+  </longdescription>
+  <upstream>
+    <remote-id type="github">FabianJ-L/omasql</remote-id>
+  </upstream>
+</pkgmetadata>

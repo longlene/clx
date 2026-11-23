@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Python SDK for Volcano Engine TOS object storage: bucket and object
+    operations, multipart uploads, resumable transfers and request signing.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">tos</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Request helpers for the Alibaba Cloud OpenAPI clients: query and body
+    flattening, hex and base64 digests, and the ACS request signatures.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">aliyun/darabonba-openapi-util</remote-id>
+    <remote-id type="pypi">alibabacloud-openapi-util</remote-id>
+  </upstream>
+</pkgmetadata>

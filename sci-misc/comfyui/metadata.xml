@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    ComfyUI is a diffusion model GUI, API and backend: workflows are built as a
+    graph of nodes and run locally on CUDA, ROCm, MPS or CPU. The program files
+    are installed under /opt/comfyui and run through the comfyui wrapper, which
+    points ComfyUI's base directory (models, custom_nodes, input, output, temp,
+    user and the sqlite database) at ~/.local/share/comfyui, since the install
+    directory itself is read-only. COMFYUI_BASE_DIR or --base-directory move it
+    elsewhere; extra_model_paths.yaml.example in the docs describes sharing
+    models between installations. Custom nodes are expected in the custom_nodes
+    directory of the base directory, and any Python package they need has to be
+    merged separately -- they cannot rely on this ebuild's dependency list.
+    Upstream distributes nothing on PyPI: the requirements live in
+    requirements.txt and the front-end, workflow templates and embedded docs are
+    separate projects, mirrored here as sci-misc/comfyui-frontend-package,
+    sci-misc/comfyui-workflow-templates and sci-misc/comfyui-embedded-docs.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Comfy-Org/ComfyUI</remote-id>
+    <bugs-to>https://github.com/Comfy-Org/ComfyUI/issues</bugs-to>
+  </upstream>
+</pkgmetadata>

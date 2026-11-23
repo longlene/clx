@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Flash Attention 4: the attention kernels reimplemented in NVIDIA's CuTe DSL
+    from Python, targeting Hopper and Blackwell GPUs, including the FP8 and
+    block-sparse variants. The kernels are lowered and compiled by
+    nvidia-cutlass-dsl at run time, so nothing is built here beyond the Python
+    package itself. Installed as the flash_attn.cute module, which is separate
+    from dev-python/flash-attention (Flash Attention 2).
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Dao-AILab/flash-attention</remote-id>
+    <remote-id type="pypi">flash-attn-4</remote-id>
+  </upstream>
+</pkgmetadata>

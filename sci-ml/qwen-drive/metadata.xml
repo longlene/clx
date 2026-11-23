@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Inference code for Qwen-Drive-1.0, a vision-language foundation model for
+    autonomous driving: perception (BEV occupancy, 3D boxes, map segmentation),
+    visual question answering and trajectory planning, with a planning expert
+    head. Installs the qwen_drive and qwen_drive_perception modules; the model
+    weights are not part of the source archive and are fetched separately from
+    Hugging Face. The perception head compiles its two CUDA operators (bf16
+    multi-scale deformable attention, depth-aware voxel pooling) with
+    torch.utils.cpp_extension at run time, so a CUDA toolkit matching the
+    installed torch must be available the first time a perception model runs.
+    Upstream's demo scripts sit under /usr/share/qwen-drive/scripts (they take
+    every input path as an argument); the sample scene the upstream docs run
+    them on is not installed. The docs under /usr/share/doc explain the three
+    inference modes.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">QwenLM/Qwen-Drive-1.0</remote-id>
+  </upstream>
+</pkgmetadata>

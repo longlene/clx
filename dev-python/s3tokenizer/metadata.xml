@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    A re-implementation of S3Tokenizer, the supervised semantic speech tokenizer
+    proposed in CosyVoice: it turns waveforms into the discrete speech tokens
+    (and the mel features around them) that the CosyVoice speech models consume.
+    Provides the s3tokenizer module plus a s3tokenizer command line front end,
+    and can export its acoustic model to ONNX. Shipped here from PyPI rather
+    than the upstream repository, whose tags lag behind the released versions.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">xingchensong/S3Tokenizer</remote-id>
+    <remote-id type="pypi">s3tokenizer</remote-id>
+  </upstream>
+</pkgmetadata>

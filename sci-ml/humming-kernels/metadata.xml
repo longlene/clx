@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Humming is a lightweight kernel library that compiles its CUDA/Triton GEMM
+    kernels just in time, with a focus on quantized inference: it covers the
+    int8, fp8, w4a8 and weight-only quantization schemes and picks or tunes a
+    kernel per shape at run time. Used by sci-ml/sglang for quantized GEMMs.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">vllm-project/humming</remote-id>
+    <remote-id type="pypi">humming-kernels</remote-id>
+  </upstream>
+</pkgmetadata>

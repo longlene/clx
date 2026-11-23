@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Core runtime shared by the generated Alibaba Cloud Python SDKs: the Tea model
+    base class, HTTP/async HTTP clients and the credential and retry plumbing the
+    SDK clients rely on.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">aliyun/tea-python</remote-id>
+    <remote-id type="pypi">darabonba-core</remote-id>
+  </upstream>
+</pkgmetadata>

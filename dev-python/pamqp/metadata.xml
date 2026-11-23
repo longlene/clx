@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Encoder and decoder for AMQP 0-9-1 protocol frames. It implements only the
+    wire protocol (frame, method, header and property classes) and is used by
+    aiormq, which in turn backs aio-pika.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">gmr/pamqp</remote-id>
+    <remote-id type="pypi">pamqp</remote-id>
+  </upstream>
+</pkgmetadata>

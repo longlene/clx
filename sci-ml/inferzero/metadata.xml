@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    inferzero runs GGUF models (Qwen, Gemma, DeepSeek, MoE, Whisper and Qwen3-ASR)
+    on Intel Arc GPUs: it talks to the GPU through Level Zero and compiles its
+    OpenCL kernels through the driver at run time, so it needs no oneAPI SDK.
+    Upstream ships an unpack-anywhere tree rather than a system layout: the
+    programs read their kernels (zero/kernels), the web UI and the tables under
+    scripts/ relative to the working directory, so everything installs to
+    /opt/inferzero and /usr/bin/inferzero starts the launcher from there.
+    A GPU driver on top of the loaders (media-libs/intel-compute-runtime and its
+    OpenCL ICD) is the user's to choose. Optional helpers are picked up when
+    present: media-video/ffmpeg for audio other than WAV, app-text/poppler for
+    PDF pages as images (pdftoppm), and a headless Chromium for web_view.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">rizagp/inferzero</remote-id>
+  </upstream>
+</pkgmetadata>

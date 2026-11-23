@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Generated Alibaba Cloud SDK for the Dypnsapi (phone number verification and
+    SMS) product, API version 2017-05-25.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">aliyun/alibabacloud-python-sdk</remote-id>
+    <remote-id type="pypi">alibabacloud-dypnsapi20170525</remote-id>
+  </upstream>
+</pkgmetadata>

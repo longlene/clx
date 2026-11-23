@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    LightX2V is an inference framework for text-to-image, text-to-video,
+    image-to-video and action (vision-language-action) models, with an emphasis
+    on running them cheaply: quantised weights (INT8, FP8, NF4), step
+    distillation, cache-based acceleration, sequence parallelism and offloading
+    are built in, and it ships configs for the popular open video generators
+    (Wan, Hunyuan, Qwen-Image, CogVideoX and friends) plus a ComfyUI-friendly
+    service layer with an HTTP API.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">ModelTC/LightX2V</remote-id>
+  </upstream>
+</pkgmetadata>
