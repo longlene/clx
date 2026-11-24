@@ -24,6 +24,13 @@ IUSE="deepspeed harbor liger math-verify openreward peft quantization vllm vlm"
 
 RESTRICT="test"
 
+# 1.18.2 changed nothing in its requirements except the vllm extra, which moved
+# from "vllm>=0.22,<0.33" to "vllm>=0.23,<0.34". The ceiling is dropped: this
+# tree only carries sci-ml/vllm-0.34.0, so keeping it would make USE=vllm
+# unsatisfiable outright (upstream has simply not tested against 0.34 yet).
+# USE=vllm is off here, so this is opt-in risk. The deepspeed extra also gained
+# "transformers!=5.1.0", which needs no atom because the tree has no
+# transformers-5.1.0.
 RDEPEND="
 	>=sci-ml/accelerate-1.11.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/datasets-4.7.0[${PYTHON_SINGLE_USEDEP}]
@@ -36,8 +43,7 @@ RDEPEND="
 	peft? ( >=sci-ml/peft-0.17.0[${PYTHON_SINGLE_USEDEP}] )
 	quantization? ( >=sci-ml/bitsandbytes-0.45.2[${PYTHON_SINGLE_USEDEP}] )
 	vllm? (
-		>=sci-ml/vllm-0.22.0[${PYTHON_SINGLE_USEDEP}]
-		<sci-ml/vllm-0.33.0[${PYTHON_SINGLE_USEDEP}]
+		>=sci-ml/vllm-0.23.0[${PYTHON_SINGLE_USEDEP}]
 	)
 	vlm? ( >=sci-ml/torchvision-0.21.0[${PYTHON_SINGLE_USEDEP}] )
 	$(python_gen_cond_dep '
