@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Official Python SDK for LM Studio: discover, load and unload models, run
+    chat and embedding inference, and manage the local server over its REST and
+    websocket APIs. Used by sci-ml/songe as its LM Studio backend.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">lmstudio</remote-id>
+    <remote-id type="github">lmstudio-ai/lmstudio-sdk-python</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Synchronous and asynchronous websocket client built on top of httpx, plus a
+    matching ASGI test client. Used by dev-python/lmstudio to talk to the LM
+    Studio REST and websocket APIs.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">httpx-ws</remote-id>
+    <remote-id type="github">frankie567/httpx-ws</remote-id>
+  </upstream>
+</pkgmetadata>
