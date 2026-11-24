@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Client SDK and CLI (orwd) for the OpenReward platform: define reward
+    functions and grading environments, run them against OpenAI, Anthropic or
+    Google GenAI models, and serve them over a FastAPI/SSE server. Used by
+    sci-ml/trl through its openreward USE flag.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">openreward</remote-id>
+  </upstream>
+</pkgmetadata>
