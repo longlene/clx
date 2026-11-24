@@ -135,7 +135,7 @@ CRATES="
 	fancy-regex@0.13.0
 	fancy-regex@0.17.0
 	fast_image_resize@6.0.0
-	fastokens@0.2.1
+	fastokens@0.3.5
 	fastrand@2.3.0
 	fax@0.2.6
 	fax_derive@0.2.0
@@ -627,18 +627,15 @@ RUST_MIN_VER="1.95"
 
 inherit cargo distutils-r1
 
-FLASH_ATTENTION_COMMIT="b273a02621d3c94bc747df67204f591b67f38fae"
-# cmake/external_projects/flashmla.cmake asks for e2afa5fd8c220fbd05fe03fc24c9d5e6424641b,
-# which vllm-project/FlashMLA does not publish (GitHub: "No commit found for SHA"), so
-# this stays on the last fetchable commit; override with FLASH_MLA_SRC_DIR as usual.
-FLASHMLA_COMMIT="0eee43b12f034b657133cf2afca6a72ebb6efccf"
+FLASH_ATTENTION_COMMIT="d8dca8f06c7458a0c0e79dd9400c0446a4e77b9c"
+FLASHMLA_COMMIT="847ef308bb7a6828c8117301f5a5a84a095a90e8"
 TRITON_PV="3.5.1"
-DEEPGEMM_COMMIT="0820030756945b2daec208e8e8255268360f337d"
-QUTLASS_COMMIT="e74319e3405ce6d71965732880f5dc1f52371f64"
-FLASHKDA_COMMIT="17a037d98da546deb4591e967cf961a43c034d8b"
+# Pinned to the fork's dev branch, as cmake/external_projects/deepgemm.cmake does.
+DEEPGEMM_COMMIT="82ca617e5879d0efb0aba5b91b1c81852588af6f"
+FLASHKDA_COMMIT="9d9e928edc42475a67a523dd37814540d105f51c"
 FLASHKDA_CUTLASS_COMMIT="5c149f52a436782210263fb2f19b354443a61c6a"
-MSA_COMMIT="968061ab16cb14991a5c7d4c0e8eabf531be0dcf"
-MSA_CUTLASS_COMMIT="eb61c911471867a5fd2466bfd8f29306cea6ebf8"
+MSA_COMMIT="51f4f5ce2d42783450579ed389d48b6028039192"
+MSA_CUTLASS_COMMIT="098de2a652cf8f00fd70b2df54051c7eccbb855a"
 TML_FA4_COMMIT="75765e76a9c2c012c1f6ecd64577eb646eb4d303"
 DEEPSELECT_COMMIT="d96d33afe1fab0d6066da49cdc91e64c2bee65ea"
 DEEPSELECT_CUTLASS_COMMIT="ae6bccf341fb4410241f696ba06873023d5ce4ed"
@@ -655,7 +652,6 @@ SRC_URI="
 	https://github.com/vllm-project/FlashMLA/archive/${FLASHMLA_COMMIT}.tar.gz -> flashmla-${FLASHMLA_COMMIT}.tar.gz
 	https://github.com/triton-lang/triton/archive/refs/tags/v${TRITON_PV}.tar.gz -> triton-${TRITON_PV}.gh.tar.gz
 	https://github.com/vllm-project/DeepGEMM/archive/${DEEPGEMM_COMMIT}.tar.gz -> DeepGEMM-${DEEPGEMM_COMMIT}.tar.gz
-	https://github.com/IST-DASLab/qutlass/archive/${QUTLASS_COMMIT}.tar.gz -> qutlass-${QUTLASS_COMMIT}.tar.gz
 	https://github.com/vllm-project/FlashKDA/archive/${FLASHKDA_COMMIT}.tar.gz -> FlashKDA-${FLASHKDA_COMMIT}.tar.gz
 	https://github.com/NVIDIA/cutlass/archive/${FLASHKDA_CUTLASS_COMMIT}.tar.gz
 		-> flashkda-cutlass-${FLASHKDA_CUTLASS_COMMIT}.tar.gz
@@ -681,13 +677,13 @@ IUSE="+cuda rocm"
 REQUIRED_USE="|| ( cuda rocm )"
 
 # Upper bounds from requirements/common.txt are deliberately not enforced:
-# upstream caps transformers < 5.21.0 and mcp < 3.0.0 while this overlay
-# carries sci-ml/transformers-5.22.1, and pinning here would downgrade it for
-# every consumer of that atom. The same holds for upstream's exact pins on
-# xgrammar (==0.2.8) and numba (==0.65.0), which the tree does not carry yet.
+# upstream caps transformers < 5.23.0 and mcp < 3.0.0, and pinning them here
+# would downgrade those atoms for every other consumer. The same holds for
+# upstream's exact pins: xgrammar ==0.2.8, which the overlay carries, so the
+# floor is enough, and numba ==0.65.0, which the overlay does not (0.68.1).
 RDEPEND="
 	>=sci-ml/transformers-5.16.1[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/huggingface_hub-1.31.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/huggingface_hub-2.0.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchvision-0.29.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchaudio-2.11.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/pytorch-2.14.0[cuda?,rocm?,${PYTHON_SINGLE_USEDEP}]
@@ -728,12 +724,12 @@ RDEPEND="
 		dev-python/diskcache[${PYTHON_USEDEP}]
 		>=dev-python/lark-1.2.2[${PYTHON_USEDEP}]
 		>=dev-python/typing-extensions-4.10[${PYTHON_USEDEP}]
-		>=dev-python/filelock-3.20.3[${PYTHON_USEDEP}]
+		>=dev-python/filelock-4.2.4[${PYTHON_USEDEP}]
 		dev-python/partial-json-parser[${PYTHON_USEDEP}]
 		>=dev-python/jsonschema-4.23.0[${PYTHON_USEDEP}]
 		>=dev-python/pyzmq-25.0.0[${PYTHON_USEDEP}]
 		dev-python/msgspec[${PYTHON_USEDEP}]
-		>=dev-python/mistral-common-1.11.6[${PYTHON_USEDEP}]
+		>=dev-python/mistral-common-1.13.0[${PYTHON_USEDEP}]
 		>=media-libs/opencv-4.13.0[python,${PYTHON_USEDEP}]
 		dev-python/numba[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
@@ -751,12 +747,12 @@ RDEPEND="
 		>=dev-python/anthropic-0.71.0[${PYTHON_USEDEP}]
 		>=dev-python/oss-harmony-0.0.11[${PYTHON_USEDEP}]
 		>=dev-python/mcp-2.2.0[${PYTHON_USEDEP}]
-		>=dev-python/opentelemetry-sdk-1.27.0[${PYTHON_USEDEP}]
-		>=dev-python/opentelemetry-api-1.27.0[${PYTHON_USEDEP}]
-		>=dev-python/opentelemetry-exporter-otlp-1.27.0[${PYTHON_USEDEP}]
+		>=dev-python/opentelemetry-sdk-1.45.1[${PYTHON_USEDEP}]
+		>=dev-python/opentelemetry-api-1.45.1[${PYTHON_USEDEP}]
+		>=dev-python/opentelemetry-exporter-otlp-1.45.1[${PYTHON_USEDEP}]
 		>=dev-python/opentelemetry-semantic-conventions-ai-0.4.1[${PYTHON_USEDEP}]
 		>=dev-python/model-hosting-container-standards-0.1.14[${PYTHON_USEDEP}]
-		>=sci-ml/tokenizers-0.23.2[${PYTHON_USEDEP}]
+		>=sci-ml/tokenizers-0.23.3[${PYTHON_USEDEP}]
 	')
 "
 BDEPEND="
@@ -777,7 +773,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
 
 src_prepare() {
 	eapply \
-		"${FILESDIR}"/system-cutlass-0.33.0.patch \
+		"${FILESDIR}"/system-cutlass-0.34.0.patch \
 		"${FILESDIR}"/system-openssl.patch
 	pushd "${WORKDIR}"/flash-attention-${FLASH_ATTENTION_COMMIT} || die
 	eapply "${FILESDIR}"/flash-attention-python314-compat.patch
@@ -815,7 +811,6 @@ src_configure() {
 	export FLASH_MLA_SRC_DIR="${WORKDIR}"/FlashMLA-${FLASHMLA_COMMIT}
 	export TRITON_KERNELS_SRC_DIR="${WORKDIR}"/triton-${TRITON_PV}/python/triton_kernels/triton_kernels
 	export DEEPGEMM_SRC_DIR="${WORKDIR}"/DeepGEMM-${DEEPGEMM_COMMIT}
-	export QUTLASS_SRC_DIR="${WORKDIR}"/qutlass-${QUTLASS_COMMIT}
 	export FLASH_KDA_SRC_DIR="${WORKDIR}"/FlashKDA-${FLASHKDA_COMMIT}
 	export FMHA_SM100_SRC_DIR="${WORKDIR}"/MSA-${MSA_COMMIT}
 	export TML_FA4_SRC_DIR="${WORKDIR}"/tml-fa4-${TML_FA4_COMMIT}
