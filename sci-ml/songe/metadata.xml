@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Songe watches how a local model is used and turns that into training runs
+    that run in the background: it supervises local model servers (LM Studio and
+    others), records experiences, then "dreams" over them with a torch or MLX
+    backend and writes the result back as a GGUF. Ships a terminal dashboard and
+    a local HTTP/SSE server.
+  </longdescription>
+  <use>
+    <flag name="torch">Enable the torch backend used for training runs and GGUF conversion, which needs pytorch, transformers, peft and accelerate</flag>
+  </use>
+  <upstream>
+    <remote-id type="pypi">songe</remote-id>
+    <remote-id type="github">sous-labs/songe</remote-id>
+  </upstream>
+</pkgmetadata>
