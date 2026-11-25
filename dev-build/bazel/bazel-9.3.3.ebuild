@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit java-pkg-2 multiprocessing bash-completion-r1
+inherit bazel java-pkg-2 multiprocessing bash-completion-r1
 
 DESCRIPTION="Yet another build system where developers bundle all dependencies."
 HOMEPAGE="https://bazel.build/"
