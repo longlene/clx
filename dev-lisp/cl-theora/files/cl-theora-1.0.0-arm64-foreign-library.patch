@@ -1,0 +1,12 @@
+--- a/low-level.lisp
++++ b/low-level.lisp
+@@ -9,7 +9,8 @@
+                 #+X86-64 "libtheorafile-mac-amd64.dylib"
+                 #+ARM64 "libtheorafile-mac-arm64.dylib"))
+   (:unix (:or #+X86 "libtheorafile-lin-i686.so"
+-              #+X86-64 "libtheorafile-lin-amd64.so"))
++              #+X86-64 "libtheorafile-lin-amd64.so"
++              #+(or ARM64 AARCH64) "libtheorafile-lin-arm64.so"))
+   (:windows (:or #+X86 "libtheorafile-win-i686.dll"
+                  #+X86-64 "libtheorafile-win-amd64.dll"))
+   (:nx "libtheorafile.nro")
