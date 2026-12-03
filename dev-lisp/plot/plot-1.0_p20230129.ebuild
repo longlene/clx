@@ -11,23 +11,19 @@ DESCRIPTION="A plotting system for Common Lisp"
 HOMEPAGE="https://github.com/Lisp-Stat/plot"
 SRC_URI="https://github.com/Lisp-Stat/plot/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="MS-PL"
+LICENSE="Ms-PL"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 RDEPEND="${DEPEND}
-	dev-lisp/lass
-	dev-lisp/cl-who
-	dev-lisp/clppcre
 	dev-lisp/alexandria
+	dev-lisp/cl-ppcre
+	dev-lisp/cl-who
+	dev-lisp/data-frame
+	dev-lisp/lass
 "
 
 src_prepare() {
 	default
 	sed -i '/defsystem :plot\/tests/,$d' ${PN}.asd
-}
-
-src_install() {
-	common-lisp-3_src_install
-	common-lisp-install-sources -t all version.sexp
 }

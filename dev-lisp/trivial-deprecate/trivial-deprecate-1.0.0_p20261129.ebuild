@@ -3,17 +3,16 @@
 
 EAPI=8
 
-EGIT_COMMIT="30a6385281d224760e687dc3fd7b9a0c276825a2"
-
 inherit common-lisp-3
 
 DESCRIPTION="A library implementing a simple deprecation mechanism"
 HOMEPAGE="https://codeberg.org/shinmera/trivial-deprecate"
-SRC_URI="https://codeberg.org/shinmera/trivial-deprecate/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
+# Quicklisp dist 2026-11-29 source snapshot (upstream ships no release tarball)
+SRC_URI="http://beta.quicklisp.org/archive/trivial-deprecate/2026-11-29/trivial-deprecate-20261129-git.tgz -> ${P}.tgz"
+S="${WORKDIR}/trivial-deprecate-20261129-git"
 
 LICENSE="ZLIB"
 SLOT="0"
-S="${WORKDIR}"/${PN}
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="${DEPEND}

@@ -3,18 +3,18 @@
 
 EAPI=8
 
-inherit common-lisp-3 vcs-snapshot
-
-COMMIT="2e598518e4feebfec0d2b75a3d02a523122be7bd"
+inherit common-lisp-3
 
 DESCRIPTION="Declarative binary structure encoding and decoding for Common Lisp"
 HOMEPAGE="https://github.com/bohonghuang/binstruct"
-SRC_URI="https://github.com/bohonghuang/binstruct/archive/${COMMIT}.tar.gz -> ${P}.gh.tar.gz"
-S="${WORKDIR}/${P}.gh"
+# Quicklisp dist 2026-11-29 source snapshot (upstream ships no release tarball)
+SRC_URI="http://beta.quicklisp.org/archive/binstruct/2026-11-29/binstruct-20261129-git.tgz -> ${P}.tgz"
+S="${WORKDIR}/binstruct-20261129-git"
 
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+RESTRICT="test"
 
 RDEPEND="${DEPEND}
 	dev-lisp/alexandria

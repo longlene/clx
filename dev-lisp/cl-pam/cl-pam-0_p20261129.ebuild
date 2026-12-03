@@ -7,9 +7,9 @@ inherit common-lisp-3
 
 DESCRIPTION="Common Lisp bindings for libpam (Pluggable Authentication Modules)"
 HOMEPAGE="https://github.com/calsys456/cl-pam"
-SRC_URI="https://github.com/calsys456/cl-pam/archive/ab15544333c00b3a359928de760a7f902d56be83.tar.gz -> ${P}.gh.tar.gz"
-
-S="${WORKDIR}/${PN}-ab15544333c00b3a359928de760a7f902d56be83"
+# Quicklisp dist 2026-11-29 source snapshot (upstream ships no release tarball)
+SRC_URI="http://beta.quicklisp.org/archive/cl-pam/2026-11-29/cl-pam-20261129-git.tgz -> ${P}.tgz"
+S="${WORKDIR}/cl-pam-20261129-git"
 
 LICENSE="0BSD"
 SLOT="0"

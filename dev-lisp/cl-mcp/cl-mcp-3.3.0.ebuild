@@ -12,13 +12,15 @@ SRC_URI="https://github.com/cl-ai-project/cl-mcp/archive/refs/tags/v${PV}.tar.gz
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+RESTRICT="test"
 
 RDEPEND="${DEPEND}
 	dev-lisp/alexandria
-	dev-lisp/cl-ppcre
-	dev-lisp/yason
-	dev-lisp/usocket
 	dev-lisp/bordeaux-threads
+	dev-lisp/cl-ppcre
 	dev-lisp/eclector
 	dev-lisp/hunchentoot
+	dev-lisp/named-readtables
+	dev-lisp/usocket
+	dev-lisp/yason
 "

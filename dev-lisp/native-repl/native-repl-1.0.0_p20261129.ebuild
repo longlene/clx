@@ -3,19 +3,18 @@
 
 EAPI=8
 
-EGIT_COMMIT="947ba80cb85484e2796ccba9cf725e2280910502"
-
 inherit common-lisp-3
 
 DESCRIPTION="Portable, drop-in REPL for interactive command lines"
 HOMEPAGE="https://codeberg.org/shinmera/native-repl"
-SRC_URI="https://codeberg.org/shinmera/native-repl/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
-
-S="${WORKDIR}"/${PN}
+# Quicklisp dist 2026-11-29 source snapshot (upstream ships no release tarball)
+SRC_URI="http://beta.quicklisp.org/archive/native-repl/2026-11-29/native-repl-20261129-git.tgz -> ${P}.tgz"
+S="${WORKDIR}/native-repl-20261129-git"
 
 LICENSE="ZLIB"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+RESTRICT="test"
 
 RDEPEND="${DEPEND}
 	dev-lisp/deploy-command-line

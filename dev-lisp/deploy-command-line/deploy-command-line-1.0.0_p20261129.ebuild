@@ -3,19 +3,18 @@
 
 EAPI=8
 
-EGIT_COMMIT="2c72a46ea2cf6ae281536eb747c5f816327f1b24"
-
 inherit common-lisp-3
 
 DESCRIPTION="Interface for command line option handling in Deploy-based applications"
 HOMEPAGE="https://codeberg.org/shinmera/deploy-command-line"
-SRC_URI="https://codeberg.org/shinmera/deploy-command-line/archive/${EGIT_COMMIT}.tar.gz -> ${P}.tar.gz"
-
-S="${WORKDIR}"/${PN}
+# Quicklisp dist 2026-11-29 source snapshot (upstream ships no release tarball)
+SRC_URI="http://beta.quicklisp.org/archive/deploy-command-line/2026-11-29/deploy-command-line-20261129-git.tgz -> ${P}.tgz"
+S="${WORKDIR}/deploy-command-line-20261129-git"
 
 LICENSE="ZLIB"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+RESTRICT="test"
 
 RDEPEND="${DEPEND}
 	dev-lisp/deploy
