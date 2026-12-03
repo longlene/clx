@@ -24,13 +24,13 @@ RDEPEND="
 	>=sci-ml/pytorch-2.1.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-4.41.1[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/torchaudio[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/vector-quantize-pytorch-1.14.24-r1[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		<dev-python/numpy-3.0.0[${PYTHON_USEDEP}]
 		dev-python/numba[${PYTHON_USEDEP}]
 		dev-python/pybase16384[${PYTHON_USEDEP}]
 		dev-python/tqdm[${PYTHON_USEDEP}]
 		dev-python/vocos[${PYTHON_USEDEP}]
-		sci-ml/vector-quantize-pytorch[${PYTHON_USEDEP}]
 	')
 "
 

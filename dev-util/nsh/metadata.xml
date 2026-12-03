@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Native Shell (NSH) builds native user interfaces from one Rust core: the
+    nsh command builds, runs and packages apps written in Rust or TSX, on the
+    platform's own rendering stack (AppKit, Win32, GTK 4, UIKit, Android views,
+    GPUI, a terminal grid or HTML).
+  </longdescription>
+  <upstream>
+    <remote-id type="github">longbridge/nsh</remote-id>
+  </upstream>
+</pkgmetadata>

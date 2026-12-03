@@ -1,6 +1,6 @@
 --- a/src/plugins/intel_gpu/CMakeLists.txt
 +++ b/src/plugins/intel_gpu/CMakeLists.txt
-@@ -53,10 +53,6 @@ set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+@@ -133,10 +133,6 @@
  add_subdirectory(thirdparty)
  include(thirdparty/cmake/rapidjson.cmake)
  
@@ -8,6 +8,6 @@
 -    ov_add_compiler_flags(-Werror)
 -endif()
 -
- add_subdirectory(src/runtime)
- add_subdirectory(src/kernel_selector)
- add_subdirectory(src/graph)
+ # Directory-wide on purpose: the macro guards cldnn::network data members in
+ # include/intel_gpu/graph/network.hpp, so ENABLE_MLIR_FOR_GPU must be defined consistently in all
+ # targets sharing that header.

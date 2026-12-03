@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Halocline runs Qwen mixture-of-experts and dense models on one 24 GB
+    NVIDIA Ada card (sm_89) along two paths: sparse, with the experts that
+    miss the card in page-locked RAM, and dense, with every layer resident.
+    Results are gated against BF16 by KL divergence, and the engine ships a
+    standalone OpenAI- and Anthropic-compatible server whose Python side
+    lives beside the binaries.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">T-Crypt/halocline</remote-id>
+  </upstream>
+</pkgmetadata>

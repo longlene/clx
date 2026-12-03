@@ -1,0 +1,20 @@
+--- a/kev/checkpoint.py
++++ b/kev/checkpoint.py
+@@ -20,6 +20,7 @@
+ import json
+ import os
+ import re
++import sys
+ from dataclasses import dataclass, field
+ from pathlib import Path
+ 
+@@ -146,6 +147,9 @@
+ 
+ 
+ def mlx_available():
++    # mlx-lm is an Apple Silicon-only extra (upstream pins it with a darwin marker) and a
++    # Linux build of mlx aborts on import instead of raising ImportError.
++    if sys.platform != "darwin": return False
+     try:
+         import mlx_lm  # noqa: F401
+         return True

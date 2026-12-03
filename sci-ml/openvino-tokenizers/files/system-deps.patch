@@ -1,6 +1,6 @@
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -190,6 +190,9 @@
+@@ -183,6 +183,9 @@
  endfunction()
  
  function(ov_tokenizers_link_pcre2 TARGET_NAME)
@@ -9,8 +9,8 @@
 +  if (NOT pcre2_FOUND)
    FetchContent_Declare(
        pcre2
-       URL https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.46/pcre2-10.46.zip
-@@ -210,6 +213,9 @@
+       URL https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.48/pcre2-10.48.zip
+@@ -204,6 +207,9 @@
    endif()
  
    target_include_directories(${TARGET_NAME} SYSTEM PRIVATE ${pcre2_BINARY_DIR})

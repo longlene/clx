@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Saule is a statically typed, class-oriented scripting language that keeps
+    Lua's simplicity and embedding model while checking programs before they
+    run. The toolchain ships an interpreter (saule), a bytecode VM, a
+    formatter, and a language server (saule-lsp) built from the same analysis
+    engine that powers the web playground.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">lauriszz123/saule</remote-id>
+  </upstream>
+</pkgmetadata>

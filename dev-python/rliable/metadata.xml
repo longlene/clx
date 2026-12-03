@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription>
+    rliable provides the statistical tools for comparing agents over multiple
+    runs, tasks and seeds: stratified bootstrap confidence intervals, the
+    probability-of-improvement and aggregate metrics of the "Comparing Game
+    Play Agents" study, and the matching plots.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">google-research/rliable</remote-id>
+    <remote-id type="pypi">rliable</remote-id>
+  </upstream>
+</pkgmetadata>

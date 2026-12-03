@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Kev is a family of small decision models built on Qwen bases. One forward
+    pass over a state and a set of typed questions returns calibrated
+    probabilities for yes/no (noul), multiple-choice and rating (score)
+    questions, behind an API compatible with TypeSafe's System One
+    (POST /v1/systemone). The package installs the Python module, used as
+    python -m kev.serve (server), python -m kev.train (fine-tune) and
+    python -m kev.benchmark (evaluate). Model weights are not shipped; the
+    server downloads a checkpoint from Hugging Face (or a local directory) on
+    first run.
+  </longdescription>
+  <use>
+    <flag name="cuda">Enable the fused Qwen3.5 serving kernels via
+      <pkg>sci-ml/flash-linear-attention</pkg>; without it the model runs on
+      the plain PyTorch path (CUDA, ROCm, MPS or CPU all still work)</flag>
+    <flag name="serve">Install the in-process HTTP server dependencies
+      (<pkg>dev-python/fastapi</pkg>, <pkg>dev-python/uvicorn</pkg>) needed by
+      python -m kev.serve</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">jaredpalmer/kev</remote-id>
+  </upstream>
+</pkgmetadata>

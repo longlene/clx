@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription>
+    PettingZoo is a simple, standard API for multi-agent reinforcement learning
+    environments, in the spirit of Gymnasium. This package provides the core
+    API and the environments that need no further simulator backends; the atari,
+    classic, butterfly and sisl environment families would additionally require
+    multi_agent_ale_py, rlcard, open_spiel and pymunk.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Farama-Foundation/PettingZoo</remote-id>
+    <remote-id type="pypi">pettingzoo</remote-id>
+  </upstream>
+</pkgmetadata>

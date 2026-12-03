@@ -1,4 +1,3 @@
-diff -Nur a/CMakeLists.txt b/CMakeLists.txt
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -62,6 +62,7 @@
@@ -20,7 +19,6 @@ diff -Nur a/CMakeLists.txt b/CMakeLists.txt
  if(NOT DEFINED CPACK_ARCHIVE_COMPONENT_INSTALL)
      set(CPACK_ARCHIVE_COMPONENT_INSTALL ON)
  endif()
-diff -Nur a/src/CMakeLists.txt b/src/CMakeLists.txt
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
 @@ -56,9 +56,9 @@
@@ -33,13 +31,12 @@ diff -Nur a/src/CMakeLists.txt b/src/CMakeLists.txt
 +    set(LIBRARY_DESTINATION ${CMAKE_INSTALL_LIBDIR})
 +    set(ARCHIVE_DESTINATION ${CMAKE_INSTALL_LIBDIR})
 +    set(RUNTIME_DESTINATION ${CMAKE_INSTALL_LIBDIR})
- endif()
  
- if(NOT DEFINED ENABLE_LTO)
-diff -Nur a/src/cpp/CMakeLists.txt b/src/cpp/CMakeLists.txt
+     if(DEFINED PY_BUILD_CMAKE_PACKAGE_NAME AND LINUX)
+         # Building the openvino_genai wheel: OpenVINO's own runtime libraries -- including any
 --- a/src/cpp/CMakeLists.txt
 +++ b/src/cpp/CMakeLists.txt
-@@ -357,10 +357,10 @@
+@@ -363,7 +363,7 @@
              NAMELINK_COMPONENT core_genai_dev
          ARCHIVE DESTINATION ${ARCHIVE_DESTINATION} COMPONENT core_genai_dev
          RUNTIME DESTINATION ${RUNTIME_DESTINATION} COMPONENT core_genai
@@ -48,10 +45,7 @@ diff -Nur a/src/cpp/CMakeLists.txt b/src/cpp/CMakeLists.txt
  if(OpenVINODeveloperPackage_FOUND AND COMMAND ov_install_pdb)
      ov_install_pdb(${TARGET_NAME})
  endif()
- 
- # development files do not need to be built for NPM package
- if(CPACK_GENERATOR STREQUAL "NPM")
-@@ -242,12 +242,12 @@
+@@ -375,12 +375,12 @@
  
  install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
                    ${OpenVINOGenAI_SOURCE_DIR}/src/c/include/
@@ -67,23 +61,27 @@ diff -Nur a/src/cpp/CMakeLists.txt b/src/cpp/CMakeLists.txt
          COMPONENT core_genai_dev)
  
  include(CMakePackageConfigHelpers)
-@@ -256,5 +256,5 @@
+@@ -389,5 +389,5 @@
  write_basic_package_version_file("${CMAKE_BINARY_DIR}/OpenVINOGenAIConfigVersion.cmake"
                                   VERSION ${OpenVINOGenAI_VERSION} COMPATIBILITY AnyNewerVersion)
  install(FILES "${CMAKE_BINARY_DIR}/OpenVINOGenAIConfig.cmake" "${CMAKE_BINARY_DIR}/OpenVINOGenAIConfigVersion.cmake"
 -        DESTINATION runtime/cmake COMPONENT core_genai_dev)
 +        DESTINATION ${CMAKE_INSTALL_DATADIR}/cmake/${PROJECT_NAME} COMPONENT core_genai_dev)
  export(EXPORT OpenVINOGenAITargets FILE "${CMAKE_BINARY_DIR}/OpenVINOGenAITargets.cmake" NAMESPACE openvino::)
-diff -Nur a/src/python/CMakeLists.txt b/src/python/CMakeLists.txt
 --- a/src/python/CMakeLists.txt
 +++ b/src/python/CMakeLists.txt
-@@ -63,24 +63,24 @@
+@@ -72,28 +72,28 @@
  install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/openvino_genai/__init__.py"
                "${CMAKE_CURRENT_SOURCE_DIR}/openvino_genai/__init__.pyi"
                "${CMAKE_CURRENT_SOURCE_DIR}/openvino_genai/py_openvino_genai.pyi"
 -        DESTINATION python/openvino_genai
-+              DESTINATION ${Python3_SITELIB}/openvino_genai
++        DESTINATION ${Python3_SITELIB}/openvino_genai
          COMPONENT pygenai_${Python3_VERSION_MAJOR}_${Python3_VERSION_MINOR})
+ install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/openvino_genai/_cli"
+-        DESTINATION python/openvino_genai
++        DESTINATION ${Python3_SITELIB}/openvino_genai
+         COMPONENT pygenai_${Python3_VERSION_MAJOR}_${Python3_VERSION_MINOR}
+         PATTERN "__pycache__" EXCLUDE)
  install(TARGETS ${TARGET_NAME}
 -        LIBRARY DESTINATION python/openvino_genai
 +        LIBRARY DESTINATION ${Python3_SITELIB}/openvino_genai
@@ -93,7 +91,7 @@ diff -Nur a/src/python/CMakeLists.txt b/src/python/CMakeLists.txt
                "${OpenVINOGenAI_SOURCE_DIR}/third-party-programs.txt"
                "${OpenVINOGenAI_SOURCE_DIR}/SECURITY.md"
 -        DESTINATION "${PY_BUILD_CMAKE_PACKAGE_NAME}-${PY_BUILD_CMAKE_PACKAGE_VERSION}.dist-info"
-+              DESTINATION "${Python3_SITE_LIB}/${PY_BUILD_CMAKE_PACKAGE_NAME}-${PY_BUILD_CMAKE_PACKAGE_VERSION}.dist-info"
++        DESTINATION "${Python3_SITELIB}/${PY_BUILD_CMAKE_PACKAGE_NAME}-${PY_BUILD_CMAKE_PACKAGE_VERSION}.dist-info"
          COMPONENT wheel_genai
          EXCLUDE_FROM_ALL)
  

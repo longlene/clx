@@ -1,0 +1,15 @@
+--- a/cmake/GenerateBuildId.cmake
++++ b/cmake/GenerateBuildId.cmake
+@@ -30,7 +30,11 @@
+ 
+ set(INFERNIX_PRODUCT_ROOTS src include apps cmake third_party)
+ 
+-if(ENV{INFERNIX_BUILD_ID})
++# `if(ENV{VAR})` always evaluates to false: if() takes its argument as a variable name
++# and does not resolve ENV{} references (cmake-variables, "Environment Variables also
++# cannot be tested this way"), so this override never took effect and every build
++# stamped "build unknown". Compare the value instead.
++if(NOT "$ENV{INFERNIX_BUILD_ID}" STREQUAL "")
+   set(_id "$ENV{INFERNIX_BUILD_ID}")
+ else()
+   set(_id "")

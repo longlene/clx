@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Nevi is a modal terminal editor that keeps Neovim's keybindings and modes
+    while staying a single fast binary with no plugin runtime. It ships with
+    tree-sitter syntax highlighting for over a dozen languages, built-in LSP
+    client, fuzzy file and live grep finders, an integrated terminal, git
+    integration, system clipboard support, and a set of bundled themes.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">anthonyamaro15/nevi</remote-id>
+  </upstream>
+</pkgmetadata>

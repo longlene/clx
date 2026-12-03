@@ -1,0 +1,329 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+# Cargo.toml declares rust-version = 1.85 (edition 2024)
+RUST_MIN_VERSION="1.85"
+
+CRATES="
+	adler2@2.0.1
+	aho-corasick@1.1.4
+	alacritty_terminal@0.26.0
+	anyhow@1.0.100
+	arboard@3.6.1
+	arrayvec@0.7.6
+	atomic-waker@1.1.2
+	autocfg@1.5.0
+	base64@0.22.1
+	bitflags@1.3.2
+	bitflags@2.13.0
+	bstr@1.12.1
+	bytemuck@1.24.0
+	byteorder-lite@0.1.0
+	cc@1.2.52
+	cfg-if@1.0.4
+	clipboard-win@5.4.1
+	codebook-tree-sitter-typst@0.12.1
+	concurrent-queue@2.5.0
+	crc32fast@1.5.0
+	crossbeam-deque@0.8.6
+	crossbeam-epoch@0.9.18
+	crossbeam-utils@0.8.21
+	crossterm@0.28.1
+	crossterm_winapi@0.9.1
+	crunchy@0.2.4
+	cursor-icon@1.2.0
+	dirs-sys@0.4.1
+	dirs@5.0.1
+	dispatch2@0.3.0
+	displaydoc@0.2.5
+	downcast-rs@1.2.1
+	either@1.15.0
+	encoding_rs@0.8.35
+	encoding_rs_io@0.1.7
+	equivalent@1.0.2
+	errno@0.3.14
+	error-code@3.3.2
+	fastrand@2.4.1
+	fax@0.2.6
+	fax_derive@0.2.0
+	fdeflate@0.3.7
+	filedescriptor@0.8.3
+	find-msvc-tools@0.1.7
+	fixedbitset@0.5.7
+	flate2@1.1.8
+	foldhash@0.1.5
+	form_urlencoded@1.2.2
+	fsevent-sys@4.1.0
+	futures-io@0.3.32
+	gethostname@1.1.0
+	getrandom@0.2.17
+	getrandom@0.3.4
+	git2@0.19.0
+	globset@0.4.18
+	grep-matcher@0.1.8
+	grep-regex@0.1.14
+	grep-searcher@0.1.16
+	half@2.7.1
+	hashbrown@0.15.5
+	hashbrown@0.16.1
+	hermit-abi@0.5.2
+	home@0.5.12
+	icu_collections@2.1.1
+	icu_locale_core@2.1.1
+	icu_normalizer@2.1.1
+	icu_normalizer_data@2.1.1
+	icu_properties@2.1.2
+	icu_properties_data@2.1.2
+	icu_provider@2.1.1
+	idna@1.1.0
+	idna_adapter@1.2.1
+	ignore@0.4.25
+	image@0.25.9
+	indexmap@2.13.0
+	inotify-sys@0.1.5
+	inotify@0.11.2
+	ioctl-rs@0.1.6
+	itoa@1.0.17
+	jobserver@0.1.34
+	kqueue-sys@1.1.2
+	kqueue@1.2.0
+	lazy_static@1.5.0
+	libc@0.2.180
+	libgit2-sys@0.17.0+1.8.1
+	libredox@0.1.12
+	libssh2-sys@0.3.1
+	libz-sys@1.1.23
+	linux-raw-sys@0.11.0
+	linux-raw-sys@0.4.15
+	litemap@0.8.1
+	lock_api@0.4.14
+	log@0.4.29
+	lsp-types@0.95.1
+	memchr@2.7.6
+	memmap2@0.9.9
+	memoffset@0.6.5
+	miniz_oxide@0.8.9
+	mio@1.1.1
+	miow@0.6.1
+	moxcms@0.7.11
+	nix@0.25.1
+	nom@8.0.0
+	notify-types@2.1.0
+	notify@8.2.0
+	nucleo-matcher@0.3.1
+	nucleo@0.5.0
+	num-traits@0.2.19
+	objc2-app-kit@0.3.2
+	objc2-core-foundation@0.3.2
+	objc2-core-graphics@0.3.2
+	objc2-encode@4.1.0
+	objc2-foundation@0.3.2
+	objc2-io-surface@0.3.2
+	objc2@0.6.3
+	openssl-probe@0.1.6
+	openssl-sys@0.9.118
+	option-ext@0.2.0
+	os_pipe@1.2.3
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	percent-encoding@2.3.2
+	petgraph@0.8.3
+	pin-project-lite@0.2.17
+	pin-utils@0.1.0
+	piper@0.2.5
+	pkg-config@0.3.32
+	png@0.18.0
+	polling@3.11.0
+	portable-pty@0.8.1
+	potential_utf@0.1.4
+	proc-macro2@1.0.105
+	pxfm@0.1.27
+	quick-error@2.0.1
+	quick-xml@0.41.0
+	quote@1.0.43
+	r-efi@5.3.0
+	rayon-core@1.13.0
+	rayon@1.11.0
+	redox_syscall@0.5.18
+	redox_users@0.4.6
+	regex-automata@0.4.13
+	regex-syntax@0.8.8
+	regex@1.12.2
+	ropey@1.6.1
+	rustix-openpty@0.2.0
+	rustix@0.38.44
+	rustix@1.1.3
+	same-file@1.0.6
+	scopeguard@1.2.0
+	serde@1.0.228
+	serde_core@1.0.228
+	serde_derive@1.0.228
+	serde_json@1.0.149
+	serde_repr@0.1.20
+	serde_spanned@0.6.9
+	serial-core@0.4.0
+	serial-unix@0.4.0
+	serial-windows@0.4.0
+	serial@0.4.0
+	shared_library@0.1.9
+	shell-words@1.1.1
+	shlex@1.3.0
+	signal-hook-mio@0.2.5
+	signal-hook-registry@1.4.8
+	signal-hook@0.3.18
+	signal-hook@0.4.4
+	simd-adler32@0.3.8
+	similar@2.7.0
+	smallvec@1.15.1
+	stable_deref_trait@1.2.1
+	str_indices@0.4.4
+	streaming-iterator@0.1.9
+	syn@2.0.114
+	syn@3.0.3
+	synstructure@0.13.2
+	termios@0.2.2
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.19
+	thiserror@1.0.69
+	thiserror@2.0.19
+	tiff@0.10.3
+	tinystr@0.8.2
+	toml@0.8.23
+	toml_datetime@0.6.11
+	toml_edit@0.22.27
+	toml_write@0.1.2
+	tree-sitter-bash@0.25.1
+	tree-sitter-css@0.23.2
+	tree-sitter-go@0.25.0
+	tree-sitter-html@0.23.2
+	tree-sitter-javascript@0.23.1
+	tree-sitter-json@0.24.8
+	tree-sitter-language@0.1.6
+	tree-sitter-md@0.3.2
+	tree-sitter-php@0.24.2
+	tree-sitter-python@0.23.6
+	tree-sitter-ruby@0.23.1
+	tree-sitter-rust@0.24.0
+	tree-sitter-swift@0.7.3
+	tree-sitter-toml-ng@0.7.0
+	tree-sitter-typescript@0.23.2
+	tree-sitter@0.26.3
+	tree_magic_mini@3.2.2
+	unicode-ident@1.0.22
+	unicode-segmentation@1.12.0
+	unicode-width@0.1.14
+	unicode-width@0.2.2
+	url@2.5.8
+	utf8_iter@1.0.4
+	vcpkg@0.2.15
+	vte@0.15.0
+	walkdir@2.5.0
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.2+wasi-0.2.9
+	wayland-backend@0.3.16
+	wayland-client@0.31.15
+	wayland-protocols-wlr@0.3.12
+	wayland-protocols@0.32.12
+	wayland-scanner@0.31.11
+	wayland-sys@0.31.11
+	weezl@0.1.12
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	winapi@0.3.9
+	windows-link@0.2.1
+	windows-sys@0.48.0
+	windows-sys@0.59.0
+	windows-sys@0.60.2
+	windows-sys@0.61.2
+	windows-targets@0.48.5
+	windows-targets@0.52.6
+	windows-targets@0.53.5
+	windows_aarch64_gnullvm@0.48.5
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_gnullvm@0.53.1
+	windows_aarch64_msvc@0.48.5
+	windows_aarch64_msvc@0.52.6
+	windows_aarch64_msvc@0.53.1
+	windows_i686_gnu@0.48.5
+	windows_i686_gnu@0.52.6
+	windows_i686_gnu@0.53.1
+	windows_i686_gnullvm@0.52.6
+	windows_i686_gnullvm@0.53.1
+	windows_i686_msvc@0.48.5
+	windows_i686_msvc@0.52.6
+	windows_i686_msvc@0.53.1
+	windows_x86_64_gnu@0.48.5
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnu@0.53.1
+	windows_x86_64_gnullvm@0.48.5
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_gnullvm@0.53.1
+	windows_x86_64_msvc@0.48.5
+	windows_x86_64_msvc@0.52.6
+	windows_x86_64_msvc@0.53.1
+	winnow@0.7.14
+	winreg@0.10.1
+	wit-bindgen@0.51.0
+	wl-clipboard-rs@0.9.3
+	writeable@0.6.2
+	x11rb-protocol@0.13.2
+	x11rb@0.13.2
+	yoke-derive@0.8.1
+	yoke@0.8.1
+	zerocopy-derive@0.8.33
+	zerocopy@0.8.33
+	zerofrom-derive@0.1.6
+	zerofrom@0.1.6
+	zerotrie@0.2.3
+	zerovec-derive@0.11.2
+	zerovec@0.11.5
+	zmij@1.0.14
+	zune-core@0.4.12
+	zune-jpeg@0.4.21
+"
+
+inherit cargo
+
+DESCRIPTION="Fast terminal editor inspired by Neovim and Zed"
+HOMEPAGE="https://github.com/anthonyamaro15/nevi"
+SRC_URI="
+	https://github.com/anthonyamaro15/nevi/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+# MIT: nevi itself; the rest is the union of the crate licenses
+LICENSE="MIT Apache-2.0 BSD Boost-1.0 CC0-1.0 ISC MPL-2.0 Unicode-3.0 ZLIB"
+SLOT="0"
+KEYWORDS="~amd64 ~arm64"
+
+# From git2's transport stack (libgit2-sys, libssh2-sys, libz-sys, openssl-sys);
+# arboard's clipboard backends dlopen libxcb and libwayland-client, so the X11
+# and Wayland packages upstream's CI installs are not needed here.
+RDEPEND="
+	dev-libs/openssl:=
+	net-libs/libssh2:=
+	virtual/zlib:=
+"
+DEPEND="${RDEPEND}"
+BDEPEND="virtual/pkgconfig"
+
+src_prepare() {
+	default
+
+	# openssl-sys 0.9.111 aborts against OpenSSL 4.x ("only compatible with
+	# OpenSSL ... or LibreSSL 3.5 through 4.2.x"); 0.9.118 gained the ossl400
+	# and ossl410 cfgs. Semver-compatible bump of the pinned version.
+	eapply "${FILESDIR}/${P}-openssl-sys-0.9.118.patch"
+}
+
+src_install() {
+	cargo_src_install
+
+	einstalldocs
+	dodoc CONFIGURATION.md KEYBINDINGS.md
+	# einstalldocs does not pick up the top-level LICENSE here
+	dodoc LICENSE
+}

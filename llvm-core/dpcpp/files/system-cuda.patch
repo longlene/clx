@@ -1,7 +1,7 @@
 diff -Nur a/sycl/tools/sycl-trace/CMakeLists.txt b/sycl/tools/sycl-trace/CMakeLists.txt
---- a/sycl/tools/sycl-trace/CMakeLists.txt	2025-10-09 13:35:26.000000000 -0700
-+++ b/sycl/tools/sycl-trace/CMakeLists.txt	2025-12-13 01:56:05.092205172 -0800
-@@ -109,6 +109,8 @@
+--- a/sycl/tools/sycl-trace/CMakeLists.txt	2026-11-29 20:38:42.781094513 -0800
++++ b/sycl/tools/sycl-trace/CMakeLists.txt	2026-11-29 20:38:42.781167386 -0800
+@@ -112,6 +112,8 @@
    target_include_directories(cuda_trace_collector
      SYSTEM PRIVATE
      ${CUDAToolkit_CUPTI_INCLUDE_DIR}
@@ -10,7 +10,7 @@ diff -Nur a/sycl/tools/sycl-trace/CMakeLists.txt b/sycl/tools/sycl-trace/CMakeLi
    )
  
    # FindCUDATookit fails to find CUPTI in CUDA installations from runfile.
-@@ -134,7 +136,7 @@
+@@ -137,7 +139,7 @@
    endif()
    target_link_libraries(cuda_trace_collector
      PRIVATE

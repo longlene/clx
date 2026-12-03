@@ -1,0 +1,21 @@
+--- a/thirdparty/dependencies.cmake
++++ b/thirdparty/dependencies.cmake
+@@ -391,7 +391,17 @@
+         find_package(Protobuf REQUIRED CONFIG)
+         # protobuf release number is the minor component: release 26 is 5.26, release 33 is 6.33.
+         # it cannot be checked by find_package, whose version argument requires an exact major match
+-        if(Protobuf_VERSION_MINOR VERSION_LESS 26)
++        # since release 26 protobuf also reports the release number as the major component
++        # (e.g. 34.2.0 is release 34), so accept either position
++        string(REPLACE "." ";" _ov_protobuf_version_parts "${Protobuf_VERSION}")
++        list(GET _ov_protobuf_version_parts 0 _ov_protobuf_major)
++        list(GET _ov_protobuf_version_parts 1 _ov_protobuf_minor)
++        if(_ov_protobuf_major VERSION_GREATER_EQUAL 26)
++            set(_ov_protobuf_release "${_ov_protobuf_major}")
++        else()
++            set(_ov_protobuf_release "${_ov_protobuf_minor}")
++        endif()
++        if(_ov_protobuf_release VERSION_LESS 26)
+             message(FATAL_ERROR "Protobuf 26 (5.26) or newer is required, but ${Protobuf_VERSION} is found")
+         endif()
+         # exported into OpenVINOConfig.cmake for static build

@@ -1,6 +1,6 @@
 diff -Nur a/opencl/CMakeLists.txt b/opencl/CMakeLists.txt
---- a/opencl/CMakeLists.txt	2026-09-18 00:00:00.000000000 -0700
-+++ b/opencl/CMakeLists.txt	2026-09-18 00:00:00.000000000 -0700
+--- a/opencl/CMakeLists.txt	2026-11-29 20:38:42.777890465 -0800
++++ b/opencl/CMakeLists.txt	2026-11-29 20:38:42.777921116 -0800
 @@ -17,6 +17,11 @@
  
  list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/../unified-runtime/cmake")
@@ -15,9 +15,10 @@ diff -Nur a/opencl/CMakeLists.txt b/opencl/CMakeLists.txt
  
  add_subdirectory(opencl-aot)
 diff -Nur a/sycl/CMakeLists.txt b/sycl/CMakeLists.txt
---- a/sycl/CMakeLists.txt	2026-09-18 00:00:00.000000000 -0700
-+++ b/sycl/CMakeLists.txt	2026-09-18 00:00:00.000000000 -0700
-@@ -170,7 +170,7 @@
+--- a/sycl/CMakeLists.txt	2026-11-29 20:38:42.777950045 -0800
++++ b/sycl/CMakeLists.txt	2026-11-29 20:38:42.777972604 -0800
+@@ -169,10 +169,10 @@
+     # e.g. when run LIT tests
      file(COPY ${OpenCL_INCLUDE_DIR}/CL DESTINATION ${SYCL_INCLUDE_BUILD_DIR})
  
 -    # Include OpenCL Headers into final bundle.
@@ -30,3 +31,4 @@ diff -Nur a/sycl/CMakeLists.txt b/sycl/CMakeLists.txt
 +    #        COMPONENT OpenCL-Headers)
    endif()
  endif()
+ 

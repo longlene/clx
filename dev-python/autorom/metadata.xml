@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription>
+    AutoROM downloads the Atari 2600 ROM set used by the Arcade Learning
+    Environment. Running it still requires accepting the ROM licence, which the
+    separate PyPI project AutoROM.accept-rom-license automates; that one is not
+    packaged here.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Farama-Foundation/AutoROM</remote-id>
+    <remote-id type="pypi">AutoROM</remote-id>
+  </upstream>
+</pkgmetadata>

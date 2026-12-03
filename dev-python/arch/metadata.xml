@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription>
+    arch provides univariate and multivariate GARCH models, bootstrap
+    confidence intervals, unit root tests and the multiple comparison tests
+    (Reality Check, SPA, StepM) of Kevin Sheppard's ARCH package for Python.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">bashtage/arch</remote-id>
+    <remote-id type="pypi">arch</remote-id>
+  </upstream>
+</pkgmetadata>

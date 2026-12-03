@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Stela boots macOS on an ordinary x86-64 PC: a UEFI boot program combines a
+    model of Mac mini (M2) hardware, an ahead-of-time and just-in-time
+    arm64e-to-x86-64 translator covering more than 3,000 AArch64 encodings,
+    drivers written in Rust, and a Metal driver that compiles AIR straight to
+    Mesa's NIR for NVIDIA GPUs.
+
+    This package installs upstream's prebuilt linux-x86_64 command line tool,
+    which prepares the USB stick an installed Stela system boots from
+    (stela setup). It carries a copy of the stela.efi boot image it writes to
+    the stick. Stela is under active development: expect slowness, and see
+    upstream's hardware table before trying it.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">tylertms/Stela</remote-id>
+  </upstream>
+</pkgmetadata>

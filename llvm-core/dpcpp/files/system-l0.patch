@@ -1,6 +1,6 @@
 diff -Nur a/sycl/tools/sycl-trace/CMakeLists.txt b/sycl/tools/sycl-trace/CMakeLists.txt
---- a/sycl/tools/sycl-trace/CMakeLists.txt	2025-10-09 13:35:26.000000000 -0700
-+++ b/sycl/tools/sycl-trace/CMakeLists.txt	2025-12-13 02:17:02.462249441 -0800
+--- a/sycl/tools/sycl-trace/CMakeLists.txt	2026-11-29 20:38:42.782467241 -0800
++++ b/sycl/tools/sycl-trace/CMakeLists.txt	2026-11-29 20:38:42.782558006 -0800
 @@ -11,15 +11,21 @@
  )
  
@@ -23,7 +23,7 @@ diff -Nur a/sycl/tools/sycl-trace/CMakeLists.txt b/sycl/tools/sycl-trace/CMakeLi
    )
  endif()
  
-@@ -45,7 +51,9 @@
+@@ -48,7 +54,9 @@
  
  # To get L0 loader
  if ("level_zero" IN_LIST SYCL_ENABLE_BACKENDS)

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    AWS Emulator serves the AWS APIs from one local HTTPS endpoint
+    (127.0.0.1:9297 by default, self-signed certificate), so software can be
+    developed and tested against S3, DynamoDB, SQS, IAM, STS and the rest of
+    the roughly 440 supported products without an AWS account. Point the AWS
+    CLI or an SDK at the endpoint with the usual environment variables; the
+    emulator keeps its resources in memory.
+
+    The binary mounts every service it knows, which makes it large (about
+    900 MB installed) and a full build expensive: the workspace has one
+    generated crate per AWS product plus the router, and needs some 25 GB of
+    build directory and a multi-core machine.
+
+    Usage telemetry is on by default and reports to AWS; disable it for a run
+    with --telemetry off, or durably through EMULATOR_TELEMETRY or the config
+    file. Requests also require SigV4 signatures by default (--auth on), with
+    the keys written to emulator_credentials under the emulator's home folder.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">aws/aws-emulator</remote-id>
+  </upstream>
+</pkgmetadata>

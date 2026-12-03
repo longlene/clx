@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription>
+    NVX is a micro-VM sandbox for running untrusted, agentic workloads under
+    hardware-enforced isolation. It is built on OpenVMM and boots Linux as its
+    guest.
+
+    This package builds and installs the nvx command line interface only. The
+    OpenVMM binary, the NVX Linux kernel and the Alpine, Ubuntu and Azure Linux
+    guest images are not built here: nvx looks them up in an NVX repository
+    checkout or an extracted NVX release, so as installed it needs '--root
+    PATH' naming one of those, and 'nvx download' fetches what is missing from
+    microsoft/nvx's GitHub releases with the host's curl, tar and git. Running
+    a microVM also needs read/write access to /dev/kvm (Linux/KVM) or
+    /dev/mshv (Linux/MSHV).
+  </longdescription>
+  <upstream>
+    <remote-id type="github">microsoft/nvx</remote-id>
+  </upstream>
+</pkgmetadata>

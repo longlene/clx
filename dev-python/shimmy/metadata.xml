@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription>
+    Shimmy provides API conversion layers so that environments from external
+    toolkits (the Arcade Learning Environment, DeepMind Control, OpenSpiel,
+    Gym) can be used through Gymnasium and PettingZoo. This release is the one
+    dev-python/tianshou pins; the backends other than ALE are not packaged.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Farama-Foundation/Shimmy</remote-id>
+    <remote-id type="pypi">Shimmy</remote-id>
+  </upstream>
+</pkgmetadata>

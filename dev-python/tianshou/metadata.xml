@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription>
+    Tianshou is a deep reinforcement learning library built on PyTorch. It
+    implements a large set of off- and on-policy algorithms over a collector,
+    a replay-buffer and a trainer abstraction that keeps the components
+    interchangeable, and covers multi-agent RL through PettingZoo, model-based
+    and offline RL.
+
+    The USE flags select the optional environment backends and tooling of
+    upstream's extras; the core library only needs PyTorch, Gymnasium and the
+    plain scientific stack.
+
+    Three backends cannot be satisfied in this tree yet, so enabling their
+    flags fails to resolve: atari (upstream pins ale-py ~=0.8.1, which
+    publishes no source distribution and whose C++ bindings require a pybind11
+    too old for Python 3.13+), envpool (EnvPool ships wheels only, none built
+    for Python 3.13+) and pybullet (not packaged). Every other flag resolves.
+  </longdescription>
+  <use>
+    <flag name="argparse">Install the dependencies of the command-line and configuration argument parsing</flag>
+    <flag name="atari">Support the Atari 2600 environments through ALE</flag>
+    <flag name="box2d">Support the Box2D environments, such as LunarLander</flag>
+    <flag name="classic-control">Support Gymnasium's classic control environments through pygame</flag>
+    <flag name="envpool">Support the C++ batched environments of EnvPool</flag>
+    <flag name="eval">Install the rliable-based offline evaluation and plotting tooling</flag>
+    <flag name="mujoco">Support the MuJoCo continuous-control environments</flag>
+    <flag name="pybullet">Support the PyBullet simulation environments</flag>
+    <flag name="robotics">Support the Gymnasium Robotics environments</flag>
+    <flag name="vizdoom">Support the ViZDoom first-person shooter environments</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">thu-ml/tianshou</remote-id>
+    <remote-id type="pypi">tianshou</remote-id>
+  </upstream>
+</pkgmetadata>

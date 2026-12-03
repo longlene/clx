@@ -1,0 +1,98 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DESCRIPTION="Run a 125B-parameter MoE model on a 12 GB+ NVIDIA or AMD GPU"
+HOMEPAGE="
+	https://github.com/Niko1221/Strata
+"
+# The engine's ggml (ggml-base + ggml-cpu) is vendored in
+# engine/third_party/strata-ggml (llama.cpp 3cf03257, see its UPSTREAM.md), so
+# unlike 0.2.13.x no llama.cpp snapshot is needed here.
+SRC_URI="
+	https://github.com/Niko1221/Strata/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
+"
+
+S="${WORKDIR}/Strata-${PV}/engine"
+MY_REPO="${WORKDIR}/Strata-${PV}"
+
+LICENSE="MIT"
+SLOT="0"
+KEYWORDS="~amd64"
+IUSE="cuda"
+# The ctest suite needs a real GPU (parity oracles, VRAM); the CUDA targets
+# also build internal parity/bench executables that need the toolkit.
+RESTRICT="test"
+
+RDEPEND="
+	cuda? ( dev-util/nvidia-cuda-toolkit )
+	dev-python/jinja2
+	dev-python/numpy
+	dev-python/pillow
+	dev-python/psutil
+	dev-python/regex
+	dev-python/requests
+	dev-python/textual
+	dev-python/tqdm
+	dev-python/pyyaml
+"
+DEPEND="
+	${RDEPEND}
+"
+BDEPEND="
+	dev-build/ninja
+	dev-python/cmake
+"
+
+inherit cmake
+
+src_prepare() {
+	cmake_src_prepare
+	# The project ships no install rules; add them for the user-facing
+	# binaries (this slim portage does not auto-apply files/*.patch).
+	eapply "${FILESDIR}/${P}-cmake-install.patch"
+}
+
+src_configure() {
+	local mycmakeargs=(
+		-DSTRATA_ENABLE_CUDA=$(usex cuda)
+		-DSTRATA_NATIVE_EXPERTS=ON
+		# On by default when tests/core is in the tree: it builds hundreds of
+		# parity/bench binaries, none of which RESTRICT=test would run.
+		-DSTRATA_BUILD_TESTS=OFF
+	)
+	# Developed on sm_120 (RTX 50); the CMake arch guard accepts >= 75
+	# (RTX 20/30/40/50 series; sm_60/70 need STRATA_EXPERIMENTAL_SM60).
+	if use cuda; then
+		mycmakeargs+=( -DCMAKE_CUDA_ARCHITECTURES="75;80;86;89;120" )
+	fi
+	cmake_src_configure
+}
+
+src_install() {
+	cmake_src_install
+
+	# The terminal (launcher + CLI + control packages), the API server, the
+	# chat client and the model-prep tools (Python); the CMake project ships
+	# no install rules for them. Since 0.2.14 they live under terminal/
+	# beside the engine/ build tree. The launcher lives in the share tree (the
+	# C++ engine binary owns /usr/bin/strata): it follows its own symlink
+	# to find strata.py one directory up.
+	insinto /usr/share/strata/bin
+	doins "${MY_REPO}/terminal/bin/strata"
+	# doins drops the exec bit
+	fperms +x usr/share/strata/bin/strata
+	insinto /usr/share/strata
+	doins "${MY_REPO}/terminal/strata.py" "${MY_REPO}/terminal/setup.py"
+	# chat.py moved into tools/ and ref/ is imported by tools/dsv41
+	local d
+	for d in strata_cli strata_control data bench tools serve ref; do
+		doins -r "${MY_REPO}/terminal/${d}"
+	done
+	dosym ../share/strata/bin/strata /usr/bin/strata-terminal
+	dodoc "${MY_REPO}/README.md"
+	# docs/ (incl. the paper/ subdir); this slim portage has no
+	# doinstalldocs, dodoc -r covers it.
+	dodoc -r "${MY_REPO}/docs"
+}

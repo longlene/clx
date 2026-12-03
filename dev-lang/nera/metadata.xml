@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    nera compiles Erlang source straight to a standalone native binary with
+    Cranelift, so the result starts in milliseconds and needs no BEAM
+    installation on the target machine. It keeps Erlang's lightweight
+    processes and message passing, ships its own stdlib and runtime embedded
+    in the compiler, and also provides a formatter, a project manager and a
+    language server.
+
+    Release 0.1.0 is experimental: Cowboy, TLS, distributed Erlang, hot
+    upgrades and Windows are not supported yet. Linking a compiled program
+    runs $CC (or cc), so a C toolchain is needed at build time of the user's
+    projects.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">processone/nera</remote-id>
+  </upstream>
+</pkgmetadata>

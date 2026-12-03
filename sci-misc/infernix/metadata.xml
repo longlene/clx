@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Infernix is a single-GPU inference engine for the Qwen3.8 model family,
+    including Qwen3.8-Flash-Next with experts offloaded to host memory. It
+    compiles its kernels for sm_120a (consumer Blackwell, RTX 5090) and needs
+    CUDA 13.4 or newer. Ships the CLI, an OpenAI-compatible server, a web-UI
+    launcher, and the perplexity and IQS-2 certification tools.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Wallawalla47/Infernix</remote-id>
+  </upstream>
+</pkgmetadata>
