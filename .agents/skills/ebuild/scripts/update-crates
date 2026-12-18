@@ -9,7 +9,9 @@ Never use `pycargoebuild -f -o` on an existing ebuild.
 
 Works for both new packages (inserts CRATES into the skeleton) and version
 bumps (replaces the existing lists). SRCDIR defaults to the directory
-containing Cargo.toml under /var/tmp/portage/<cat>/<P>/work/.
+containing Cargo.toml under <PORTAGE_TMPDIR>/portage/<cat>/<P>/work/ (that is
+/var/tmp/notmpfs/portage/... for packages listed in package.env with an env
+file that sets PORTAGE_TMPDIR).
 
 If the ebuild already has `inherit cargo` and ${CARGO_CRATE_URIS} in
 SRC_URI, `ebuild ... digest` runs automatically (downloads the crates).
@@ -25,12 +27,13 @@ Output JSON:
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-PORTAGE_TMP = "/var/tmp/portage"
+
 
 
 def out(obj, code=0):
@@ -42,14 +45,59 @@ def err(**kw):
     out({"status": "error", **kw}, 1)
 
 
+def pkg_dir(category, pf):
+    """<PORTAGE_TMPDIR>/portage/<category>/<PF>. package.env can move a build off
+    the tmpfs (here: /var/tmp/notmpfs for the packages that do not fit it), so
+    ask portage rather than guessing; an exported PORTAGE_TMPDIR wins, as it
+    does for portage itself."""
+    tmpdir = os.environ.get("PORTAGE_TMPDIR", "").strip()
+    if not tmpdir:
+        try:
+            import portage
+            settings = portage.config()
+            settings.setcpv(f"{category}/{pf}")   # wants a full "cat/name-PV(-rN)"
+            tmpdir = settings["PORTAGE_TMPDIR"].strip()
+        except Exception:
+            tmpdir = ""
+    return Path(tmpdir or "/var/tmp") / "portage" / category / pf
+
+
 def find_srcdir(category, pf):
-    work = Path(PORTAGE_TMP) / category / pf / "work"
+    work = pkg_dir(category, pf) / "work"
     if not work.is_dir():
         err(message=f"workdir missing: {work} — run scaffold (digest+unpack) first")
     for d in sorted(work.iterdir()):
         if d.is_dir() and (d / "Cargo.toml").exists():
             return d
     err(message=f"no directory with Cargo.toml under {work}")
+
+
+def _bin_member_dirs(srcdir, pkgname):
+    """Workspace members that build a binary — where to run pycargoebuild when
+    it refuses the workspace root. Members whose `[[bin]] name` is the package
+    name come first, then the rest in path order."""
+    exact, other = [], []
+    skip = {"target", "vendor", "node_modules", ".git"}
+    for root, dirs, files in os.walk(srcdir):
+        here = Path(root)
+        rel = here.relative_to(srcdir)
+        if rel.parts and (rel.parts[0] in skip or len(rel.parts) > 4):
+            dirs[:] = []
+            continue
+        dirs[:] = sorted(d for d in dirs if d not in skip)
+        if here == srcdir or "Cargo.toml" not in files:
+            continue
+        try:
+            text = (here / "Cargo.toml").read_text(errors="ignore")
+        except OSError:
+            continue
+        if "[[bin]]" not in text:
+            continue
+        if re.search(r'^\s*name\s*=\s*"%s"\s*$' % re.escape(pkgname), text, re.M):
+            exact.append(str(rel))
+        else:
+            other.append(str(rel))
+    return exact + other
 
 
 def main():
@@ -63,9 +111,12 @@ def main():
         err(message=f"no such ebuild: {ebuild}")
     pf = ebuild.stem
     category = ebuild.parent.parent.name
+    name = ebuild.parent.name
     srcdir = Path(sys.argv[2]) if len(sys.argv) == 3 else find_srcdir(category, pf)
 
     tmp = Path(f"/tmp/crates-{pf}.ebuild")
+    # pycargoebuild refuses to overwrite, and this name is reused across runs.
+    tmp.unlink(missing_ok=True)
     r = subprocess.run(["pycargoebuild", "-o", str(tmp), str(srcdir)],
                        capture_output=True, text=True)
     if r.returncode != 0 and "workspace root" in (r.stdout + r.stderr):
@@ -73,7 +124,6 @@ def main():
         # `cargo_src_install --path ./X` names the right one; otherwise
         # try the conventional crates/ locations.
         text = Path(ebuild).read_text()
-        name = ebuild.parent.name
         candidates = re.findall(r"--path\s+\.?/?(\S+)", text)
         candidates += [f"crates/{name}-cli", f"crates/{name}"]
         crates_dir = srcdir / "crates"
@@ -81,6 +131,10 @@ def main():
             candidates += sorted(
                 str(d.relative_to(srcdir)) for d in crates_dir.iterdir()
                 if (d / "Cargo.toml").exists())
+        # Repos that do not use a crates/ directory (core/router for
+        # aws-emulator) are found by the member that declares the binary.
+        candidates += _bin_member_dirs(srcdir, name)
+        candidates = [c for c in dict.fromkeys(candidates) if c]
         for cand in candidates:
             member = srcdir / cand
             if (member / "Cargo.toml").exists():

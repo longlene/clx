@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<use>
+		<flag name='azure-content-safety'>Support for the azure-ai-contentsafety-1.0.0, pathvalidate-3.3.1 integration.</flag>
+		<flag name='bedrock'>Support for the boto3-1.39.0 integration.</flag>
+		<flag name='openai'>Support for the openai-1.99.3 integration.</flag>
+		<flag name='watsonx'>Support for the ibm-watsonx-ai-1.3.0 integration.</flag>
+	</use>
+	<upstream>
+		<remote-id type='github'>mozilla-ai/any-guardrail</remote-id>
+		<remote-id type='pypi'>any-guardrail</remote-id>
+	</upstream>
+</pkgmetadata>

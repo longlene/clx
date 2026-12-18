@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    ACLSHMEM, the OpenSHMEM-style communication layer for Ascend device
+    kernels.  Besides libshmem it installs the device-side headers under
+    &lt;prefix&gt;/src, which accelerator transports compile against together
+    with the CANN Bisheng compiler.  The library reaches the ACL runtime,
+    hcomm and the RDMA agent through dlopen, so the CANN toolkit has to be
+    present at run time.  The Python wheel, the MPI bootstrap and the examples
+    are not built.
+  </longdescription>
+  <use>
+    <flag name="ascend950">Build for the Ascend 950 SoC (UDMA, hcomm-backed
+      symmetric memory); without it the library targets the Atlas A2/A3
+      generation</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">hicann/shmem</remote-id>
+  </upstream>
+</pkgmetadata>

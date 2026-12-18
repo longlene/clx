@@ -7,9 +7,10 @@
   </maintainer>
   <use>
     <flag name="openvino">Enable inference via <pkg>sci-ml/openvino</pkg></flag>
+    <flag name="rdma">Enable the RDMA (RoCE/InfiniBand via <pkg>sys-cluster/rdma-core</pkg>) transport in the RPC backend</flag>
     <flag name="rocm">Enable the ROCm/HIP GPU backend</flag>
   </use>
   <upstream>
-    <remote-id type="github">ggerganov/ggml</remote-id>
+    <remote-id type="github">ggml-org/ggml</remote-id>
   </upstream>
 </pkgmetadata>

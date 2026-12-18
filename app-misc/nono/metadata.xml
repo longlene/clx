@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<longdescription lang="en">
+		nono is an agent runtime security tool providing kernel-enforced
+		sandboxing (Landlock/seccomp) for AI coding agents and their tools:
+		per-tool ephemeral sandboxes with explicit file, network, and
+		credential permissions, proxy-based credential injection, Sigstore
+		based skill attestation and trust policies, tamper-evident
+		cryptographic audit logs, and atomic file rollbacks.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">nolabs-ai/nono</remote-id>
+	</upstream>
+</pkgmetadata>

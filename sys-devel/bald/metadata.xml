@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Bald is a drop-in linker for ELF, Mach-O, PE/COFF and WebAssembly that
+    supports incremental linking.
+
+    This ebuild installs the multi-format driver as /usr/bin/bald and does not
+    install any ld.* names, because how Bald is reached is deliberately
+    per-invocation: Clang takes --ld-path=/usr/bin/bald, GCC targeting ELF
+    wants a directory on -B holding an ld (or ld.bfd, for GNU ld semantics)
+    that points at Bald, and WebAssembly links take -fuse-ld=/usr/bin/bald.
+
+    The per-format builds (bald-elf, bald-macho, bald-pe, bald-wasm) and the
+    workspace's internal tools are not installed.
+
+    Known limitation: LTO links do not work yet. Bald looks for its plugin by
+    asking the driver (clang -print-file-name=LLVMgold.so, gcc
+    -print-file-name=liblto_plugin.so) or by probing /usr/lib/llvm-MAJOR/lib,
+    none of which match where Gentoo installs them, so a link that carries LTO
+    objects stops with "no linker plugin found" -- including GCC's, where GCC
+    does pass -plugin with a valid path. Links without LTO are unaffected.
+  </longdescription>
+  <use>
+    <flag name="llvm">Build the LLVM LTO helper, so links carrying LLVM bitcode (for example -flto) work; needs <pkg>llvm-core/llvm</pkg> at build time and its libLLVM at run time</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">kevinheavey/bald</remote-id>
+  </upstream>
+</pkgmetadata>

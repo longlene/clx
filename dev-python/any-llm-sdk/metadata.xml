@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<use>
+		<flag name='azure'>Support for the azure-ai-inference integration.</flag>
+		<flag name='azureanthropic'>Support for the anthropic integration.</flag>
+		<flag name='bedrock'>Support for the boto3 integration.</flag>
+		<flag name='cerebras'>Support for the cerebras-cloud-sdk-1.23.0 integration.</flag>
+		<flag name='cohere'>Support for the cohere-7.0.5 integration.</flag>
+		<flag name='fireworks'>Support for the fireworks-ai-1.2.0 integration.</flag>
+		<flag name='gemini'>Support for the google-cloud-storage, google-genai-2.17.0 integration.</flag>
+		<flag name='groq'>Support for the groq-0.26.0 integration.</flag>
+		<flag name='lmstudio'>Support for the lmstudio-1.5.0 integration.</flag>
+		<flag name='mistral'>Support for the mistralai-2.4.2 integration.</flag>
+		<flag name='ollama'>Support for the ollama-0.6.0 integration.</flag>
+		<flag name='otari'>Support for the otari integration.</flag>
+		<flag name='platform'>Support for the any-llm-platform-client-0.3.0, opentelemetry-exporter-otlp-proto-http-1.30.0, opentelemetry-sdk-1.30.0 integration.</flag>
+		<flag name='sagemaker'>Support for the boto3 integration.</flag>
+		<flag name='sarvam'>Support for the sarvamai integration.</flag>
+		<flag name='tinfoil'>Support for the tinfoil integration.</flag>
+		<flag name='together'>Support for the together integration.</flag>
+		<flag name='typesafe'>Support for the typesafe-sdk integration.</flag>
+		<flag name='vertexai'>Support for the google-cloud-storage, google-genai-1.70.0 integration.</flag>
+		<flag name='vertexaianthropic'>Support for the anthropic integration.</flag>
+		<flag name='watsonx'>Support for the ibm-watsonx-ai integration.</flag>
+		<flag name='xai'>Support for the xai-sdk-1.6.0 integration.</flag>
+	</use>
+	<upstream>
+		<remote-id type='github'>mozilla-ai/any-llm</remote-id>
+		<remote-id type='pypi'>any-llm-sdk</remote-id>
+	</upstream>
+</pkgmetadata>

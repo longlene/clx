@@ -1,0 +1,20 @@
+--- a/agent.py
++++ b/agent.py
+@@ -13,6 +13,7 @@
+ 
+ from kit.helpers import HELLO, MAX_PROMPT, config, nudge, system_prompt, turn_note
+ 
++load_dotenv("/etc/open-cascade/.env")  # installed system config, before the one next to the script
+ load_dotenv(Path(__file__).parent / ".env")  # this repo's .env only: never one in a folder above it
+ CFG = config(os.environ)
+ log = logging.getLogger("open-cascade")
+--- a/web/server.py
++++ b/web/server.py
+@@ -22,6 +22,7 @@
+ sys.path.insert(0, str(Path(__file__).parent.parent))
+ from kit.helpers import LOCAL_URL, MAX_PROMPT
+ 
++load_dotenv("/etc/open-cascade/.env")  # installed system config, before the one next to the repo
+ load_dotenv(Path(__file__).parent.parent / ".env")  # this repo's .env only: never one in a folder above it
+ # The browser's address for the room server; inside docker LIVEKIT_URL names the container instead.
+ PUBLIC_URL = os.environ.get("LIVEKIT_PUBLIC_URL") or os.environ.get("LIVEKIT_URL", "ws://127.0.0.1:7880")

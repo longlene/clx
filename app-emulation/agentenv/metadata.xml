@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">kvcache-ai/AgentENV</remote-id>
+  </upstream>
+  <use>
+    <flag name="qpl">Enable Intel Query Processing Library acceleration for the
+      overlaybd compression path</flag>
+  </use>
+  <longdescription lang="en">
+AgentENV (AENV) runs large fleets of isolated agent environments on
+Firecracker microVMs, with copy-on-write ublk block devices, sub-second
+memory and filesystem snapshots, and snapshots that persist to S3-compatible
+object storage.
+
+This package builds the Rust side of the repository and installs the node
+server as agentenv-server (upstream names the binary "server"), the aenv
+command line client, the uvm-ublk and uvm-ublk-daemon storage daemons and the
+aenv-snapshot-image helper. Configuration is read from /etc/aenv/config.toml,
+seeded from the upstream default.toml; AENV_CONFIG_PATH overrides it. Data
+lives under /var/lib/aenv.
+
+Not included: the Go components under services/ (the scheduler, the gateway
+and the aenv-compose-plan compose planner the CLI expects next to itself),
+which need a Go toolchain and are built by upstream's own Dockerfiles, and the
+runtime helpers upstream's install script downloads rather than builds, namely
+Firecracker, the guest kernel and rootfs images, overlaybd and buildkit's
+buildctl. Running a server also needs a host with KVM (or PVM) and the ublk
+kernel module loaded.
+  </longdescription>
+</pkgmetadata>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<longdescription lang="en">
+		sanotts is the inference runtime for sanoTTS, a family of tiny
+		neural text-to-speech models (294k to 2.27M parameters) that run
+		plain numpy: the heart voice at 888k parameters, heart-nano at
+		104k, twelve ~110k nano voices across ten languages, and
+		en-hfc-26k, a 26,435-parameter (53 KB) English voice. Streaming
+		low-latency synthesis, on-demand voice download, and a built-in
+		G2P frontend. Upstream also offers opt-in phonemizer extras
+		(espeak-ng via phonemizer-fork/espeakng-loader, and piper-tts
+		for the piper-espeak nano voices); those Python packages are not
+		packaged in this tree yet, so the extras are unavailable here.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">sanotts</remote-id>
+		<remote-id type="github">Ampixa/sanoTTS</remote-id>
+	</upstream>
+</pkgmetadata>

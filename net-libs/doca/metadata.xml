@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Subset of the NVIDIA DOCA SDK built from the published Ubuntu packages:
+    doca-common, doca-verbs and doca-gpunetio, installed under the vendor
+    prefix /opt/mellanox/doca together with their headers, static archives and
+    pkg-config files. doca-verbs is what lets an accelerator kernel own a
+    RoCEv2 queue pair on a ConnectX NIC; doca-gpunetio adds the CUDA device
+    side helpers. The rest of the SDK (flow, eth, compress, DPA toolchain,
+    samples, OFED) is not packaged.
+  </longdescription>
+  <use>
+    <flag name="gpunetio">Install libdoca_gpunetio and its CUDA device
+      headers, which need libcuda.so.1 from the NVIDIA driver at runtime</flag>
+  </use>
+  <upstream>
+    <maintainer status="active">
+      <email>networking-support@nvidia.com</email>
+      <name>NVIDIA Networking Support</name>
+    </maintainer>
+    <doc lang="en">https://docs.nvidia.com/doca/</doc>
+  </upstream>
+</pkgmetadata>

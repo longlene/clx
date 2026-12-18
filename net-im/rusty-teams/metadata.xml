@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Rusty Teams is a native Microsoft Teams client written in Rust. It
+    signs in through a Teams web page in your own browser, never sees
+    your password and keeps a local cache, so chats open instantly and
+    stay readable offline. Chats, channels, meetings and calls with
+    video and screen sharing. Needs a Chromium- or Firefox-based
+    browser for the Teams session.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">danieldaeschle/rusty-teams</remote-id>
+  </upstream>
+</pkgmetadata>

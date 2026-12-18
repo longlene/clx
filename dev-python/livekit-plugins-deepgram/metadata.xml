@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+A LiveKit Agents plugin that transcribes incoming audio with Deepgram's streaming speech recognition.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">livekit-plugins-deepgram</remote-id>
+    <remote-id type="github">livekit/agents</remote-id>
+  </upstream>
+</pkgmetadata>

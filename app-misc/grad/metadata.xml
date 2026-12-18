@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    grad is an open-source post-training stack for building task-specific
+    models: a CLI to manage training jobs and recipes that turn production
+    traces into small, specialised models.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Gradiated/grad</remote-id>
+  </upstream>
+</pkgmetadata>

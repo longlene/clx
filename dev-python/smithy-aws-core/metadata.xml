@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">smithy-lang/smithy-python</remote-id>
+    <remote-id type="pypi">smithy-aws-core</remote-id>
+  </upstream>
+  <use>
+    <flag name="checksums">Pull in dev-python/smithy-aws-checksums</flag>
+    <flag name="eventstream">Pull in dev-python/smithy-aws-event-stream</flag>
+    <flag name="json">Pull in dev-python/smithy-json for the JSON serde</flag>
+    <flag name="xml">Pull in dev-python/smithy-xml for the XML serde</flag>
+  </use>
+  <longdescription lang="en">
+smithy-aws-core is part of the smithy-python monorepo, which provides the Python
+runtime and code generation support for the Smithy interface definition
+language. Packages from that repository are published to PyPI separately
+and are packaged separately here as well.
+  </longdescription>
+</pkgmetadata>

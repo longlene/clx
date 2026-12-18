@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    MFlashKV lets accelerator kernels read and write 4 KiB blocks on an NVMe
+    SSD. Each IoLink owns one NVMe I/O queue pair; applications group requests
+    by link and enqueue two stages on a native stream, so the accelerator
+    issues the first wave during submit and drains the batch during finish.
+    The CUDA backend drives a local NVMe queue or a RoCEv2 RC queue pair
+    through DOCA GPUNetIO, the Ascend backend drives a dedicated UDMA queue on
+    an Ascend 950 AIV. The SSD side is served by the out-of-tree
+    mflashkv_target.ko module, which is not installed by this package; only
+    its userspace control helpers are.
+  </longdescription>
+  <use>
+    <flag name="ascend">Build the Ascend 950 AIV backend (needs CANN with
+      Bisheng and ACLSHMEM)</flag>
+    <flag name="doca">Add RoCEv2 links through DOCA GPUNetIO instead of
+      building the CUDA backend with local NVMe access only</flag>
+    <flag name="examples">Install the block I/O read and write examples</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">MiniMax-AI/MFlashKV</remote-id>
+  </upstream>
+</pkgmetadata>

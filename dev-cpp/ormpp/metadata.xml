@@ -6,6 +6,7 @@
     <name>loong0</name>
   </maintainer>
   <use>
+    <flag name="async">Pull in asio, async_simple and cinatra needed by the coroutine-based async headers</flag>
     <flag name="mariadb">Enable MariaDB database backend</flag>
     <flag name="mysql">Enable MySQL database backend</flag>
     <flag name="postgres">Enable PostgreSQL database backend</flag>

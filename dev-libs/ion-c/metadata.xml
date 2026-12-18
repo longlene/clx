@@ -6,6 +6,19 @@
     <name>loong0</name>
   </maintainer>
   <upstream>
-    <remote-id type="github">amzn/ion-c</remote-id>
+    <remote-id type="github">amazon-ion/ion-c</remote-id>
   </upstream>
+  <longdescription lang="en">
+ion-c is the C implementation of the Amazon Ion data notation, providing a
+streaming reader and writer, a binary and text coder, an extractor API and the
+bundled decNumber decimal library (installed as libdecNumber).
+
+Version note: this package tracks the 1.1.x line, which is what upstream
+actually releases - v1.1.7 shipped in December 2026 while the v1.4.0 tag sits
+on a commit from February 2021. GitHub's releases/latest endpoint ranks
+v1.4.0 above it by version number, so tooling that trusts it will pick the
+2021 snapshot; do not "bump" back to 1.4.0. Note also that upstream does not
+bump project(VERSION) with each tag, so the shared library keeps the soname
+libionc.so.1.1.3 regardless of the release it was cut from.
+  </longdescription>
 </pkgmetadata>

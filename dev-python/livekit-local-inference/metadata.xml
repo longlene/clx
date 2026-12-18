@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    LiveKit's on-device inference runtime: it carries the compiled turn
+    detection and text-to-speech models and exposes them to LiveKit Agents
+    through a native extension, so those two stages need no cloud service.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">livekit-local-inference</remote-id>
+  </upstream>
+</pkgmetadata>

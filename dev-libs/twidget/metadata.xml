@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Renderers for the HTML widgets Telegram messages carry, built on a fork of
+    litehtml with the Gumbo parser. TwidgetCore is the portable C++20 renderer;
+    this package builds it with the Qt (QPainter) backend for desktop hosts. The
+    sandbox, validator and JavaScript bundles live in widget-sandbox, whose
+    release is fetched alongside as a build-time source.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">TelegramMessenger/twidget</remote-id>
+  </upstream>
+</pkgmetadata>

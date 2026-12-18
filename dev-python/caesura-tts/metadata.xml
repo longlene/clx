@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Caesura is a text-to-speech front end that adds disfluencies - filler
+    words, pauses and a liveliness dial - so synthesised speech sounds like a
+    person talking rather than a reader.
+
+    The package ships only code and a small silence-code table. The model
+    weights are fetched from Hugging Face at run time (manifestro/caesura-0.6B
+    plus Kyutai's Mimi audio codec, CC-BY-4.0) and are not part of this
+    ebuild's sources, so the first run needs network access or a pre-populated
+    HF cache. g2p_en looks up the CMU Pronouncing Dictionary through NLTK,
+    which also downloads its data on demand (nltk.download("cmudict")).
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Manifestro/caesura</remote-id>
+    <remote-id type="pypi">caesura-tts</remote-id>
+  </upstream>
+</pkgmetadata>

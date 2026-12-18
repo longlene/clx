@@ -1,0 +1,17 @@
+NVIDIA DOCA Software License
+
+The DOCA packages redistributed by this ebuild ship only the following notice
+in their copyright metadata; the full agreement is published by NVIDIA as the
+"DOCA Software License Agreement" and is accepted when downloading the SDK
+from https://developer.nvidia.com/doca-downloads.
+
+    Copyright (c) 2021-2024 NVIDIA CORPORATION & AFFILIATES, ALL RIGHTS
+    RESERVED.
+
+    This software product is a proprietary product of NVIDIA CORPORATION &
+    AFFILIATES (the "Company") and all right, title, and interest in and to
+    the software product, including all associated intellectual property
+    rights, are and shall remain exclusively with the Company.
+
+    This software product is governed by the End User License Agreement
+    provided with the software product.

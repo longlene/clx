@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    A coding agent that keeps its decisions, and its own context, in the model:
+    a single bash tool, a small prompt, and a terminal UI that shows the session
+    as the model sees it. Published on PyPI as freehand-ai because the name
+    freehand is taken; the command, the import package and the harness are all
+    called freehand.
+  </longdescription>
+  <use>
+    <flag name="copilot">Enable the GitHub Copilot provider through microsoft-copilot-sdk</flag>
+    <flag name="vertex">Enable the Google Vertex AI provider through google-auth</flag>
+  </use>
+  <upstream>
+    <remote-id type="pypi">freehand-ai</remote-id>
+    <remote-id type="github">microsoft/FreeHand</remote-id>
+    <bugs-to>https://github.com/microsoft/FreeHand/issues</bugs-to>
+  </upstream>
+</pkgmetadata>

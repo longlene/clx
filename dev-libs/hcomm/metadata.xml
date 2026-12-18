@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    The published HCCP headers of the CANN hcomm component, which describe the
+    queue-pair, opcode and async-context interfaces used to talk to an Ascend
+    RDMA engine.
+    Accelerator-side transports such as MFlashKV's Ascend backend compile
+    against them; the hcomm library itself is delivered inside the CANN
+    toolkit, so this package installs headers only.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">hicann/hcomm</remote-id>
+  </upstream>
+</pkgmetadata>

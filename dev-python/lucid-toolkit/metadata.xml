@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Lucid performs abliteration and other low-rank subspace behavioural
+    realignments on LLMs: it captures activations, derives refusal or other
+    directions, edits or bakes the weights, and evaluates the result. The
+    core only needs numpy and jinja2; model loading, inference backends and
+    search are all opt-in through the USE flags below, which mirror the
+    upstream pip extras (search maps to optuna).
+  </longdescription>
+  <use>
+    <flag name="bnb">Load 4-bit quantised models through <pkg>sci-ml/bitsandbytes</pkg></flag>
+    <flag name="fp8">Read and write FP8 tensors through <pkg>dev-python/ml-dtypes</pkg></flag>
+    <flag name="gguf">Work with GGUF checkpoints through <pkg>dev-python/gguf</pkg></flag>
+    <flag name="hf">Run download, edit and upload jobs against the Hugging Face Hub through <pkg>sci-ml/huggingface_hub</pkg></flag>
+    <flag name="optuna">Drive hyper-parameter search with <pkg>dev-python/optuna</pkg> (upstream's "search" extra)</flag>
+    <flag name="plot">Plot ablation sweeps and evaluation results with <pkg>dev-python/matplotlib</pkg></flag>
+    <flag name="torch">Use the PyTorch backend: load and edit models with <pkg>sci-ml/pytorch</pkg> and <pkg>sci-ml/transformers</pkg></flag>
+    <flag name="vllm">Serve and probe models through the <pkg>sci-ml/vllm</pkg> inference engine</flag>
+    <flag name="yaml">Read and write YAML job and configuration files with <pkg>dev-python/pyyaml</pkg></flag>
+  </use>
+  <upstream>
+    <remote-id type="github">fakerybakery/lucid</remote-id>
+    <remote-id type="pypi">lucid-toolkit</remote-id>
+  </upstream>
+</pkgmetadata>

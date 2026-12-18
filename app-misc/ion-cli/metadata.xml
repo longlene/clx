@@ -6,6 +6,6 @@
     <name>loong0</name>
   </maintainer>
   <upstream>
-    <remote-id type="github">amzn/ion-cli</remote-id>
+    <remote-id type="github">amazon-ion/ion-cli</remote-id>
   </upstream>
 </pkgmetadata>

@@ -1,0 +1,16 @@
+--- a/src/cfg.rs
++++ b/src/cfg.rs
+@@ -1467,6 +1467,13 @@
+     }
+ 
+     fn default_config_path() -> PathBuf {
++        // Gentoo: CARGO_MANIFEST_DIR points at the build directory, which is
++        // gone by the time the binary runs. Prefer the packaged system
++        // configuration, the same path the aenv-snapshot-image helper uses.
++        let system = PathBuf::from("/etc/aenv/config.toml");
++        if system.exists() {
++            return system;
++        }
+         PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+             .join("config")
+             .join("default.toml")

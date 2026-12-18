@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    A framework for realtime voice agents: it joins a LiveKit room, runs voice
+    activity detection and turn detection over the incoming audio, passes the
+    speech to a speech-to-text provider, the text to a language model and the
+    reply back through a text-to-speech provider, with interruption handling
+    and job scheduling.  Providers come from plugin packages such as
+    livekit-plugins-openai and livekit-plugins-silero.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">livekit-agents</remote-id>
+    <remote-id type="github">livekit/agents</remote-id>
+  </upstream>
+  <use>
+    <flag name="codecs">Pull in the audio codec support the STT and TTS
+      plugins ask for</flag>
+    <flag name="images">Pull in image handling for vision-capable model
+      plugins</flag>
+    <flag name="openai">Depend on dev-python/livekit-plugins-openai</flag>
+    <flag name="silero">Depend on dev-python/livekit-plugins-silero for local
+      voice activity detection</flag>
+  </use>
+</pkgmetadata>

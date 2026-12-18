@@ -736,7 +736,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="${DEPEND}
-	sci-misc/llama-cpp
+	sci-ml/llama-cpp
 "
 BDEPEND="
 	dev-libs/protobuf

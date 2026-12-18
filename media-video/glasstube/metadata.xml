@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    GlassTube is a desktop YouTube client for KDE Plasma: C++ with Qt Widgets,
+    playback through libmpv, and YouTube's data (home feed, subscriptions,
+    comments, likes) from SmartTube's MediaServiceCore running on a desktop Java
+    VM instead of a web page. Searchable transcripts, timed notes, SponsorBlock,
+    Return YouTube Dislike and downloads through yt-dlp.
+
+    The application itself is built from source here. Its engine is Kotlin built
+    by Gradle 8 against the Android SDK's platform 35 (compile only), neither of
+    which is packaged, so the ebuild installs upstream's own build of the engine
+    from the release archive; the engine is plain Java, so the same jars work on
+    every architecture. Downloads and stream resolution use the system yt-dlp
+    (with its deno USE flag, which YouTube's signature challenges need) rather
+    than the copies upstream bundles.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">musabalbahry/glasstube</remote-id>
+  </upstream>
+</pkgmetadata>

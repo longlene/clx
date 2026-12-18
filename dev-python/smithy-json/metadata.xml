@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">smithy-lang/smithy-python</remote-id>
+    <remote-id type="pypi">smithy-json</remote-id>
+  </upstream>
+  <longdescription lang="en">
+smithy-json is part of the smithy-python monorepo, which provides the Python
+runtime and code generation support for the Smithy interface definition
+language. Packages from that repository are published to PyPI separately
+and are packaged separately here as well.
+  </longdescription>
+</pkgmetadata>

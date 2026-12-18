@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<use>
+		<flag name="boxd">Run code-execution sandboxes on boxd's hosted machines (sandbox_provider: boxd).</flag>
+		<flag name="fsspec">Enable the generic files backend, which reaches any filesystem an fsspec implementation is installed for.</flag>
+		<flag name="kms">Use AWS KMS as the source of trace-content data keys.</flag>
+		<flag name="metrics">Serve Prometheus metrics at /metrics.</flag>
+		<flag name="ocr">Extract text from images and scanned PDFs locally with RapidOCR instead of asking a vision model.</flag>
+		<flag name="redis">Share the rate-limit store across gateway processes through Redis.</flag>
+		<flag name="s3">Store attached files in S3 or an S3-compatible object store.</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">mozilla-ai/otari</remote-id>
+	</upstream>
+</pkgmetadata>

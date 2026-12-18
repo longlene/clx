@@ -49,7 +49,6 @@ import sys
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
-PORTAGE_TMP = "/var/tmp/portage"
 
 # ANSI helpers (only applied when actually writing a colour summary)
 _G = "\033[32m"   # green
@@ -156,6 +155,23 @@ def normalize_atom(atom):
     return a
 
 
+def pkg_dir(category, pf):
+    """<PORTAGE_TMPDIR>/portage/<category>/<PF>. package.env can move a build off
+    the tmpfs (here: /var/tmp/notmpfs for the packages that do not fit it), so
+    ask portage rather than guessing; an exported PORTAGE_TMPDIR wins, as it
+    does for portage itself."""
+    tmpdir = os.environ.get("PORTAGE_TMPDIR", "").strip()
+    if not tmpdir:
+        try:
+            import portage
+            settings = portage.config()
+            settings.setcpv(f"{category}/{pf}")   # wants a full "cat/name-PV(-rN)"
+            tmpdir = settings["PORTAGE_TMPDIR"].strip()
+        except Exception:
+            tmpdir = ""
+    return Path(tmpdir or "/var/tmp") / "portage" / category / pf
+
+
 def main():
     args = sys.argv[1:]
     if any(a in ("-h", "--help") for a in args):
@@ -197,7 +213,7 @@ def main():
             result["log_tail"] = log.read_text().splitlines()[-60:]
         else:
             result["install"] = "pass"
-            image = Path(PORTAGE_TMP) / category / pf / "image"
+            image = pkg_dir(category, pf) / "image"
             files = []
             for root, _dirs, fnames in os.walk(image):
                 for f in fnames:

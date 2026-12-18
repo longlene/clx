@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<longdescription lang="en">
+		Infino is a serverless search engine that runs full-text (BM25),
+		vector and hybrid searches plus SQL over a single copy of the data
+		in plain Parquet files, on object storage or local disk. It is
+		built on DataFusion with a custom Lucene-compatible BM25 scorer
+		and claims to be about twice as fast as Lucene at trillion-row
+		scale. This package provides the Python bindings (a pyo3 extension
+		module over the Rust core).
+	</longdescription>
+	<upstream>
+		<remote-id type="github">infino-ai/infino</remote-id>
+		<remote-id type="pypi">infino</remote-id>
+	</upstream>
+</pkgmetadata>

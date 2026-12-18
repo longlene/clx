@@ -22,7 +22,7 @@ BDEPEND="
 	dev-python/cython[${PYTHON_USEDEP}]
 "
 DEPEND="
-	sci-misc/llama-cpp
+	sci-ml/llama-cpp
 	sci-ml/ggml
 "
 RDEPEND="${DEPEND}"

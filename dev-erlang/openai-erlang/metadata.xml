@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    A pure Erlang/OTP SDK for the OpenAI API.  It covers the Responses and Chat
+    Completions endpoints plus streaming, tool calling, audio and image APIs,
+    and talks to the service over gun without any HTTP client wrapper.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">scalicon/openai-erlang</remote-id>
+  </upstream>
+</pkgmetadata>

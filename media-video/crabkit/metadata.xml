@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    crabkit is a WebRTC media server (SFU) that speaks LiveKit's protocol: the
+    same config file, CLI flags, ports, tokens, signalling, Twirp API and
+    webhooks as livekit-server, so existing clients, backends and workers can
+    keep running against it. It runs one io_uring runtime per core and uses the
+    sans-IO str0m library for WebRTC.
+  </longdescription>
+  <use>
+    <flag name="snmalloc">Use <pkg>dev-libs/snmalloc</pkg> as the global allocator instead of mimalloc</flag>
+    <flag name="jemalloc">Use <pkg>dev-libs/jemalloc</pkg> as the global allocator instead of mimalloc</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">sockudo/crabkit</remote-id>
+  </upstream>
+</pkgmetadata>

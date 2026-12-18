@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    PlasmaPods shows AirPods battery levels, noise control and listening
+    profiles in the KDE Plasma 6 panel. A native Rust user service talks to
+    the AirPods over Bluetooth and exposes them to the Plasma plasmoid via
+    D-Bus.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Lucenx9/PlasmaPods</remote-id>
+  </upstream>
+</pkgmetadata>

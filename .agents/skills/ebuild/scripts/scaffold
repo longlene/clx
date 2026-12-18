@@ -10,7 +10,8 @@ New mode (action=new):
   1. Write a minimal skeleton ebuild (GitHub or PyPI flavour) — skipped if
      the ebuild file already exists, so re-running is safe.
   2. `ebuild ... digest` (downloads the tarball).
-  3. `ebuild ... unpack` (extracts to /var/tmp/portage/.../work/).
+  3. `ebuild ... unpack` (extracts to <PORTAGE_TMPDIR>/portage/.../work/, which
+     is /var/tmp/notmpfs/portage/... for packages redirected by package.env).
   4. Inspect the source: build system, S override, pyproject facts,
      license files, bundled deps. Auto-inserts the S= line and fixes
      DISTUTILS_USE_PEP517 in skeletons it wrote itself.
@@ -36,13 +37,13 @@ Output: one JSON object. Key fields:
 
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 DEFAULT_OVERLAY = "/usr/local/portage"
-PORTAGE_TMP = "/var/tmp/portage"
 
 PEP517_MAP = {
     "hatchling.build": "hatchling",
@@ -294,6 +295,23 @@ def suggest_s(srcdir_name, name, version, j):
     return f'S="${{WORKDIR}}/{s}"'
 
 
+def pkg_dir(category, pf):
+    """<PORTAGE_TMPDIR>/portage/<category>/<PF>. package.env can move a build off
+    the tmpfs (here: /var/tmp/notmpfs for the packages that do not fit it), so
+    ask portage rather than guessing; an exported PORTAGE_TMPDIR wins, as it
+    does for portage itself."""
+    tmpdir = os.environ.get("PORTAGE_TMPDIR", "").strip()
+    if not tmpdir:
+        try:
+            import portage
+            settings = portage.config()
+            settings.setcpv(f"{category}/{pf}")   # wants a full "cat/name-PV(-rN)"
+            tmpdir = settings["PORTAGE_TMPDIR"].strip()
+        except Exception:
+            tmpdir = ""
+    return Path(tmpdir or "/var/tmp") / "portage" / category / pf
+
+
 def digest_unpack_inspect(ebuild, category, pf, name, version, j, result, notes):
     """Shared tail of both modes: digest, unpack, pick srcdir, inspect."""
     rc, log = sh_ebuild(ebuild, "digest")
@@ -303,7 +321,7 @@ def digest_unpack_inspect(ebuild, category, pf, name, version, j, result, notes)
     if rc:
         err(stage="unpack", ebuild=str(ebuild), log_tail=log.splitlines()[-40:])
 
-    workdir = Path(PORTAGE_TMP) / category / pf / "work"
+    workdir = pkg_dir(category, pf) / "work"
     entries = sorted(p.name for p in workdir.iterdir() if p.is_dir())
     if not entries:
         err(stage="unpack", message=f"nothing extracted under {workdir}")

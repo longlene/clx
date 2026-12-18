@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    The Python half of microsoft/copilot-sdk, a multi-language SDK for driving the
+    GitHub Copilot agent from an application or service. The client speaks JSON-RPC
+    over stdio to the Copilot CLI, which it fetches on first use; the package itself
+    is pure Python and ships the generated protocol types under copilot/_generated.
+    Imported as copilot, published on PyPI as microsoft-copilot-sdk.
+  </longdescription>
+  <use>
+    <flag name="telemetry">Emit OpenTelemetry spans for agent runs through opentelemetry-api</flag>
+  </use>
+  <upstream>
+    <remote-id type="pypi">microsoft-copilot-sdk</remote-id>
+    <remote-id type="github">microsoft/copilot-sdk</remote-id>
+    <bugs-to>https://github.com/microsoft/copilot-sdk/issues</bugs-to>
+  </upstream>
+</pkgmetadata>

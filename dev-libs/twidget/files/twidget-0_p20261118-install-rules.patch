@@ -1,0 +1,118 @@
+--- a/CMakeLists.txt	2026-12-07 11:39:24.412262208 -0800
++++ b/CMakeLists.txt	2026-12-07 12:42:51.470627631 -0800
+@@ -9,6 +9,8 @@
+ cmake_minimum_required(VERSION 3.22)
+ project(twidget C CXX)
+ 
++include(GNUInstallDirs)
++
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+@@ -59,7 +61,12 @@
+ add_library(litehtml STATIC ${TW_GUMBO_SOURCES} ${TW_LITEHTML_SOURCES})
+ add_library(twidget::litehtml ALIAS litehtml)
+ target_include_directories(litehtml
+-    PUBLIC "${TW_LITEHTML}/include" "${TW_LITEHTML}/include/litehtml" "${TW_LITEHTML}/gumbo-include"
++    PUBLIC "$<BUILD_INTERFACE:${TW_LITEHTML}/include>"
++           "$<BUILD_INTERFACE:${TW_LITEHTML}/include/litehtml>"
++           "$<BUILD_INTERFACE:${TW_LITEHTML}/gumbo-include>"
++           "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/twidget/litehtml/include>"
++           "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/twidget/litehtml/include/litehtml>"
++           "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/twidget/litehtml/gumbo-include>"
+     PRIVATE "${TW_LITEHTML}/src")
+ if(APPLE)
+     target_link_libraries(litehtml PUBLIC "-framework CoreFoundation")
+@@ -85,7 +92,14 @@
+     "${TW_CORE}/src/png.cpp"
+     "${TW_GESTURE_POLICY}")
+ add_library(twidget::core ALIAS twidget_core)
+-target_include_directories(twidget_core PUBLIC "${TW_CORE}/src" "${TW_CORE}/include" "${TW_SANDBOX_INCLUDE}" PRIVATE "${TW_GENERATED}")
++target_include_directories(twidget_core
++    PUBLIC "$<BUILD_INTERFACE:${TW_CORE}/src>"
++           "$<BUILD_INTERFACE:${TW_CORE}/include>"
++           "$<BUILD_INTERFACE:${TW_SANDBOX_INCLUDE}>"
++           "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
++           "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/twidget>"
++           "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/twidget/core>"
++    PRIVATE "${TW_GENERATED}")
+ target_link_libraries(twidget_core PUBLIC litehtml)
+ target_compile_definitions(twidget_core PUBLIC TW_LITEHTML_TWIDGET)
+ if(MSVC)
+@@ -135,7 +149,9 @@
+     find_package(Qt6 REQUIRED COMPONENTS Gui)
+     add_library(twidget_qt STATIC "${TW_PLATFORM}/qt/qt_backend.cpp")
+     add_library(twidget::qt ALIAS twidget_qt)
+-    target_include_directories(twidget_qt PUBLIC "${TW_PLATFORM}/qt")
++    target_include_directories(twidget_qt
++        PUBLIC "$<BUILD_INTERFACE:${TW_PLATFORM}/qt>"
++               "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/twidget>")
+     target_link_libraries(twidget_qt PUBLIC twidget_core Qt6::Gui)
+     if(MSVC)
+         target_compile_options(twidget_qt PRIVATE /utf-8 /W3)
+@@ -143,6 +159,51 @@
+     endif()
+ endif()
+ 
++# Upstream ships no install rules: hosts take these targets with add_subdirectory. Installed so a
++# packaging prefix can hold them: the archives, the headers a host compiles against, and an export
++# set for find_package(twidget). Qt and Windows hosts use the C++ API rather than the C ABI
++# so core/src's headers go out too -- under twidget/core, so that png.h, css.h and canvas.h cannot
++# shadow system headers of the same name. twidget/json.h and twidget/gesture_policy.h belong to
++# widget-sandbox, whose checkout this build already takes.
++# Export the names the in-tree aliases use, so a host links twidget::core / twidget::qt either way.
++set_target_properties(litehtml PROPERTIES EXPORT_NAME litehtml)
++set_target_properties(twidget_core PROPERTIES EXPORT_NAME core)
++if(TWIDGET_QT)
++    set_target_properties(twidget_qt PROPERTIES EXPORT_NAME qt)
++endif()
++# The headers use C++20 (std::span, defaulted comparison), so say so on the exported targets.
++target_compile_features(litehtml PUBLIC cxx_std_20)
++target_compile_features(twidget_core PUBLIC cxx_std_20)
++if(TWIDGET_QT)
++    target_compile_features(twidget_qt PUBLIC cxx_std_20)
++endif()
++install(TARGETS litehtml twidget_core EXPORT twidgetTargets
++    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
++install(FILES "${TW_CORE}/include/twidget_litehtml.h" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/twidget")
++install(DIRECTORY "${TW_CORE}/src/" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/twidget/core"
++    FILES_MATCHING PATTERN "*.h")
++install(FILES "${TW_SANDBOX_INCLUDE}/twidget/json.h"
++    "${TW_SANDBOX_INCLUDE}/twidget/gesture_policy.h"
++    "${TW_SANDBOX_INCLUDE}/twidget/renderer.h"
++    "${TW_SANDBOX_INCLUDE}/twidget/resources.h"
++    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/twidget")
++install(DIRECTORY "${TW_LITEHTML}/include" "${TW_LITEHTML}/gumbo-include"
++    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/twidget/litehtml"
++    FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
++if(TWIDGET_QT)
++    install(TARGETS twidget_qt EXPORT twidgetTargets
++        ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
++    install(FILES "${TW_PLATFORM}/qt/qt_backend.h" DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/twidget")
++endif()
++install(EXPORT twidgetTargets NAMESPACE twidget:: FILE twidget-targets.cmake
++    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/twidget")
++include(CMakePackageConfigHelpers)
++configure_package_config_file("${CMAKE_CURRENT_SOURCE_DIR}/cmake/twidget-config.cmake.in"
++    "${CMAKE_CURRENT_BINARY_DIR}/twidget-config.cmake"
++    INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/twidget")
++install(FILES "${CMAKE_CURRENT_BINARY_DIR}/twidget-config.cmake"
++    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/twidget")
++
+ if(TWIDGET_BUILD_TESTS)
+     enable_testing()
+     add_executable(twidget_core_tests "${CMAKE_CURRENT_SOURCE_DIR}/tests/core_tests.cpp")
+--- /dev/null	2026-12-06 15:26:20.451439537 -0800
++++ b/cmake/twidget-config.cmake.in	2026-12-07 11:39:24.414964077 -0800
+@@ -0,0 +1,11 @@
++@PACKAGE_INIT@
++
++# The Qt backend links Qt6::Gui publicly; twidget::litehtml and twidget::core need nothing.
++if(@TWIDGET_QT@)
++    include(CMakeFindDependencyMacro)
++    find_dependency(Qt6 COMPONENTS Gui)
++endif()
++
++include("${CMAKE_CURRENT_LIST_DIR}/twidget-targets.cmake")
++
++check_required_components(twidget)

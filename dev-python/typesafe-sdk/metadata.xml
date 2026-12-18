@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<use>
+		<flag name='http2'>Support for the h2-4.0 integration.</flag>
+		<flag name='pil'>Support for the pillow-13.0.0 integration.</flag>
+		<flag name='zstd'>Support for the backports-zstd-1.0.0 integration.</flag>
+	</use>
+	<upstream>
+		<remote-id type='github'>typesafe-ai/typesafe-sdk-python</remote-id>
+		<remote-id type='pypi'>typesafe-sdk</remote-id>
+	</upstream>
+</pkgmetadata>

@@ -13,7 +13,9 @@ SRC_URI="
 "
 
 LICENSE="LGPL-2.1"
-SLOT="0"
+# subslot tracks the SONAME (libkrunfw.so.5); libkrunfw 6.x is an
+# incompatible ABI in the same SLOT (0/6) — libkrun pins 0/5.
+SLOT="0/5"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="${DEPEND}"

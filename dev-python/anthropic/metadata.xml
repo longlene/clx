@@ -5,6 +5,9 @@
     <email>longlene@gmail.com</email>
     <name>loong0</name>
   </maintainer>
+  <use>
+    <flag name="vertex">Authenticate against Anthropic on Google Vertex AI (google-auth).</flag>
+  </use>
   <upstream>
     <remote-id type="github">anthropics/anthropic-sdk-python</remote-id>
     <remote-id type="pypi">anthropic</remote-id>

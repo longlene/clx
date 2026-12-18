@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+A speech recognition toolkit that runs Parakeet, Whisper, Canary and similar models through ONNX Runtime on CPU or GPU.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">onnx-asr</remote-id>
+    <remote-id type="github">istupakov/onnx-asr</remote-id>
+  </upstream>
+  <use>
+    <flag name="cpu">Depend on the CPU build of ONNX Runtime</flag>
+    <flag name="gpu">Depend on the CUDA build of ONNX Runtime</flag>
+    <flag name="hub">Allow downloading models from Hugging Face Hub</flag>
+  </use>
+</pkgmetadata>

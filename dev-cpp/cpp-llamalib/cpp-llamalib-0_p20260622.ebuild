@@ -15,7 +15,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-RDEPEND="sci-misc/llama-cpp"
+RDEPEND="sci-ml/llama-cpp"
 
 src_install() {
 	insinto /usr/include

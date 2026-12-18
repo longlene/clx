@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">jart/cosmopolitan</remote-id>
+  </upstream>
+  <longdescription lang="en">
+Cosmopolitan Libc lets a single statically linked executable run on Linux,
+Darwin, Windows, FreeBSD, OpenBSD and NetBSD for both x86_64 and AARCH64.
+This package installs the upstream release toolchain (GCC 14.1.0, Clang 19,
+Cosmopolitan Libc, libc++, compiler-rt and OpenMP) as a relocatable tree under
+/opt/cosmopolitan, with cosmocc and the ape loader linked into PATH. Upstream
+publishes no install rules and its source build bootstraps from a pinned
+prebuilt toolchain, so the release tree is shipped as-is.
+
+Registering the APE binfmt_misc handler (:APE:M::MZqFpD::/usr/bin/ape:) is
+optional and only saves about 400 microseconds per exec; without it APE
+executables still run by self-extracting a loader into $TMPDIR.
+  </longdescription>
+</pkgmetadata>

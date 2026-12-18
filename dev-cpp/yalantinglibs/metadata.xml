@@ -6,6 +6,7 @@
     <name>loong0</name>
   </maintainer>
   <use>
+    <flag name="rdma">Enable InfiniBand verbs (RDMA) support via <pkg>sys-cluster/rdma-core</pkg></flag>
     <flag name="uring">Enable io_uring support via <pkg>sys-libs/liburing</pkg></flag>
   </use>
   <upstream>

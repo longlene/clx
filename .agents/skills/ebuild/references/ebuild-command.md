@@ -141,6 +141,22 @@ PORTAGE_KEEP_WORKDIR=failed ebuild "${EBUILD}" install
 | `/var/cache/distfiles/` | `${DISTDIR}` — downloaded tarballs |
 | `/var/tmp/portage/CAT/PKG-VER/build-info/` | Phase logs, environment dump |
 
+All of the `/var/tmp/portage/...` rows are really `${PORTAGE_TMPDIR}/portage/...`:
+the default is `/var/tmp`, but a package listed in `/etc/portage/package.env`
+with an env file that sets `PORTAGE_TMPDIR` builds somewhere else — on this box
+the heavy ones (`sys-devel/gcc`, `www-client/firefox`, `dev-util/aws-emulator`,
+...) go to `/var/tmp/notmpfs/portage/CAT/PKG-VER/`, so an empty
+`/var/tmp/portage/CAT/PKG-VER` does not mean the package was never built.
+`ebuild` and `emerge` pick that up themselves; a script has to ask portage:
+
+```bash
+python3 -c "import portage; s = portage.config(); s.setcpv('dev-libs/foo-1.0'); print(s['PORTAGE_TMPDIR'])"
+```
+
+`setcpv` wants a cpv **with** version (a bare `cat/name` raises
+`portage.exception.InvalidData`), and an exported `PORTAGE_TMPDIR` overrides
+package.env, in that order.
+
 ## Reading Build Logs
 
 ```bash

@@ -137,6 +137,6 @@ Then review with the source in `srcdir`:
 5. GitHub archives always `-> ${P}.gh.tar.gz`, GitLab `-> ${P}.gl.tar.gz`
 6. Cleanup via `ebuild EBUILD clean`, never `rm` on the build dir
 7. Use direct absolute paths in Bash commands, not intermediate shell variables
-8. Inspect source trees only via the unpacked workdir (`srcdir`, under `/var/tmp/portage/.../work/`) — never run `tar` on distfiles. After changing SRC_URI, re-run `ebuild EBUILD digest clean unpack` and look at the workdir
+8. Inspect source trees only via the unpacked workdir (`srcdir`, under `${PORTAGE_TMPDIR}/portage/.../work/`, by default `/var/tmp/portage/...`) — never run `tar` on distfiles. After changing SRC_URI, re-run `ebuild EBUILD digest clean unpack` and look at the workdir. Packages listed in `/etc/portage/package.env` with an env file setting `PORTAGE_TMPDIR` build elsewhere (here: `/var/tmp/notmpfs/portage`); ask portage rather than guessing — `python3 -c "import portage; s = portage.config(); s.setcpv('dev-libs/foo-1.0'); print(s['PORTAGE_TMPDIR'])"` (setcpv needs a cpv *with* version)
 
 References: `references/complex-cases.md` (off-pipeline: manual route JSON, unknown build systems, prior art, failure escalation) · `references/common-mistakes.md` (full pitfall list) · `references/dep-syntax.md` (atom syntax) · `references/license-mapping.md` · `references/ebuild-command.md` (phases/paths) · `references/eclasses.md` · `references/overlay-setup.md`.

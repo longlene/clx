@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<use>
+		<flag name='aiofiles'>Support for the aiofiles-25.0.0, types-aiofiles integration.</flag>
+		<flag name='aiohttp'>Support for the aiohttp, httpx-aiohttp-0.1.9 integration.</flag>
+		<flag name='realtime'>Support for the websockets integration.</flag>
+	</use>
+	<upstream>
+		<remote-id type='github'>togethercomputer/together-py</remote-id>
+		<remote-id type='pypi'>together</remote-id>
+	</upstream>
+</pkgmetadata>

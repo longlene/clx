@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Tuse is a terminal AI coding agent that keeps the harness tiny: files and a
+    shell, with everything else shaped by a small Lua config. The agent works in
+    code mode by default, writing Lua that performs many steps at once instead of
+    calling tools one by one. It ships a full-screen TUI and a JSON-RPC mode for
+    embedding in other interfaces, and talks to OpenAI, Anthropic, Gemini, or any
+    OpenAI-compatible endpoint.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">ethanhamilthon/tuse</remote-id>
+  </upstream>
+</pkgmetadata>

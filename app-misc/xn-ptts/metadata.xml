@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>longlene</name>
+	</maintainer>
+	<use>
+		<flag name="cuda">Build with NVIDIA CUDA backend (mutually exclusive with vulkan; default: CPU only)</flag>
+		<flag name="vulkan">Build with Vulkan backend (mutually exclusive with cuda; default: CPU only)</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">gradium-ai/xn-ptts</remote-id>
+	</upstream>
+</pkgmetadata>

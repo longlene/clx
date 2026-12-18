@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    A self-hosted voice agent: a phone or browser call comes in through a
+    LiveKit room, the agent runs voice activity detection and turn detection,
+    sends audio to a speech-to-text provider, the reply text to any
+    OpenAI-compatible /v1/chat/completions model, and the answer back through
+    a text-to-speech provider.  Providers are chosen in a configuration file,
+    so every stage can run locally or be swapped for Deepgram, Cartesia,
+    ElevenLabs or LiveKit Cloud.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">egotv/open-cascade</remote-id>
+  </upstream>
+  <use>
+    <flag name="local-speech">Pull in the stack serve/speech.py uses for fully
+      local speech to text and voice: onnx-asr, onnxruntime, qwen-tts and torch.
+      Hosted STT and TTS providers need none of it.</flag>
+  </use>
+</pkgmetadata>

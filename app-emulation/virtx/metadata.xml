@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">brekkylab/virtx</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		virtx runs AI-agent code inside microVMs, each with its own kernel.
+		This package provides the virtx client CLI; the server binaries
+		(virtx-stdio) that host the microVMs are downloaded by the client
+		from upstream releases at run time, since they build against
+		patched git-submodule forks of libkrun, rutabaga_gfx and smoltcp.
+	</longdescription>
+</pkgmetadata>

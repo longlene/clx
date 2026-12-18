@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    A LiveKit build of Microsoft BlingFire: finite-state transducers that
+    rewrite written text into the words a text-to-speech engine should say, so
+    "3.5 kg" becomes "three point five kilograms".  LiveKit Agents uses it to
+    prepare replies before synthesis.
+  </longdescription>
+  <upstream>
+    <remote-id type="pypi">livekit-blingfire</remote-id>
+  </upstream>
+</pkgmetadata>
