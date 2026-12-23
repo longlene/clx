@@ -6,7 +6,7 @@
     <name>loong0</name>
   </maintainer>
   <upstream>
-    <remote-id type="github">NVIDIA/OpenShell</remote-id>
+    <remote-id type="github">ai-openshell/sdk-python</remote-id>
     <remote-id type="pypi">openshell</remote-id>
   </upstream>
 </pkgmetadata>

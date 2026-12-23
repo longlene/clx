@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>longlene@gmail.com</email>
+		<name>loong0</name>
+	</maintainer>
+	<longdescription lang="en">
+		NeuTTS Mini 1 inference engine (libneutts) and CLI. Models are
+		downloaded separately from Hugging Face. Licensed under the NeuTTS
+		Open License v1.0, which is not an open-source license: commercial
+		use by entities with annual revenue over $5M requires a paid
+		license from Neuphonic.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">neuphonic/neutts</remote-id>
+	</upstream>
+</pkgmetadata>

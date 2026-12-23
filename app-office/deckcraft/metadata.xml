@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    DeckCraft is an open-source, clean-room presentation and slideshow editor
+    written from scratch in Rust: layouts, themes, animations and presenter
+    notes, with PowerPoint interchange, in a native app that works offline. It
+    ships deckcraft-cli, a headless exporter and command runner.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">storytold/deckcraft</remote-id>
+  </upstream>
+</pkgmetadata>

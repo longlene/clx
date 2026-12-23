@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>maintainer-needed-lists@gentoo.org</email>
+		<description>No maintainer for this package currently</description>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">R2D2FISH/glados-tts</remote-id>
+	</upstream>
+</pkgmetadata>

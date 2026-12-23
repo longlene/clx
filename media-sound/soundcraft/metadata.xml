@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    SoundCraft is an open-source, clean-room digital audio workstation written
+    from scratch in Rust: multitrack recording, mixing, effects, MIDI and
+    automation, with native audio file support, in an app that works offline.
+    It ships soundcraft-cli, a headless exporter and command runner.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">storytold/soundcraft</remote-id>
+  </upstream>
+</pkgmetadata>

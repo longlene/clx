@@ -1,0 +1,25 @@
+Gentoo's LLVM/Clang install ships only the monolithic aggregates (libLLVM.so
+as the cmake target LLVM, libclang-cpp.so as clang-cpp); the per-component
+archives this static-link rewriting block points link interfaces at are not
+installed. Redirect the link lists to the aggregates and skip the rewrite.
+
+--- a/lib/CppInterOp/CMakeLists.txt
++++ b/lib/CppInterOp/CMakeLists.txt
+@@ -54,7 +54,17 @@
+ endif()
+ 
+ # Get rid of libLLVM-X.so which is appended to the list of static libraries.
++# Gentoo's LLVM/Clang ship only the monolithic aggregates (libLLVM.so via
++# the LLVM cmake target, libclang-cpp.so via clang-cpp); the per-component
++# archives this block rewrites link interfaces to do not exist on disk.
++# Redirect the link lists to the aggregates and skip the rewriting.
+ if (LLVM_LINK_LLVM_DYLIB)
++  set(cling_clang_interp clang-cpp)
++  set(link_libs clang-cpp LLVM LLVMSupport LLVMDemangle dl)
++  set(LLVM_LINK_COMPONENTS)
++  list(APPEND LLVM_AVAILABLE_LIBS LLVM clang-cpp clangSupport)
++endif()
++if (FALSE AND LLVM_LINK_LLVM_DYLIB)
+   # These make up for symbols the stripped libLLVM.so used to provide. Seed them
+   # before the walk below, not after: the walk only drops the shared LLVM
+   # dependency from the targets it visits, and clangStaticAnalyzerCore is not

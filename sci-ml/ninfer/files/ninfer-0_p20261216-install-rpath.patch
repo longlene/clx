@@ -1,0 +1,37 @@
+Install the CLI binaries and their internal shared libraries.
+
+Upstream has no install() rules anywhere: the CLI links unversioned shared
+libraries (libninfer_core.so, libninfer_ops.so, ...) that only exist in the
+build tree, so dobin of the binaries alone leaves them unresolvable at
+runtime. Add install rules for the app binaries and the shared libraries
+under src/, and rewrite the $ORIGIN/../lib build RUNPATH to
+${CMAKE_INSTALL_PREFIX}/lib so the installed binaries find the installed
+libraries.
+
+--- a/CMakeLists.txt	2026-12-20 11:56:32.620838877 -0800
++++ b/CMakeLists.txt	2026-12-20 11:56:32.633001720 -0800
+@@ -58,3 +58,24 @@
+ if(NINFER_BUILD_BENCHMARKS)
+   add_subdirectory(bench)
+ endif()
++
++# --- Install rules -----------------------------------------------------------
++if(NINFER_BUILD_APPS)
++  install(TARGETS ninfer ninfer-serve ninfer-perplexity
++    RUNTIME DESTINATION bin)
++endif()
++
++if(NINFER_BUILD_ENGINE)
++  # Internal shared libraries without a SONAME version; not a stable ABI.
++  install(TARGETS ninfer_core ninfer_ops ninfer_moe_cpu ninfer_cpu
++                          ninfer_cpu_executor
++    LIBRARY DESTINATION lib64)
++  if(NINFER_ENABLE_DISTRIBUTED)
++    install(TARGETS ninfer-worker
++      RUNTIME DESTINATION bin)
++  endif()
++endif()
++
++set(CMAKE_BUILD_WITH_INSTALL_RPATH ON)
++set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_PREFIX}/lib64")
++

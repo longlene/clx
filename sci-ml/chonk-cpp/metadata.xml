@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">V3sr/chonk.cpp</remote-id>
+  </upstream>
+  <longdescription lang="en">
+    chonk.cpp is a patch set for a pinned llama.cpp base that caches MoE
+    experts in VRAM and overlaps PCIe transfers, aimed at running oversized
+    sparse mixture-of-experts models on a single GPU. This package builds the
+    patched llama.cpp with CUDA and installs llama-server, llama-cli,
+    llama-perplexity and the chonk launcher.
+  </longdescription>
+</pkgmetadata>

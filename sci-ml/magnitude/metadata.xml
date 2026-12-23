@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">magnitudedev/magnitude</remote-id>
+  </upstream>
+  <longdescription lang="en">
+    Magnitude's inference engine (the inference/ workspace of the monorepo):
+    the Seismic-backed engine and HTTP service that spread models across GPU,
+    system RAM and SSD storage. Installs the magnitude-engine headless CLI and
+    the magnitude-inference service binary.
+  </longdescription>
+</pkgmetadata>

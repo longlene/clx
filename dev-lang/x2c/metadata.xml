@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    x2c extends C with collections, dynamic values, pattern matching,
+    scoped allocation, exceptions, threads, and compile-time macros
+    written in x2c. It compiles to C and uses ordinary C compilers and
+    libraries.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">gwf/x2c</remote-id>
+  </upstream>
+</pkgmetadata>

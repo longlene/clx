@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    AniCraft is an open-source 2D animation editor written from scratch in
+    Rust: onion skinning, timeline animation, vector and bitmap layers, and
+    GIF, APNG, MP4 and FLX export, in a native app that works offline. It
+    ships anicraft-cli, a headless exporter and command runner.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">storytold/anicraft</remote-id>
+  </upstream>
+</pkgmetadata>

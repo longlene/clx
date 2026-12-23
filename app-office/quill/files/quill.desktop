@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Quill
+GenericName=Word Processor
+Comment=Capable word processor in a small package
+Exec=quill %F
+Icon=quill
+Terminal=false
+Categories=Office;TextEditor;
+MimeType=text/plain;text/markdown;application/vnd.openxmlformats-officedocument.wordprocessingml.document;

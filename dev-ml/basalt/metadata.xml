@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Basalt is a local inference engine for large language models running on
+    NVIDIA Blackwell GPUs (sm_120/sm_121) under Linux: mixture-of-experts
+    models with the experts that do not fit in VRAM held in system RAM, an
+    OpenAI- and Anthropic-compatible API server, and a web UI.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">jesdga95/basalt</remote-id>
+  </upstream>
+</pkgmetadata>

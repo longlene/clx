@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">isaacus-dev/pristine-sdk</remote-id>
+    <remote-id type="pypi">pristine-sdk</remote-id>
+  </upstream>
+  <longdescription lang="en">
+    Code generator that turns any OpenAPI specification plus a small
+    config into Python and TypeScript SDK clients. Licensed under the
+    MIT + NO CLAUDE license (MITNC-1.0); generated output is exempt.
+  </longdescription>
+</pkgmetadata>

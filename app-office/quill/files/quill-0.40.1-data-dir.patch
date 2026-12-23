@@ -1,0 +1,16 @@
+Gentoo: also look for the hyphenation/thesaurus data in the FHS
+data directory (/usr/share/quill/data), since the executable lives
+in /usr/bin and none of the relative candidates resolve correctly.
+
+--- a/crates/quill-app/src/language.rs
++++ b/crates/quill-app/src/language.rs
+@@ -16,6 +16,8 @@
+ /// Where the data files may be: beside the program or in the source tree.
+ #[cfg(not(target_os = "macos"))]
+ fn data_dirs() -> Vec<PathBuf> {
+     let mut out = Vec::new();
++    // Installed system-wide location.
++    out.push(PathBuf::from("/usr/share/quill/data"));
+     if let Ok(exe) = std::env::current_exe()
+         && let Some(dir) = exe.parent()
+     {

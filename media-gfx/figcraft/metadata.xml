@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    FigCraft is an open-source, clean-room interface design and prototyping
+    tool written from scratch in Rust: frames, auto layout, components and
+    variants, vector networks, styles, variables and prototypes, in a native
+    app that works offline. It opens Figma and Sketch files and ships
+    figcraft-cli, a headless exporter, command runner and MCP server.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">storytold/figcraft</remote-id>
+  </upstream>
+</pkgmetadata>

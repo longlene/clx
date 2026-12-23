@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    GridCraft is an open-source, clean-room spreadsheet written from scratch
+    in Rust: formulas with a dependency engine, charts, formatting and
+    conditional styles, with XLSX interchange, in a native app that works
+    offline. It ships gridcraft-cli, a headless converter and command runner.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">storytold/gridcraft</remote-id>
+  </upstream>
+</pkgmetadata>

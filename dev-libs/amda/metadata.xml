@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Clean-room GPU runtime and compiler in std-only Rust that lets unmodified
+    NVIDIA CUDA, cuBLAS, NCCL and NVML binaries run on AMD GPUs through
+    /dev/kfd without ROCm. Installs drop-in shims exporting the CUDA sonames
+    (libcuda.so.1, libcudart.so.12/13, libcublas*, libnccl.so.2, libnvrtc*,
+    libnvidia-ml.so.1, ...) plus the amda CLI and amda-run/amda-nvcc wrappers.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">cleett/amda</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -7,7 +7,6 @@
   </maintainer>
   <use>
     <flag name="deepspeed">Train with the DeepSpeedZeRO optimizers</flag>
-    <flag name="harbor">Run agent rollouts as Harbor tasks</flag>
     <flag name="liger">Fuse the training hot spots with liger-kernel</flag>
     <flag name="math-verify">Score maths rewards with math-verify</flag>
     <flag name="openreward">Score rewards with the OpenReward service client</flag>

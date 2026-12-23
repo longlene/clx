@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    CADCraft is an open-source, clean-room computer-aided design and drafting
+    application written from scratch in Rust: parametric parts, 2D drawings,
+    assemblies, and DXF/DWG interchange, in a native app that works offline.
+    It ships cadcraft-cli, a headless exporter and command runner.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">storytold/cadcraft</remote-id>
+  </upstream>
+</pkgmetadata>
