@@ -1,0 +1,11 @@
+# Config for /etc/init.d/qwen-tts
+
+# User to run tts-server as (needs read access to the models and,
+# for GPU backends, membership in the video group).
+#QWEN_TTS_USER="nobody"
+
+# Log file
+#QWEN_TTS_LOG="/var/log/qwen-tts.log"
+
+# tts-server arguments. --device picks the backend (CPU, CUDA0, Vulkan0, ...).
+QWEN_TTS_OPTS="--model /path/to/qwen-talker-1.7b-customvoice-Q8_0.gguf --codec /path/to/qwen-tokenizer-12hz-Q8_0.gguf --alias qwen3-tts --host 127.0.0.1 --port 9932 --lang auto"
