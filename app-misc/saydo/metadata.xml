@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Saydo is a local AI agent harness written in Rust. It runs a team of agents
+    inside one folder with any LLM provider, coordinating work through a web UI
+    served by the orchestrator.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">HayderHekmat/saydo</remote-id>
+  </upstream>
+</pkgmetadata>

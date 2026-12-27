@@ -27,9 +27,14 @@ RESTRICT="test"
 
 # zstandard reads the zstd-compressed manifest of a .strata file
 # (terminal/tools/qwen4_strata_reader.py and the other converters).
+# colorama is Windows-only in upstream requirements.txt and is not needed on Linux.
 RDEPEND="
 	cuda? ( dev-util/nvidia-cuda-toolkit )
+	dev-python/certifi
+	dev-python/charset-normalizer
+	dev-python/idna
 	dev-python/jinja2
+	dev-python/markupsafe
 	dev-python/numpy
 	dev-python/pillow
 	dev-python/psutil
@@ -39,12 +44,14 @@ RDEPEND="
 	dev-python/tqdm
 	dev-python/truststore
 	dev-python/pyyaml
+	dev-python/urllib3
 	dev-python/zstandard
 "
 DEPEND="
 	${RDEPEND}
 "
 BDEPEND="
+	>=dev-build/cmake-3.24
 	dev-build/ninja
 "
 
@@ -53,10 +60,10 @@ inherit cmake
 src_prepare() {
 	cmake_src_prepare
 
-	# The project ships no install rules (and this slim portage does not
-	# auto-apply files/*.patch), so append them here -- appended rather than
-	# patched in because the file's tail moves every release, which is what made
-	# the one-patch-per-version files/strata-*-cmake-install.patch treadmill.
+	# Upstream now ships an install rule for strata-inkling; append the other
+	# user-facing engines here. This slim portage does not auto-apply files/*.patch,
+	# and the file's tail moves every release, which is what made the
+	# one-patch-per-version files/strata-*-cmake-install.patch treadmill.
 	#
 	# Guarded on TARGET: which engines exist depends on the options (inkling is
 	# ON by default, hy4/ling32/split are opt-in, q4-lite is not in the CMake
@@ -69,7 +76,7 @@ src_prepare() {
 			strata-gguf strata-dequant strata-plan
 			strata strata-device strata-load strata-concurrent strata-overlap
 			strata-q36 strata-q36ref
-			strata-inkling strata-hy4 strata-ling32 strata-q4-lite strata-topo
+			strata-hy4 strata-ling32 strata-q4-lite strata-topo
 			strata-split-2 strata-split-3 strata-split-4)
 		if(TARGET ${_strata_bin})
 			install(TARGETS ${_strata_bin} RUNTIME DESTINATION bin)
@@ -109,6 +116,9 @@ src_install() {
 	fperms +x usr/share/strata/bin/strata
 	insinto /usr/share/strata
 	doins "${MY_REPO}/terminal/strata.py" "${MY_REPO}/terminal/setup.py"
+	doins "${MY_REPO}/terminal/requirements.txt" "${MY_REPO}/terminal/requirements-monitor.txt"
+	doins "${MY_REPO}/terminal/requirements-build.txt" "${MY_REPO}/terminal/requirements-dev.txt"
+	doins "${MY_REPO}/terminal/requirements-nvfp4-local.txt"
 	# chat.py moved into tools/ and ref/ is imported by tools/dsv41
 	local d
 	for d in strata_cli strata_control data bench tools serve ref; do
@@ -117,6 +127,8 @@ src_install() {
 	dosym ../share/strata/bin/strata /usr/bin/strata-terminal
 	dodoc "${MY_REPO}/README.md"
 	# docs/ (incl. the paper/ subdir); this slim portage has no
-	# doinstalldocs, dodoc -r covers it.
+	# doinstalldocs, dodoc -r covers it. Upstream bench-results contains
+	# pre-compressed .json.gz files; do not install them into docompress-ed dirs.
 	dodoc -r "${MY_REPO}/docs"
+	find "${ED}/usr/share/doc/${PF}/docs" -type f -name '*.gz' -delete || die
 }

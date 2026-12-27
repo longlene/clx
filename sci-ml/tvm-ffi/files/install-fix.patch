@@ -1,11 +1,3 @@
-Do not install the vendored 3rdparty dlpack/libbacktrace source trees and
-the build-system files into the package: dlpack headers come from
-sci-libs/dlpack and backtrace from dev-libs/libbacktrace (see
-gentoo-system-libpath.patch). The cmake config + Utils install is guarded so
-wheel builds (TVM_FFI_BUILD_PYTHON_MODULE=ON) do not ship it. libinfo.py is
-pointed at the system include dirs (the tvm_ffi config module resolves the
-installed header layout at runtime).
-
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -53,10 +53,10 @@
@@ -23,68 +15,123 @@ installed header layout at runtime).
  
  # ######### Target: `tvm_ffi_objs` ##########
  
-@@ -337,35 +337,36 @@
-   endif ()
-   install(TARGETS tvm_ffi_cython DESTINATION .)
+@@ -336,64 +336,66 @@
+     COMPONENT tvm_ffi
+   )
  
 -  # ######### Installing the source ##########
--  install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/dlpack/include/
--          DESTINATION 3rdparty/dlpack/include/
+-  install(
+-    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/dlpack/include/
+-    DESTINATION 3rdparty/dlpack/include/
+-    COMPONENT tvm_ffi
 -  )
 -  install(
 -    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/libbacktrace/
 -    DESTINATION 3rdparty/libbacktrace/
+-    COMPONENT tvm_ffi
 -    PATTERN ".git" EXCLUDE
 -    PATTERN ".git*" EXCLUDE
 -    PATTERN "*.tmp" EXCLUDE
 -  )
--  install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/ffi/ DESTINATION src/ffi/)
--  install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Utils/ DESTINATION share/cmake/tvm_ffi/Utils)
--  install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt DESTINATION .)
--  install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/cmake/tvm_ffi-config.cmake
--          DESTINATION share/cmake/tvm_ffi
+-  install(
+-    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/ffi/
+-    DESTINATION src/ffi/
+-    COMPONENT tvm_ffi
 -  )
--  install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/python/tvm_ffi/cython/tvm_ffi_python_helpers.h
--          DESTINATION include/
+-  install(
+-    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Utils/
+-    DESTINATION share/cmake/tvm_ffi/Utils
+-    COMPONENT tvm_ffi
 -  )
--  install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/python/tvm_ffi/cython/tvm_ffi_python_object.h
--          DESTINATION include/
+-  install(
+-    FILES ${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt
+-    DESTINATION .
+-    COMPONENT tvm_ffi
+-  )
+-  install(
+-    FILES ${CMAKE_CURRENT_SOURCE_DIR}/cmake/tvm_ffi-config.cmake
+-    DESTINATION share/cmake/tvm_ffi
+-    COMPONENT tvm_ffi
+-  )
+-  install(
+-    FILES ${CMAKE_CURRENT_SOURCE_DIR}/python/tvm_ffi/cython/tvm_ffi_python_helpers.h
+-    DESTINATION include/
+-    COMPONENT tvm_ffi
+-  )
+-  install(
+-    FILES ${CMAKE_CURRENT_SOURCE_DIR}/python/tvm_ffi/cython/tvm_ffi_python_object.h
+-    DESTINATION include/
+-    COMPONENT tvm_ffi
 -  )
 +  # # ######### Installing the source ##########
-+  # install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/dlpack/include/
-+  #         DESTINATION 3rdparty/dlpack/include/
++  # install(
++  # DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/dlpack/include/
++  # DESTINATION 3rdparty/dlpack/include/
++  # COMPONENT tvm_ffi
 +  # )
 +  # install(
-+  #   DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/libbacktrace/
-+  #   DESTINATION 3rdparty/libbacktrace/
-+  #   PATTERN ".git" EXCLUDE
-+  #   PATTERN ".git*" EXCLUDE
-+  #   PATTERN "*.tmp" EXCLUDE
++  # DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/libbacktrace/
++  # DESTINATION 3rdparty/libbacktrace/
++  # COMPONENT tvm_ffi
++  # PATTERN ".git" EXCLUDE
++  # PATTERN ".git*" EXCLUDE
++  # PATTERN "*.tmp" EXCLUDE
 +  # )
-+  # install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/ffi/ DESTINATION src/ffi/)
-+  # install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Utils/ DESTINATION share/cmake/tvm_ffi/Utils)
-+  # install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt DESTINATION .)
-+  # install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/cmake/tvm_ffi-config.cmake
-+  #         DESTINATION share/cmake/tvm_ffi
++  # install(
++  # DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/ffi/
++  # DESTINATION src/ffi/
++  # COMPONENT tvm_ffi
 +  # )
-+  # install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/python/tvm_ffi/cython/tvm_ffi_python_helpers.h
-+  #         DESTINATION include/
++  # install(
++  # DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Utils/
++  # DESTINATION share/cmake/tvm_ffi/Utils
++  # COMPONENT tvm_ffi
 +  # )
-+  # install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/python/tvm_ffi/cython/tvm_ffi_python_object.h
-+  #         DESTINATION include/
++  # install(
++  # FILES ${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt
++  # DESTINATION .
++  # COMPONENT tvm_ffi
++  # )
++  # install(
++  # FILES ${CMAKE_CURRENT_SOURCE_DIR}/cmake/tvm_ffi-config.cmake
++  # DESTINATION share/cmake/tvm_ffi
++  # COMPONENT tvm_ffi
++  # )
++  # install(
++  # FILES ${CMAKE_CURRENT_SOURCE_DIR}/python/tvm_ffi/cython/tvm_ffi_python_helpers.h
++  # DESTINATION include/
++  # COMPONENT tvm_ffi
++  # )
++  # install(
++  # FILES ${CMAKE_CURRENT_SOURCE_DIR}/python/tvm_ffi/cython/tvm_ffi_python_object.h
++  # DESTINATION include/
++  # COMPONENT tvm_ffi
 +  # )
  endif ()
  
  # ######### Install the related for normal cmake library ##########
  
 +if (NOT TVM_FFI_BUILD_PYTHON_MODULE)
- install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/tvm/ffi/ DESTINATION include/tvm/ffi/)
--install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/dlpack/include/ DESTINATION include/)
-+#install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/dlpack/include/ DESTINATION include/)
- install(TARGETS tvm_ffi_shared DESTINATION lib)
- # if tvm_ffi_testing is built, we also install it
- if (TARGET tvm_ffi_testing)
-@@ -375,6 +376,11 @@
++
+ install(
+   DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/tvm/ffi/
+   DESTINATION include/tvm/ffi/
+   COMPONENT tvm_ffi
+ )
+-install(
+-  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/dlpack/include/
+-  DESTINATION include/
+-  COMPONENT tvm_ffi
+-)
++#install(
++#  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/dlpack/include/
++#  DESTINATION include/
++#  COMPONENT tvm_ffi
++#)
+ install(
+   TARGETS tvm_ffi_shared
+   DESTINATION lib
+@@ -408,6 +410,11 @@
      OPTIONAL
    )
  endif ()
@@ -92,7 +139,7 @@ installed header layout at runtime).
 +install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/cmake/tvm_ffi-config.cmake
 +        DESTINATION share/cmake/tvm_ffi
 +)
-+endif()
++endif ()
  # ship additional dSYM files for debugging symbols on if available
  if (APPLE)
    install(

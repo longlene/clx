@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..15} )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit cmake python-single-r1
 
@@ -19,6 +19,12 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+
+BDEPEND="
+	>=dev-build/cmake-3.30
+	dev-build/ninja
+	>=sys-devel/gcc-13
+"
 
 # the engine builds with nvcc 13+ and loads cuBLAS 13 at runtime; the server is
 # a Python program the engine runs with python3 from the install tree.
@@ -57,6 +63,7 @@ src_configure() {
 
 src_install() {
 	insinto "${BASALT_HOME}"
+	doins pyproject.toml uv.lock
 	doins -r serve tools data
 
 	# cmake/ship_to_bin drops the shipped programs in <source>/bin

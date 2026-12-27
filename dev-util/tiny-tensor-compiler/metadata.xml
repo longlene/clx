@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    The Tiny Tensor Compiler compiles programs written in a domain-specific
+    tensor language to OpenCL-C and provides methods to run these programs on
+    GPU devices and other devices via OpenCL, Level Zero, or SYCL.
+  </longdescription>
+  <use>
+    <flag name="levelzero">Build the Level Zero runtime back-end (tinytc_ze)</flag>
+    <flag name="opencl">Build the OpenCL runtime back-end (tinytc_cl)</flag>
+    <flag name="sycl">Build the SYCL runtime back-end (builds with llvm-core/dpcpp, which provides -fsycl)</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">intel/tiny-tensor-compiler</remote-id>
+  </upstream>
+</pkgmetadata>

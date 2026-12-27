@@ -13,12 +13,9 @@ DESCRIPTION="Open ABI and FFI for Machine Learning Systems"
 HOMEPAGE="
 	https://github.com/apache/tvm-ffi/
 "
-# The 0.1.14.post1 PEP440 release is tagged v0.1.14-post1 upstream.
 SRC_URI="
-	https://github.com/apache/tvm-ffi/archive/refs/tags/v0.1.14-post1.tar.gz -> ${P}.gh.tar.gz
+	https://github.com/apache/tvm-ffi/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 "
-
-S="${WORKDIR}"/tvm-ffi-0.1.14-post1
 
 LICENSE="Apache-2.0"
 SLOT="0"
@@ -49,10 +46,10 @@ src_prepare() {
 	sed -e "s#DESTINATION lib#DESTINATION $(get_libdir)#" \
 		-i CMakeLists.txt
 	# Replace setuptools-scm dynamic version detection with static version,
-	# since the source tarball has no .git directory. Stamp the PEP440
-	# spelling (0.1.14_p1 in portage terms) so pip accepts the wheel.
+	# since the source tarball has no .git directory. Stamp the version so
+	# pip accepts the wheel.
 	sed -i \
-		-e 's/^dynamic = \["version"\]$/version = "0.1.14.post1"/' \
+		-e "s/^dynamic = \[\"version\"\]$/version = \"${PV}\"/" \
 		-e '/^metadata\.version\.provider/d' \
 		-e 's/, "setuptools-scm"//' \
 		pyproject.toml || die

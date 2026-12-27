@@ -5,6 +5,9 @@
     <email>longlene@gmail.com</email>
     <name>loong0</name>
   </maintainer>
+  <use>
+    <flag name="cutedsl">Enable CuTe DSL backends via dev-python/nvidia-cutlass-dsl (Hopper only)</flag>
+  </use>
   <upstream>
     <remote-id type="github">FlashML-org/flashlib</remote-id>
     <remote-id type="pypi">flashlib</remote-id>

@@ -20,14 +20,17 @@ SRC_URI="https://github.com/FlashML-org/flashlib/archive/refs/tags/v${PV}.tar.gz
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="cutedsl"
 
 RDEPEND="
 	>=sci-ml/pytorch-2.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		>=dev-python/triton-3.6[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
-		dev-python/numba[${PYTHON_USEDEP}]
-		dev-python/nvidia-cutlass-dsl[${PYTHON_USEDEP}]
+		cutedsl? (
+			>=dev-python/nvidia-cutlass-dsl-4.4[${PYTHON_USEDEP}]
+			<dev-python/nvidia-cutlass-dsl-4.7[${PYTHON_USEDEP}]
+		)
 		dev-python/tqdm[${PYTHON_USEDEP}]
 	')
 "

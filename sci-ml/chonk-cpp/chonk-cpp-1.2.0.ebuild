@@ -25,7 +25,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 # chonk.cpp's own docs pin CUDA 12.4+ (12.8+ for Blackwell); nvcc 13 builds
-# the pinned llama.cpp base fine (precedent: dev-ml/basalt).
+# the pinned llama.cpp base fine (precedent: sci-ml/basalt).
 DEPEND="dev-util/nvidia-cuda-toolkit"
 RDEPEND="
 	${DEPEND}

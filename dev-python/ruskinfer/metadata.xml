@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Ruskinfer is a low-VRAM Mixture-of-Experts inference engine with native
+    GGUF LoRA serving, streaming experts across GPU/RAM/NVMe. Companion
+    serving engine for dev-python/ruskin.
+  </longdescription>
+  <use>
+    <flag name="fi">Enable the flashinfer native fused-kernel fast path via sci-ml/flashinfer</flag>
+    <flag name="sgl">Enable the sglang native fused-kernel fast path via sci-ml/sglang-kernel</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">williamkgmartin/ruskinfer</remote-id>
+    <remote-id type="pypi">ruskinfer</remote-id>
+  </upstream>
+</pkgmetadata>

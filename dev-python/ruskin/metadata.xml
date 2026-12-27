@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>longlene@gmail.com</email>
+    <name>loong0</name>
+  </maintainer>
+  <longdescription lang="en">
+    Ruskin fine-tunes 35B-397B Mixture-of-Experts LLMs straight from GGUF on an
+    8 GB GPU, streaming experts across GPU/RAM/NVMe, using QLoRA with fused
+    Triton kernels.
+  </longdescription>
+  <use>
+    <flag name="datasets">Enable support for Hugging Face datasets via sci-ml/datasets</flag>
+    <flag name="serve">Enable model serving via dev-python/ruskinfer</flag>
+    <flag name="wandb">Enable experiment logging via dev-python/wandb</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">williamkgmartin/ruskin</remote-id>
+  </upstream>
+</pkgmetadata>

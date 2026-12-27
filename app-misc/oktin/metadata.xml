@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>maintainer-needed@gentoo.org</email>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">oktin-labs/oktin</remote-id>
+	</upstream>
+	<use>
+		<flag name="cuda">Enable the CUDA inference backend (driver loaded at runtime)</flag>
+		<flag name="rocm">Enable the ROCm inference backend (driver loaded at runtime)</flag>
+		<flag name="vulkan">Enable the Vulkan inference backend (loader used at runtime)</flag>
+	</use>
+</pkgmetadata>
