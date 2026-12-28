@@ -1,0 +1,43 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# One service per run config. Instances are symlinks named after the user
+# that runs the engine, like llama-server: ln -s strata /etc/init.d/strata.alice
+# reads /etc/conf.d/strata.alice (falling back to /etc/conf.d/strata).
+
+: "${STRATA_USER:=${RC_SVCNAME#*.}}"
+: "${STRATA_HOST:=127.0.0.1}"
+: "${STRATA_PORT:=8080}"
+: "${STRATA_LOG:=/var/log/strata/${RC_SVCNAME}.log}"
+
+description="Strata inference server (OpenAI and Anthropic API)"
+name="Strata server (${RC_SVCNAME})"
+command="/usr/bin/python3"
+command_args="/usr/share/strata/serve/server.py --engine strata --config ${STRATA_CONFIG} --host ${STRATA_HOST} --port ${STRATA_PORT} ${STRATA_OPTS[*]}"
+command_background="yes"
+command_user="${STRATA_USER}"
+directory="/usr/share/strata"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="${STRATA_LOG}"
+error_log="${STRATA_LOG}"
+# the server drains requests and stops its engine on TERM; loading a model
+# can take a while, so give it time before KILL
+retry="TERM/60/KILL/5"
+
+depend() {
+	need net
+}
+
+start_pre() {
+	if [ "${RC_SVCNAME}" = "strata" ] && [ -z "${STRATA_USER#strata}" ]; then
+		eerror "Run an instance: ln -s strata /etc/init.d/strata.<user>"
+		return 1
+	fi
+	if [ -z "${STRATA_CONFIG}" ] || [ ! -r "${STRATA_CONFIG}" ]; then
+		eerror "STRATA_CONFIG (a Strata run config JSON) is not set or not readable: '${STRATA_CONFIG}'"
+		return 1
+	fi
+	checkpath -d -o "${STRATA_USER}" -m 0755 "${STRATA_LOG%/*}"
+	checkpath -f -o "${STRATA_USER}" -m 0644 "${STRATA_LOG}"
+}

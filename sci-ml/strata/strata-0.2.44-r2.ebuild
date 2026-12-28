@@ -150,6 +150,11 @@ src_install() {
 	# pre-compressed .json.gz files; do not install them into docompress-ed dirs.
 	dodoc -r "${MY_REPO}/docs"
 	find "${ED}/usr/share/doc/${PF}/docs" -type f -name '*.gz' -delete || die
+
+	# OpenRC service: one instance per run config, /etc/init.d/strata.<user>
+	newinitd "${FILESDIR}"/strata.initd strata
+	newconfd "${FILESDIR}"/strata.confd strata
+	keepdir /etc/strata
 }
 
 pkg_postinst() {
@@ -159,4 +164,7 @@ pkg_postinst() {
 		elog "  \"exe\": \"/usr/bin/strata-glimmer\""
 		elog "  \"exe\": \"/usr/bin/strata-nemochonk\""
 	fi
+	elog "To run a model as a service, put its run config in /etc/strata/,"
+	elog "set STRATA_CONFIG/STRATA_HOST/STRATA_PORT in /etc/conf.d/strata.<user>"
+	elog "and: ln -s strata /etc/init.d/strata.<user>; rc-update add strata.<user>"
 }

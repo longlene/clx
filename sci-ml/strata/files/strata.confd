@@ -1,0 +1,21 @@
+# Config file for /etc/init.d/strata.<user>
+# Copy to /etc/conf.d/strata.<user> to give an instance its own settings.
+
+# The run config: the engine ("exe", e.g. /usr/bin/strata-glimmer), its
+# "args" (--model, --ctx, --draft, --mmproj, ...), "tokenizer", "model_name",
+# "lib_dirs" (e.g. /opt/cuda/lib64) and "sampling". Required.
+#STRATA_CONFIG="/etc/strata/muse-glimmer.json"
+
+# Address and port of the API. 0.0.0.0 makes it reachable from the LAN.
+#STRATA_HOST="127.0.0.1"
+#STRATA_PORT="8080"
+
+# The user the server and engine run as. Default: the instance suffix.
+#STRATA_USER=""
+
+# Server log (the engine log is the run config's "log").
+#STRATA_LOG="/var/log/strata/${RC_SVCNAME}.log"
+
+# Extra server options (python3 /usr/share/strata/serve/server.py --help),
+# e.g. ( --parallel 2 --offline )
+STRATA_OPTS=()
