@@ -80,6 +80,14 @@ src_prepare() {
 	cat >> CMakeLists.txt <<-'EOF' || die
 
 	# Gentoo: install the user-facing engines; the rest are tests and benchmarks.
+	# ncx (src/nemochonk) is the unified NemoChonk runtime the launcher uses
+	# for .strata packs and GSQ-RCO GGUFs (it passes --ram-gib/--dmtp5, which
+	# the legacy strata-nemochonk does not take); install it under a
+	# namespaced name.
+	if(TARGET ncx)
+		set_target_properties(ncx PROPERTIES OUTPUT_NAME strata-ncx)
+		install(TARGETS ncx RUNTIME DESTINATION bin)
+	endif()
 	foreach(_strata_bin
 			strata-gguf strata-dequant strata-plan
 			strata strata-device strata-load strata-concurrent strata-overlap
@@ -107,6 +115,9 @@ src_configure() {
 		-DSTRATA_BUILD_GLIMMER=$(usex glimmer)
 		-DSTRATA_BUILD_NEMOCHONK=$(usex nemochonk)
 		-DSTRATA_BUILD_DSV41=$(usex dsv41)
+		# ncx defaults to a $ORIGIN:$ORIGIN/lib RPATH for upstream's
+		# tarball layout; release packages turn it off.
+		-DNCX_FLEET_RPATH=OFF
 	)
 	# Developed on sm_120 (RTX 50); the CMake arch guard accepts >= 75
 	# (RTX 20/30/40/50 series; sm_60/70 need STRATA_EXPERIMENTAL_SM60).
@@ -162,7 +173,8 @@ pkg_postinst() {
 		elog "The terminal normally downloads its own engine components. To use"
 		elog "the system engines, set \"exe\" in a run config to them, e.g."
 		elog "  \"exe\": \"/usr/bin/strata-glimmer\""
-		elog "  \"exe\": \"/usr/bin/strata-nemochonk\""
+		elog "  \"exe\": \"/usr/bin/strata-nemochonk\"  (community GGUFs)"
+		elog "  \"exe\": \"/usr/bin/strata-ncx\"  (NemoChonk GSQ-RCO GGUFs and .strata packs)"
 	fi
 	elog "To run a model as a service, put its run config in /etc/strata/,"
 	elog "set STRATA_CONFIG/STRATA_HOST/STRATA_PORT in /etc/conf.d/strata.<user>"
