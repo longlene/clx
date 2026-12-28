@@ -19,7 +19,7 @@ MY_REPO="${WORKDIR}/Strata-${PV}"
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 IUSE="cuda dsv41 glimmer nemochonk"
 # The per-model engines are CUDA-only in the root CMake build (glimmer and
 # nemochonk FATAL_ERROR without STRATA_ENABLE_CUDA; dsv41 has a HIP path, but
