@@ -5,6 +5,11 @@
     <email>longlene@gmail.com</email>
     <name>loong0</name>
   </maintainer>
+  <use>
+    <flag name="dsv41">Build and install strata-dsv41, the DeepSeek-V4.1-Flash engine</flag>
+    <flag name="glimmer">Build and install strata-glimmer, the Muse-Glimmer 1.5 engine</flag>
+    <flag name="nemochonk">Build and install strata-nemochonk, the Mistral 5 NemoChonk engine</flag>
+  </use>
   <upstream>
     <remote-id type="github">Niko1221/Strata</remote-id>
   </upstream>

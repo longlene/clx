@@ -20,7 +20,15 @@ MY_REPO="${WORKDIR}/Strata-${PV}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="cuda"
+IUSE="cuda dsv41 glimmer nemochonk"
+# The per-model engines are CUDA-only in the root CMake build (glimmer and
+# nemochonk FATAL_ERROR without STRATA_ENABLE_CUDA; dsv41 has a HIP path, but
+# this ebuild has no HIP flag).
+REQUIRED_USE="
+	dsv41? ( cuda )
+	glimmer? ( cuda )
+	nemochonk? ( cuda )
+"
 # The ctest suite needs a real GPU (parity oracles, VRAM); the CUDA targets
 # also build internal parity/bench executables that need the toolkit.
 RESTRICT="test"
@@ -77,7 +85,8 @@ src_prepare() {
 			strata strata-device strata-load strata-concurrent strata-overlap
 			strata-q36 strata-q36ref
 			strata-hy4 strata-ling32 strata-q4-lite strata-topo
-			strata-split-2 strata-split-3 strata-split-4)
+			strata-split-2 strata-split-3 strata-split-4
+			strata-glimmer strata-nemochonk strata-dsv41)
 		if(TARGET ${_strata_bin})
 			install(TARGETS ${_strata_bin} RUNTIME DESTINATION bin)
 		endif()
@@ -92,11 +101,21 @@ src_configure() {
 		# On by default when tests/core is in the tree: it builds hundreds of
 		# parity/bench binaries, none of which RESTRICT=test would run.
 		-DSTRATA_BUILD_TESTS=OFF
+		# Per-model engines, OFF by default upstream. They are separate
+		# add_subdirectory() projects of the root build (engine/src/<name>)
+		# with no llama.cpp/ggml dependency of their own.
+		-DSTRATA_BUILD_GLIMMER=$(usex glimmer)
+		-DSTRATA_BUILD_NEMOCHONK=$(usex nemochonk)
+		-DSTRATA_BUILD_DSV41=$(usex dsv41)
 	)
 	# Developed on sm_120 (RTX 50); the CMake arch guard accepts >= 75
 	# (RTX 20/30/40/50 series; sm_60/70 need STRATA_EXPERIMENTAL_SM60).
+	# CUDAARCHS (the variable CMake itself reads) narrows the list to the
+	# local card, e.g. CUDAARCHS=89 in package.env for an RTX 40: the
+	# glimmer/nemochonk kernels are compiled once per architecture.
 	if use cuda; then
-		mycmakeargs+=( -DCMAKE_CUDA_ARCHITECTURES="75;80;86;89;120" )
+		local archs="75;80;86;89;120"
+		mycmakeargs+=( -DCMAKE_CUDA_ARCHITECTURES="${CUDAARCHS:-${archs}}" )
 	fi
 	cmake_src_configure
 }
@@ -131,4 +150,13 @@ src_install() {
 	# pre-compressed .json.gz files; do not install them into docompress-ed dirs.
 	dodoc -r "${MY_REPO}/docs"
 	find "${ED}/usr/share/doc/${PF}/docs" -type f -name '*.gz' -delete || die
+}
+
+pkg_postinst() {
+	if use glimmer || use nemochonk || use dsv41; then
+		elog "The terminal normally downloads its own engine components. To use"
+		elog "the system engines, set \"exe\" in a run config to them, e.g."
+		elog "  \"exe\": \"/usr/bin/strata-glimmer\""
+		elog "  \"exe\": \"/usr/bin/strata-nemochonk\""
+	fi
 }
